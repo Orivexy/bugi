@@ -1,0 +1,257 @@
+# español ¦ inglés ¦ portugués ¦ francés. Cada trozo español tiene que aparecer tal cual en plantilla.html
+<title>Bugi: aprende Python paso a paso</title>¦<title>Bugi: learn Python step by step</title>¦<title>Bugi: aprenda Python passo a passo</title>¦<title>Bugi : apprends Python pas à pas</title>
+content="Bugi: aprende Python paso a paso"¦content="Bugi: learn Python step by step"¦content="Bugi: aprenda Python passo a passo"¦content="Bugi : apprends Python pas à pas"
+Aprende a programar en Python desde cero, con lecciones cortas, un jardín que se programa y retos que te explican cada error.¦Learn to code in Python from scratch, with short lessons, a garden you program and challenges that explain every mistake.¦Aprenda a programar em Python do zero, com lições curtas, um jardim que você programa e desafios que explicam cada erro.¦Apprends à programmer en Python à partir de zéro, avec des leçons courtes, un jardin à programmer et des défis qui expliquent chaque erreur.
+Lecciones cortas y ejercicios que te explican cada fallo.¦Short lessons and exercises that explain every mistake.¦Lições curtas e exercícios que explicam cada erro.¦Des leçons courtes et des exercices qui expliquent chaque erreur.
+content="es_ES"¦content="en_US"¦content="pt_BR"¦content="fr_FR"
+"día seguido","días seguidos"¦"day in a row","days in a row"¦"dia seguido","dias seguidos"¦"jour de suite","jours de suite"
+"punto","puntos"¦"point","points"¦"ponto","pontos"¦"point","points"
+"lección","lecciones"¦"lesson","lessons"¦"lição","lições"¦"leçon","leçons"
+"ejercicio","ejercicios"¦"exercise","exercises"¦"exercício","exercícios"¦"exercice","exercices"
+"línea","líneas"¦"line","lines"¦"linha","linhas"¦"ligne","lignes"
+"vez","veces"¦"time","times"¦"vez","vezes"¦"fois","fois"
+Bicho nuevo: ¦New bug: ¦Bicho novo: ¦Nouvelle bestiole : 
+["curso","Curso"],["jardin","Jardín"],["retos","Retos"],["bichos","Bichos"],["tu","Tú"]¦["curso","Course"],["jardin","Garden"],["retos","Challenges"],["bichos","Bugs"],["tu","You"]¦["curso","Curso"],["jardin","Jardim"],["retos","Desafios"],["bichos","Bichos"],["tu","Você"]¦["curso","Cours"],["jardin","Jardin"],["retos","Défis"],["bichos","Bestioles"],["tu","Toi"]
+aria-label="Secciones"¦aria-label="Sections"¦aria-label="Seções"¦aria-label="Rubriques"
+"El jardín","Programa a Bugi con Python para que cumpla cada nivel. Con pocas líneas ganas la estrella."¦"The garden","Program Bugi with Python to complete each level. Use few lines to win the star."¦"O jardim","Programe o Bugi com Python para cumprir cada nível. Com poucas linhas você ganha a estrela."¦"Le jardin","Programme Bugi avec Python pour réussir chaque niveau. Avec peu de lignes, tu gagnes l’étoile."
+<b>Crea tu jardín</b><small>Dibújalo, resuélvelo y pásaselo a alguien</small>¦<b>Make your garden</b><small>Draw it, solve it and send it to someone</small>¦<b>Crie seu jardim</b><small>Desenhe, resolva e mande para alguém</small>¦<b>Crée ton jardin</b><small>Dessine-le, résous-le et envoie-le à quelqu’un</small>
+${hechos} de ${total}¦${hechos} of ${total}¦${hechos} de ${total}¦${hechos} sur ${total}
+aria-label="Nivel ${k+1}¦aria-label="Level ${k+1}¦aria-label="Nível ${k+1}¦aria-label="Niveau ${k+1}
+", con estrella":", hecho"¦", with star":", done"¦", com estrela":", feito"¦", avec étoile":", fait"
+${l.filter(f).length} de ${l.length}¦${l.filter(f).length} of ${l.length}¦${l.filter(f).length} de ${l.length}¦${l.filter(f).length} sur ${l.length}
+"Retos","Aquí escribes programas enteros. Si algo falla, te explico el error."¦"Challenges","Here you write whole programs. If something fails, I explain the mistake."¦"Desafios","Aqui você escreve programas inteiros. Se algo falhar, eu explico o erro."¦"Défis","Ici, tu écris des programmes entiers. Si quelque chose échoue, je t’explique l’erreur."
+<b>El bug del día</b>¦<b>Bug of the day</b>¦<b>O bug do dia</b>¦<b>Le bug du jour</b>
+"Cazado. Mañana hay otro.":"Un programa roto. Encuentra la línea."¦"Caught. There’s another tomorrow.":"A broken program. Find the line."¦"Caçado. Amanhã tem outro.":"Um programa quebrado. Encontre a linha."¦"Attrapé. Il y en aura un autre demain.":"Un programme cassé. Trouve la ligne."
+<b>Tu programa</b><small>Escribe lo que quieras y míralo línea a línea</small>¦<b>Your program</b><small>Write anything and watch it line by line</small>¦<b>Seu programa</b><small>Escreva o que quiser e veja linha a linha</small>¦<b>Ton programme</b><small>Écris ce que tu veux et suis-le ligne par ligne</small>
+<b>Tú eres Python</b><small>Ejecuta un programa de cabeza, línea a línea</small>¦<b>You are Python</b><small>Run a program in your head, line by line</small>¦<b>Você é o Python</b><small>Execute um programa de cabeça, linha a linha</small>¦<b>Tu es Python</b><small>Exécute un programme de tête, ligne par ligne</small>
+<b>Práctica mezclada</b><small>8 ejercicios de lo que ya has visto</small>¦<b>Mixed practice</b><small>8 exercises on what you’ve seen</small>¦<b>Prática misturada</b><small>8 exercícios do que você já viu</small>¦<b>Entraînement mélangé</b><small>8 exercices sur ce que tu as déjà vu</small>
+<h3>Proyectos</h3><p>Cuatro pasos y acabas con un programa que funciona. Cada paso sigue con tu propio código.</p>¦<h3>Projects</h3><p>Four steps and you end up with a working program. Each step continues your own code.</p>¦<h3>Projetos</h3><p>Quatro passos e você termina com um programa que funciona. Cada passo continua o seu próprio código.</p>¦<h3>Projets</h3><p>Quatre étapes et tu obtiens un programme qui marche. Chaque étape reprend ton propre code.</p>
+${deCada(p.pasos)} pasos¦${deCada(p.pasos)} steps¦${deCada(p.pasos)} passos¦${deCada(p.pasos)} étapes
+aria-label="Resuelto"¦aria-label="Solved"¦aria-label="Resolvido"¦aria-label="Résolu"
+"¡Bug cazado!"¦"Bug caught!"¦"Bug caçado!"¦"Bug attrapé !"
+'nombre = "Bugi"\nfor letra in nombre:\n    print(letra)'¦'name = "Bugi"\nfor letter in name:\n    print(letter)'¦'nome = "Bugi"\nfor letra in nome:\n    print(letra)'¦'nom = "Bugi"\nfor lettre in nom:\n    print(lettre)'
+"¡Programa ejecutado!"¦"Program run!"¦"Programa executado!"¦"Programme exécuté !"
+"¡Práctica terminada!"¦"Practice finished!"¦"Prática concluída!"¦"Entraînement terminé !"
+nombre="Tu programa"¦nombre="Your program"¦nombre="Seu programa"¦nombre="Ton programme"
+"Se guarda en este dispositivo."¦"It’s saved on this device."¦"Fica salvo neste aparelho."¦"Il est enregistré sur cet appareil."
+`${i+1} de 4. ${t.nombre}`¦`${i+1} of 4. ${t.nombre}`¦`${i+1} de 4. ${t.nombre}`¦`${i+1} sur 4. ${t.nombre}`
+"Siguiente paso":"Ver el resultado"¦"Next step":"See the result"¦"Próximo passo":"Ver o resultado"¦"Étape suivante":"Voir le résultat"
+"Siguiente paso":final¦"Next step":final¦"Próximo passo":final¦"Étape suivante":final
+Proyecto terminado. Todo el código es tuyo: úsalo, cámbialo o pásaselo a alguien.¦Project finished. All the code is yours: use it, change it or send it to someone.¦Projeto concluído. Todo o código é seu: use, mude ou mande para alguém.¦Projet terminé. Tout le code est à toi : utilise-le, change-le ou envoie-le à quelqu’un.
+>Abrir el programa<¦>Open the program<¦>Abrir o programa<¦>Ouvrir le programme<
+<h3>Repasar un paso</h3>¦<h3>Go over a step</h3>¦<h3>Rever um passo</h3>¦<h3>Revoir une étape</h3>
+"Tus bichos",`Cada error de Python es un bicho. Lo cazas al encontrarlo en una lección o cuando te sale en tu propio código. Llevas ${n} de ${BICHOS.length}.`¦"Your bugs",`Every Python error is a bug. You catch it when you find it in a lesson or when it turns up in your own code. You have ${n} of ${BICHOS.length}.`¦"Seus bichos",`Cada erro do Python é um bicho. Você o caça quando o encontra numa lição ou quando ele aparece no seu próprio código. Você tem ${n} de ${BICHOS.length}.`¦"Tes bestioles",`Chaque erreur de Python est une bestiole. Tu l’attrapes en la trouvant dans une leçon ou quand elle apparaît dans ton propre code. Tu en as ${n} sur ${BICHOS.length}.`
+<b>Suelta el bicho</b>¦<b>Let the bug loose</b>¦<b>Solte o bicho</b>¦<b>Lâche la bestiole</b>
+"Un programa que funciona. Rómpelo cambiando un solo carácter.":"Los has soltado todos. Puedes repetir."¦"A program that works. Break it by changing a single character.":"You’ve let them all loose. You can do it again."¦"Um programa que funciona. Quebre-o mudando um só caractere.":"Você já soltou todos. Pode repetir."¦"Un programme qui marche. Casse-le en changeant un seul caractère.":"Tu les as toutes lâchées. Tu peux recommencer."
+${P.suelta.length} de ${SUELTA.length}¦${P.suelta.length} of ${SUELTA.length}¦${P.suelta.length} de ${SUELTA.length}¦${P.suelta.length} sur ${SUELTA.length}
+"Sin cazar"¦"Not caught"¦"Não caçado"¦"À attraper"
+"Ver pista"¦"See hint"¦"Ver dica"¦"Voir l’indice"
+`Suelta: ${b.nombre}`¦`Let loose: ${b.nombre}`¦`Solte: ${b.nombre}`¦`Lâche : ${b.nombre}`
+${b.que} Cambia, quita o añade un solo carácter para que salga.¦${b.que} Change, remove or add a single character to bring it out.¦${b.que} Mude, tire ou acrescente um só caractere para ele aparecer.¦${b.que} Change, enlève ou ajoute un seul caractère pour la faire sortir.
+"Buen comienzo"¦"Good start"¦"Bom começo"¦"Bon début"
+"Curso entero"¦"Whole course"¦"Curso inteiro"¦"Cours complet"
+12,"lecciones"¦12,"lessons"¦12,"lições"¦12,"leçons"
+LECCIONES.length,"lecciones"¦LECCIONES.length,"lessons"¦LECCIONES.length,"lições"¦LECCIONES.length,"leçons"
+"Manos verdes"¦"Green fingers"¦"Mãos verdes"¦"Main verte"
+"Jardín completo"¦"Full garden"¦"Jardim completo"¦"Jardin complet"
+"niveles","#FFB81F"¦"levels","#FFB81F"¦"níveis","#FFB81F"¦"niveaux","#FFB81F"
+"niveles","#C850B0"¦"levels","#C850B0"¦"níveis","#C850B0"¦"niveaux","#C850B0"
+"Pocas líneas"¦"Few lines"¦"Poucas linhas"¦"Peu de lignes"
+"estrellas"¦"stars"¦"estrelas"¦"étoiles"
+"Con ganas"¦"Keen"¦"Com vontade"¦"Avec envie"
+10,"retos"¦10,"challenges"¦10,"desafios"¦10,"défis"
+LISTA.length,"retos"¦LISTA.length,"challenges"¦LISTA.length,"desafios"¦LISTA.length,"défis"
+"Sin miedo"¦"Fearless"¦"Sem medo"¦"Sans peur"
+"De principio a fin"¦"Start to finish"¦"Do início ao fim"¦"Du début à la fin"
+"proyectos","#¦"projects","#¦"projetos","#¦"projets","#
+"Coleccionista"¦"Collector"¦"Colecionador"¦"Collection"
+"bichos","#12A594"¦"bugs","#12A594"¦"bichos","#12A594"¦"bestioles","#12A594"
+"Rompetodo"¦"Breaker"¦"Quebra-tudo"¦"Casse-tout"
+"soltados"¦"let loose"¦"soltos"¦"lâchées"
+"Una semana"¦"One week"¦"Uma semana"¦"Une semaine"
+7,"días seguidos"¦7,"days in a row"¦7,"dias seguidos"¦7,"jours de suite"
+"Arquitecto"¦"Architect"¦"Arquiteto"¦"Architecte"
+"jardín tuyo"¦"garden of yours"¦"jardim seu"¦"jardin à toi"
+portada("aurora","Tú",¦portada("aurora","You",¦portada("aurora","Você",¦portada("aurora","Toi",
+"Aquí verás lo que vas consiguiendo. Empieza por la primera lección."¦"Here you’ll see what you achieve. Start with the first lesson."¦"Aqui você verá o que for conquistando. Comece pela primeira lição."¦"Ici, tu verras tes progrès. Commence par la première leçon."
+`Llevas ${plural(P.puntos,"punto","puntos")} y ${plural(rachaHoy(),"día seguido","días seguidos")}.`¦`You have ${plural(P.puntos,"point","points")} and ${plural(rachaHoy(),"day in a row","days in a row")}.`¦`Você tem ${plural(P.puntos,"ponto","pontos")} e ${plural(rachaHoy(),"dia seguido","dias seguidos")}.`¦`Tu as ${plural(P.puntos,"point","points")} et ${plural(rachaHoy(),"jour de suite","jours de suite")}.`
+"Meta de hoy cumplida":`Hoy: ${hoy} de ${P.meta} puntos`¦"Today’s goal reached":`Today: ${hoy} of ${P.meta} points`¦"Meta de hoje cumprida":`Hoje: ${hoy} de ${P.meta} pontos`¦"Objectif du jour atteint":`Aujourd’hui : ${hoy} sur ${P.meta} points`
+aria-label="Meta de hoy"¦aria-label="Today’s goal"¦aria-label="Meta de hoje"¦aria-label="Objectif du jour"
+aria-label="Puntos al día"¦aria-label="Points per day"¦aria-label="Pontos por dia"¦aria-label="Points par jour"
+[20,"Suave"],[50,"Normal"],[100,"Fuerte"]¦[20,"Easy"],[50,"Normal"],[100,"Strong"]¦[20,"Leve"],[50,"Normal"],[100,"Forte"]¦[20,"Doux"],[50,"Normal"],[100,"Fort"]
+"Tu cuenta":"Crear cuenta o entrar"¦"Your account":"Create account or sign in"¦"Sua conta":"Criar conta ou entrar"¦"Ton compte":"Créer un compte ou se connecter"
+"Lleva tu progreso a otro dispositivo"¦"Take your progress to another device"¦"Leve seu progresso para outro aparelho"¦"Emporte tes progrès sur un autre appareil"
+<b>Planes</b><small>Desde ${dinero(pais()[3][0])} al mes</small>¦<b>Plans</b><small>From ${dinero(pais()[3][0])} a month</small>¦<b>Planos</b><small>A partir de ${dinero(pais()[3][0])} por mês</small>¦<b>Formules</b><small>À partir de ${dinero(pais()[3][0])} par mois</small>
+<h3>Idioma</h3>¦<h3>Language</h3>¦<h3>Idioma</h3>¦<h3>Langue</h3>
+aria-label="Idioma"¦aria-label="Language"¦aria-label="Idioma"¦aria-label="Langue"
+<h3>Tus flores<small>${l.filter(x=>x[1]>=x[2]).length} abiertas</small></h3><p>Cada logro es una flor. Se abre pétalo a pétalo.</p>¦<h3>Your flowers<small>${l.filter(x=>x[1]>=x[2]).length} open</small></h3><p>Every achievement is a flower. It opens petal by petal.</p>¦<h3>Suas flores<small>${l.filter(x=>x[1]>=x[2]).length} abertas</small></h3><p>Cada conquista é uma flor. Ela se abre pétala a pétala.</p>¦<h3>Tes fleurs<small>${l.filter(x=>x[1]>=x[2]).length} ouvertes</small></h3><p>Chaque réussite est une fleur. Elle s’ouvre pétale par pétale.</p>
+${Math.min(v,t)} de ${t} ${u}¦${Math.min(v,t)} of ${t} ${u}¦${Math.min(v,t)} de ${t} ${u}¦${Math.min(v,t)} sur ${t} ${u}
+<h3>Últimas cuatro semanas</h3>¦<h3>Last four weeks</h3>¦<h3>Últimas quatro semanas</h3>¦<h3>Quatre dernières semaines</h3>
+, practicaste"¦, you practised"¦, você praticou"¦, tu as pratiqué"
+>Qué datos guardamos</a></p>¦>What data we keep</a></p>¦>Quais dados guardamos</a></p>¦>Quelles données nous gardons</a></p>
+"Enlace copiado"¦"Link copied"¦"Link copiado"¦"Lien copié"
+"Enlace para copiar"¦"Link to copy"¦"Link para copiar"¦"Lien à copier"
+nombre:"Un programa para ti",texto:"Te lo han pasado con un enlace. Puedes ejecutarlo y cambiarlo."¦nombre:"A program for you",texto:"Someone sent it to you with a link. You can run it and change it."¦nombre:"Um programa para você",texto:"Mandaram para você por um link. Você pode executar e mudar."¦nombre:"Un programme pour toi",texto:"On te l’a envoyé avec un lien. Tu peux l’exécuter et le changer."
+"Un jardín para ti",texto:"Alguien ha dibujado este jardín para ti."¦"A garden for you",texto:"Someone drew this garden for you."¦"Um jardim para você",texto:"Alguém desenhou este jardim para você."¦"Un jardin pour toi",texto:"Quelqu’un a dessiné ce jardin pour toi."
+>Este enlace está incompleto</h2><p class="centrado">Pide que te lo manden otra vez y ábrelo entero.</p><button class="accion">Ir al curso<¦>This link is incomplete</h2><p class="centrado">Ask them to send it again and open the whole link.</p><button class="accion">Go to the course<¦>Este link está incompleto</h2><p class="centrado">Peça para mandarem de novo e abra o link inteiro.</p><button class="accion">Ir para o curso<¦>Ce lien est incomplet</h2><p class="centrado">Demande qu’on te le renvoie et ouvre-le en entier.</p><button class="accion">Aller au cours<
+aria-label="Salir"¦aria-label="Exit"¦aria-label="Sair"¦aria-label="Quitter"
+<h3>Así aparece</h3>¦<h3>How it shows up</h3>¦<h3>Como ele aparece</h3>¦<h3>Comment elle apparaît</h3>
+<h3>Lo que dice Python</h3>¦<h3>What Python says</h3>¦<h3>O que o Python diz</h3>¦<h3>Ce que dit Python</h3>
+<h3>Cómo se arregla</h3>¦<h3>How to fix it</h3>¦<h3>Como consertar</h3>¦<h3>Comment la corriger</h3>
+>Soltarlo a propósito<¦>Let it loose on purpose<¦>Soltar de propósito<¦>La lâcher exprès<
+"Búscalo en el jardín.":"Sale en las lecciones y en el bug del día. También puedes provocarlo tú en Tu programa."¦"Look for it in the garden.":"It turns up in lessons and in the bug of the day. You can also cause it yourself in Your program."¦"Procure no jardim.":"Ele aparece nas lições e no bug do dia. Você também pode provocá-lo em Seu programa."¦"Cherche-la dans le jardin.":"Elle apparaît dans les leçons et dans le bug du jour. Tu peux aussi la provoquer dans Ton programme."
+aria-label="Jardín de ${W} por ${H}"¦aria-label="Garden, ${W} by ${H}"¦aria-label="Jardim de ${W} por ${H}"¦aria-label="Jardin de ${W} sur ${H}"
+["C","Flor"],["*","Hoja"],["#","Seto"],["~","Charco"],["1","Cartel"],["o","Pintar"],[".","Borrar"]¦["C","Flower"],["*","Leaf"],["#","Hedge"],["~","Puddle"],["1","Sign"],["o","Paint"],[".","Erase"]¦["C","Flor"],["*","Folha"],["#","Cerca"],["~","Poça"],["1","Placa"],["o","Pintar"],[".","Apagar"]¦["C","Fleur"],["*","Feuille"],["#","Haie"],["~","Flaque"],["1","Panneau"],["o","Peindre"],[".","Effacer"]
+["avanza()","derecha()","izquierda()","come()","salta()","pinta()","for i in range(3):","while libre():","if ","else:","not ","libre()","hay_hoja()","hay_charco()","hay_cartel()","lee()","def "]¦["move()","right()","left()","eat()","jump()","paint()","for i in range(3):","while is_clear():","if ","else:","not ","is_clear()","on_leaf()","puddle_ahead()","on_sign()","read()","def "]¦["avanca()","direita()","esquerda()","come()","pula()","pinta()","for i in range(3):","while livre():","if ","else:","not ","livre()","tem_folha()","tem_poca()","tem_placa()","le()","def "]¦["avance()","droite()","gauche()","mange()","saute()","peins()","for i in range(3):","while libre():","if ","else:","not ","libre()","sur_feuille()","flaque_devant()","sur_panneau()","lis()","def "]
+<h2 tabindex="-1">Crea tu jardín</h2><p>Elige una pieza y toca el mapa. Si tocas otra vez a Bugi, gira. Si tocas otra vez un cartel, sube el número.</p>¦<h2 tabindex="-1">Make your garden</h2><p>Pick a piece and tap the map. Tap Bugi again to turn. Tap a sign again to raise its number.</p>¦<h2 tabindex="-1">Crie seu jardim</h2><p>Escolha uma peça e toque no mapa. Se tocar de novo no Bugi, ele gira. Se tocar de novo numa placa, o número sobe.</p>¦<h2 tabindex="-1">Crée ton jardin</h2><p>Choisis une pièce et touche la carte. Touche encore Bugi pour le tourner. Touche encore un panneau pour augmenter son numéro.</p>
+aria-label="Piezas"¦aria-label="Pieces"¦aria-label="Peças"¦aria-label="Pièces"
+aria-label="Nombre del jardín" placeholder="Ponle un nombre"¦aria-label="Garden name" placeholder="Give it a name"¦aria-label="Nome do jardim" placeholder="Dê um nome"¦aria-label="Nom du jardin" placeholder="Donne-lui un nom"
+"Cartel "+c:c==="."?"Vacía"¦"Sign "+c:c==="."?"Empty"¦"Placa "+c:c==="."?"Vazia"¦"Panneau "+c:c==="."?"Vide"
+`Fila ${y+1}, columna ${x+1}: ${QUE(c)}`¦`Row ${y+1}, column ${x+1}: ${QUE(c)}`¦`Linha ${y+1}, coluna ${x+1}: ${QUE(c)}`¦`Ligne ${y+1}, colonne ${x+1} : ${QUE(c)}`
+"Falta Bugi.":!vale?"Pon algo que hacer: una flor, una hoja o una casilla por pintar.":P.mio.ok?"Resuelto. Ya puedes compartirlo.":"Resuélvelo para poder compartirlo. Así seguro que tiene solución."¦"Bugi is missing.":!vale?"Add something to do: a flower, a leaf or a tile to paint.":P.mio.ok?"Solved. Now you can share it.":"Solve it so you can share it. That way we know it can be solved."¦"Falta o Bugi.":!vale?"Ponha algo para fazer: uma flor, uma folha ou uma casa para pintar.":P.mio.ok?"Resolvido. Agora você pode compartilhar.":"Resolva para poder compartilhar. Assim temos certeza de que tem solução."¦"Il manque Bugi.":!vale?"Ajoute quelque chose à faire : une fleur, une feuille ou une case à peindre.":P.mio.ok?"Résolu. Tu peux maintenant le partager.":"Résous-le pour pouvoir le partager. Comme ça, on sait qu’il a une solution."
+>Compartir</button>¦>Share</button>¦>Compartilhar</button>¦>Partager</button>
+>Volver a jugarlo<¦>Play it again<¦>Jogar de novo<¦>Y rejouer<
+>Resolverlo<¦>Solve it<¦>Resolver<¦>Le résoudre<
+"Tu jardín",texto:"Resuélvelo para poder compartirlo."¦"Your garden",texto:"Solve it so you can share it."¦"Seu jardim",texto:"Resolva para poder compartilhar."¦"Ton jardin",texto:"Résous-le pour pouvoir le partager."
+sigueTexto:"Compartirlo"¦sigueTexto:"Share it"¦sigueTexto:"Compartilhar"¦sigueTexto:"Le partager"
+[["salta()","hay_charco()"],["lee()","hay_cartel()"],["pinta()","lee()"],["lee()","hay_cartel()","= "]]¦[["jump()","puddle_ahead()"],["read()","on_sign()"],["paint()","read()"],["read()","on_sign()","= "]]¦[["pula()","tem_poca()"],["le()","tem_placa()"],["pinta()","le()"],["le()","tem_placa()","= "]]¦[["saute()","flaque_devant()"],["lis()","sur_panneau()"],["peins()","lis()"],["lis()","sur_panneau()","= "]]
+teclas:["avanza()","derecha()","izquierda()","come()"¦teclas:["move()","right()","left()","eat()"¦teclas:["avanca()","direita()","esquerda()","come()"¦teclas:["avance()","droite()","gauche()","mange()"
+["while libre():","if hay_hoja():","else:","not ","libre()","hay_hoja()"]¦["while is_clear():","if on_leaf():","else:","not ","is_clear()","on_leaf()"]¦["while livre():","if tem_folha():","else:","not ","livre()","tem_folha()"]¦["while libre():","if sur_feuille():","else:","not ","libre()","sur_feuille()"]
+/^(libre|hay|lee)/¦/^(is_clear|on_|puddle|read)/¦/^(livre|tem_|le\b)/¦/^(libre|sur_|flaque|lis)/
+"Bugi se ha chocado. Antes de avanzar, gira o pregunta con libre()."¦"Bugi crashed. Before moving, turn or ask with is_clear()."¦"O Bugi bateu. Antes de avançar, vire ou pergunte com livre()."¦"Bugi s’est cogné. Avant d’avancer, tourne ou demande avec libre()."
+"Bugi ha caído al charco. Pásalo por encima con salta()."¦"Bugi fell in the puddle. Go over it with jump()."¦"O Bugi caiu na poça. Passe por cima com pula()."¦"Bugi est tombé dans la flaque. Passe par-dessus avec saute()."
+"Bugi no puede caer ahí. Con salta() avanza dos casillas, y la segunda tiene que estar libre."¦"Bugi can’t land there. jump() moves two tiles, and the second must be clear."¦"O Bugi não pode cair aí. Com pula() ele avança duas casas, e a segunda tem que estar livre."¦"Bugi ne peut pas atterrir là. Avec saute(), il avance de deux cases, et la deuxième doit être libre."
+"Aquí no hay ningún cartel que leer. Pregunta antes con hay_cartel()."¦"There’s no sign to read here. Ask first with on_sign()."¦"Aqui não há placa para ler. Pergunte antes com tem_placa()."¦"Il n’y a pas de panneau à lire ici. Demande d’abord avec sur_panneau()."
+"Aquí no hay ninguna hoja que comer. Pregunta antes con hay_hoja()."¦"There’s no leaf to eat here. Ask first with on_leaf()."¦"Aqui não há folha para comer. Pergunte antes com tem_folha()."¦"Il n’y a pas de feuille à manger ici. Demande d’abord avec sur_feuille()."
+aria-label="Tu código"¦aria-label="Your code"¦aria-label="Seu código"¦aria-label="Ton code"
+placeholder="Escribe aquí tu código"¦placeholder="Write your code here"¦placeholder="Escreva seu código aqui"¦placeholder="Écris ton code ici"
+aria-label="Meter la línea hacia dentro"¦aria-label="Indent the line"¦aria-label="Recuar a linha"¦aria-label="Décaler la ligne vers la droite"
+>Ver pista<¦>See hint<¦>Ver dica<¦>Voir l’indice<
+>Compartir este programa<¦>Share this program<¦>Compartilhar este programa<¦>Partager ce programme<
+<span>Pantalla</span>¦<span>Screen</span>¦<span>Tela</span>¦<span>Écran</span>
+>Reiniciar</button>¦>Reset</button>¦>Reiniciar</button>¦>Réinitialiser</button>
+>Ejecutar</button>¦>Run</button>¦>Executar</button>¦>Exécuter</button>
+"¿Borrar todo?"¦"Clear everything?"¦"Apagar tudo?"¦"Tout effacer ?"
+"Seguir editando"¦"Keep editing"¦"Continuar editando"¦"Continuer à modifier"
+>Ejecutando…<¦>Running…<¦>Executando…<¦>Exécution…<
+"Preparando Python, la primera vez tarda…":"Ejecutando…"¦"Getting Python ready, the first time is slow…":"Running…"¦"Preparando o Python, a primeira vez demora…":"Executando…"¦"Préparation de Python, la première fois est longue…":"Exécution…"
+"Un solo carácter":"Sin cambios",d?`Has hecho ${d} cambios. Pulsa Reiniciar y prueba con uno.`:"El programa sigue igual. Cambia, quita o añade un carácter."¦"Just one character":"No changes",d?`You made ${d} changes. Press Reset and try with one.`:"The program is the same. Change, remove or add one character."¦"Um só caractere":"Sem mudanças",d?`Você fez ${d} mudanças. Toque em Reiniciar e tente com uma.`:"O programa continua igual. Mude, tire ou acrescente um caractere."¦"Un seul caractère":"Aucun changement",d?`Tu as fait ${d} changements. Appuie sur Réinitialiser et essaie avec un seul.`:"Le programme n’a pas changé. Change, enlève ou ajoute un caractère."
+"Sigue funcionando","Ese cambio no lo rompe. Prueba en otro sitio."¦"It still works","That change doesn’t break it. Try somewhere else."¦"Continua funcionando","Essa mudança não quebra o programa. Tente em outro lugar."¦"Ça marche encore","Ce changement ne le casse pas. Essaie ailleurs."
+"Ha salido otro",`Este es «${BICHOS.find(b=>b.id===r.error.bicho)?.nombre||"otro error"}». Buscamos «${BICHOS.find(b=>b.id===o.suelta).nombre}».`¦"A different one came out",`This is “${BICHOS.find(b=>b.id===r.error.bicho)?.nombre||"another error"}”. We want “${BICHOS.find(b=>b.id===o.suelta).nombre}”.`¦"Saiu outro",`Este é “${BICHOS.find(b=>b.id===r.error.bicho)?.nombre||"outro erro"}”. Procuramos “${BICHOS.find(b=>b.id===o.suelta).nombre}”.`¦"Une autre est sortie",`Celle-ci est « ${BICHOS.find(b=>b.id===r.error.bicho)?.nombre||"une autre erreur"} ». Nous cherchons « ${BICHOS.find(b=>b.id===o.suelta).nombre} ».`
+"¡Suelto!"¦"It’s loose!"¦"Solto!"¦"Lâchée !"
+[["Volver",()=>¦[["Back",()=>¦[["Voltar",()=>¦[["Retour",()=>
+[["Siguiente",o.sigue]]¦[["Next",o.sigue]]¦[["Próximo",o.sigue]]¦[["Suivant",o.sigue]]
+"¡Resuelto!",o.pruebas.length>1?`Funciona con las ${o.pruebas.length} pruebas.`:"Sale justo lo que tenía que salir."¦"Solved!",o.pruebas.length>1?`It passes all ${o.pruebas.length} tests.`:"The output is exactly right."¦"Resolvido!",o.pruebas.length>1?`Funciona com os ${o.pruebas.length} testes.`:"Sai exatamente o que tinha que sair."¦"Résolu !",o.pruebas.length>1?`Il passe les ${o.pruebas.length} tests.`:"Le résultat est exactement le bon."
+"Siguiente reto"¦"Next challenge"¦"Próximo desafio"¦"Défi suivant"
+"Python no ha cargado","Comprueba la conexión y vuelve a intentarlo."¦"Python didn’t load","Check your connection and try again."¦"O Python não carregou","Verifique a conexão e tente de novo."¦"Python n’a pas chargé","Vérifie ta connexion et réessaie."
+"Reintentar"¦"Try again"¦"Tentar de novo"¦"Réessayer"
+`Se ha roto en la línea ${e.linea+1}`:"Se ha roto"¦`It broke on line ${e.linea+1}`:"It broke"¦`Quebrou na linha ${e.linea+1}`:"Quebrou"¦`Cassé à la ligne ${e.linea+1}`:"Cassé"
+"Paso a paso"¦"Step by step"¦"Passo a passo"¦"Pas à pas"
+`Al contestar ${¦`Answering ${¦`Ao responder ${¦`En répondant ${
+"Prueba:\n"¦"Test:\n"¦"Teste:\n"¦"Test :\n"
+"Tu programa pregunta más veces de las que hacen falta."¦"Your program asks more times than it needs to."¦"Seu programa pergunta mais vezes do que precisa."¦"Ton programme pose plus de questions que nécessaire."
+"Todavía no sale lo que tiene que salir.":"No sale nada en pantalla."¦"The output isn’t right yet.":"Nothing appears on screen."¦"Ainda não sai o que tem que sair.":"Não sai nada na tela."¦"Le résultat n’est pas encore le bon.":"Rien ne s’affiche à l’écran."
+"Casi"¦"Almost"¦"Quase"¦"Presque"
+Tiene que salir:\n${¦Expected:\n${¦Tem que sair:\n${¦Attendu :\n${
+\nTe ha salido:\n${¦\nYou got:\n${¦\nSaiu:\n${¦\nTu as obtenu :\n${
+"Respuesta"}"¦"Answer"}"¦"Resposta"}"¦"Réponse"}"
+"Tu programa pregunta algo"¦"Your program is asking something"¦"Seu programa pergunta algo"¦"Ton programme pose une question"
+>Contestar</button>¦>Answer</button>¦>Responder</button>¦>Répondre</button>
+"Funciona",r.salida?"Arriba tienes lo que ha salido.":"No ha salido nada en pantalla, porque no hay ningún print."¦"It works",r.salida?"The output is above.":"Nothing appeared on screen, because there’s no print."¦"Funciona",r.salida?"Acima está o que saiu.":"Não saiu nada na tela, porque não há nenhum print."¦"Ça marche",r.salida?"Le résultat est au-dessus.":"Rien ne s’est affiché, car il n’y a aucun print."
+>Saltar</button>¦>Skip</button>¦>Pular</button>¦>Passer</button>
+"¡Con estrella!":"¡Conseguido!",oro?`Lo has resuelto en ${plural(l,"línea","líneas")}.`:`Lo has resuelto en ${plural(l,"línea","líneas")}.${o.oro?` Con ${o.oro} ganas la estrella.`:""}`¦"With a star!":"Done!",oro?`You solved it in ${plural(l,"line","lines")}.`:`You solved it in ${plural(l,"line","lines")}.${o.oro?` With ${o.oro} you win the star.`:""}`¦"Com estrela!":"Conseguiu!",oro?`Você resolveu em ${plural(l,"linha","linhas")}.`:`Você resolveu em ${plural(l,"linha","linhas")}.${o.oro?` Com ${o.oro} você ganha a estrela.`:""}`¦"Avec l’étoile !":"Réussi !",oro?`Tu l’as résolu en ${plural(l,"ligne","lignes")}.`:`Tu l’as résolu en ${plural(l,"ligne","lignes")}.${o.oro?` Avec ${o.oro}, tu gagnes l’étoile.`:""}`
+oro?"Volver":"Mejorarlo"¦oro?"Back":"Improve it"¦oro?"Voltar":"Melhorar"¦oro?"Retour":"L’améliorer"
+o.sigueTexto||"Siguiente"¦o.sigueTexto||"Next"¦o.sigueTexto||"Próximo"¦o.sigueTexto||"Suivant"
+"Volver al jardín"¦"Back to the garden"¦"Voltar ao jardim"¦"Retour au jardin"
+"Bugi no se ha movido. Comprueba que las órdenes llevan paréntesis.":h?`${h===1?"Queda 1 hoja":`Quedan ${h} hojas`} por comer.`:m?`${m===1?"Has pintado 1 casilla":`Has pintado ${m} casillas`} de más.`:f?`${f===1?"Falta 1 casilla":`Faltan ${f} casillas`} por pintar.`:"Bugi no ha llegado a la flor."¦"Bugi didn’t move. Check that the orders have parentheses.":h?`${h===1?"1 leaf":`${h} leaves`} left to eat.`:m?`${m===1?"You painted 1 tile":`You painted ${m} tiles`} too many.`:f?`${f===1?"1 tile":`${f} tiles`} left to paint.`:"Bugi didn’t reach the flower."¦"O Bugi não se mexeu. Confira se as ordens têm parênteses.":h?`${h===1?"Falta 1 folha":`Faltam ${h} folhas`} para comer.`:m?`${m===1?"Você pintou 1 casa":`Você pintou ${m} casas`} a mais.`:f?`${f===1?"Falta 1 casa":`Faltam ${f} casas`} para pintar.`:"O Bugi não chegou à flor."¦"Bugi n’a pas bougé. Vérifie que les ordres ont des parenthèses.":h?`${h===1?"Il reste 1 feuille":`Il reste ${h} feuilles`} à manger.`:m?`${m===1?"Tu as peint 1 case":`Tu as peint ${m} cases`} de trop.`:f?`${f===1?"Il reste 1 case":`Il reste ${f} cases`} à peindre.`:"Bugi n’est pas arrivé à la fleur."
+`${k} empieza en ${v}.`¦`${k} starts at ${v}.`¦`${k} começa em ${v}.`¦`${k} commence à ${v}.`
+`${k} pasa de ${a[1][k]} a ${v}.`¦`${k} goes from ${a[1][k]} to ${v}.`¦`${k} passa de ${a[1][k]} para ${v}.`¦`${k} passe de ${a[1][k]} à ${v}.`
+`En pantalla: ${s}`¦`On screen: ${s}`¦`Na tela: ${s}`¦`À l’écran : ${s}`
+"Y así sin parar.":"Aquí se rompe."¦"And on and on forever.":"It breaks here."¦"E assim sem parar.":"Aqui quebra."¦"Et ainsi de suite, sans fin.":"Ça casse ici."
+`Python pasa por la línea ${t[0]+1}.`¦`Python goes through line ${t[0]+1}.`¦`O Python passa pela linha ${t[0]+1}.`¦`Python passe par la ligne ${t[0]+1}.`
+"Volver al código"¦"Back to the code"¦"Voltar ao código"¦"Retour au code"
+<b>Aprende Python paso a paso</b><span>Lecciones cortas y sin vidas que perder.</span>¦<b>Learn Python step by step</b><span>Short lessons and no lives to lose.</span>¦<b>Aprenda Python passo a passo</b><span>Lições curtas e sem vidas para perder.</span>¦<b>Apprends Python pas à pas</b><span>Des leçons courtes, sans vies à perdre.</span>
+"Terminada":`${hechas} de ${n} lecciones`¦"Finished":`${hechas} of ${n} lessons`¦"Concluída":`${hechas} de ${n} lições`¦"Terminée":`${hechas} sur ${n} leçons`
+"Tu progreso se guarda en tu cuenta.":"Tu progreso se guarda solo en este dispositivo."¦"Your progress is saved in your account.":"Your progress is saved only on this device."¦"Seu progresso fica salvo na sua conta.":"Seu progresso fica salvo só neste aparelho."¦"Tes progrès sont enregistrés dans ton compte.":"Tes progrès sont enregistrés seulement sur cet appareil."
+>Empezar de cero<¦>Start from scratch<¦>Começar do zero<¦>Repartir de zéro<
+`Lección ${sig+1} de ${LECCIONES.length}`:"Curso terminado"¦`Lesson ${sig+1} of ${LECCIONES.length}`:"Course finished"¦`Lição ${sig+1} de ${LECCIONES.length}`:"Curso concluído"¦`Leçon ${sig+1} sur ${LECCIONES.length}`:"Cours terminé"
+"Sigue con los retos"¦"Carry on with the challenges"¦"Continue com os desafios"¦"Continue avec les défis"
+>Empezar</button>¦>Start</button>¦>Começar</button>¦>Commencer</button>
+Regar ${plural(¦Water ${plural(¦Regar ${plural(¦Arroser ${plural(
+Repasar ${plural(¦Review ${plural(¦Rever ${plural(¦Revoir ${plural(
+"¿Seguro? Toca otra vez para borrar tu progreso"¦"Are you sure? Tap again to erase your progress"¦"Tem certeza? Toque de novo para apagar seu progresso"¦"Tu confirmes ? Touche encore pour effacer tes progrès"
+aria-label="Variables"¦aria-label="Variables"¦aria-label="Variáveis"¦aria-label="Variables"
+aria-label="Paso anterior"¦aria-label="Previous step"¦aria-label="Passo anterior"¦aria-label="Étape précédente"
+aria-label="Salir de la lección"¦aria-label="Leave the lesson"¦aria-label="Sair da lição"¦aria-label="Quitter la leçon"
+aria-label="Progreso"¦aria-label="Progress"¦aria-label="Progresso"¦aria-label="Progression"
+"A practicar"¦"Let’s practise"¦"Vamos praticar"¦"À toi de jouer"
+<span>Tiene que salir</span>¦<span>Expected output</span>¦<span>Tem que sair</span>¦<span>Résultat attendu</span>
+>Vamos a por esta otra vez<¦>Let’s try this one again<¦>Vamos tentar esta de novo<¦>On réessaie celle-ci<
+>Lo tengo claro<¦>I’m sure<¦>Tenho certeza<¦>J’en suis sûr<
+>Creo que sí<¦>I think so<¦>Acho que sim<¦>Je crois<
+/^(Un error|Nada)$/¦/^(An error|Nothing)$/¦/^(Um erro|Nada)$/¦/^(Une erreur|Rien)$/
+aria-label="Tu respuesta" placeholder="Tu respuesta"¦aria-label="Your answer" placeholder="Your answer"¦aria-label="Sua resposta" placeholder="Sua resposta"¦aria-label="Ta réponse" placeholder="Ta réponse"
+aria-label="Quitar ${¦aria-label="Remove ${¦aria-label="Tirar ${¦aria-label="Enlever ${
+"¡Eso es!"¦"That’s it!"¦"Isso mesmo!"¦"C’est ça !"
+"Lo sabías mejor de lo que creías. Lo repasarás otra vez para fijarlo.":"Lo tenías claro y no era eso. Míralo con calma: vuelve al final."¦"You knew it better than you thought. You’ll review it again to make it stick.":"You were sure and it wasn’t that. Take your time: it comes back at the end."¦"Você sabia mais do que achava. Vai rever de novo para fixar.":"Você tinha certeza e não era isso. Olhe com calma: volta no final."¦"Tu le savais mieux que tu ne le croyais. Tu le reverras pour bien le retenir.":"Tu en étais sûr et ce n’était pas ça. Prends ton temps : ça revient à la fin."
+>Seguir</button>¦>Continue</button>¦>Continuar</button>¦>Continuer</button>
+"Repaso terminado"¦"Review finished"¦"Revisão concluída"¦"Révision terminée"
+"¡Has terminado el curso!"¦"You finished the course!"¦"Você terminou o curso!"¦"Tu as terminé le cours !"
+`¡«${unidad.nombre}», terminada!`:"¡Lección terminada!"¦`“${unidad.nombre}” finished!`:"Lesson finished!"¦`“${unidad.nombre}” concluída!`:"Lição concluída!"¦`« ${unidad.nombre} », terminée !`:"Leçon terminée !"
+`Has acertado ${pyBien} de ${pyTotal} pasos.`¦`You got ${pyBien} of ${pyTotal} steps right.`¦`Você acertou ${pyBien} de ${pyTotal} passos.`¦`Tu as réussi ${pyBien} étapes sur ${pyTotal}.`
+`${primera} de ${ejercicios} a la primera. ${fallados.size===1?"El fallo te espera":"Los fallos te esperan"} en el repaso.`:ejercicios===1?"A la primera.":`Todo a la primera: ${ejercicios} de ${ejercicios}.`¦`${primera} of ${ejercicios} on the first try. ${fallados.size===1?"The mistake is":"The mistakes are"} waiting in the review.`:ejercicios===1?"On the first try.":`All on the first try: ${ejercicios} of ${ejercicios}.`¦`${primera} de ${ejercicios} de primeira. ${fallados.size===1?"O erro espera":"Os erros esperam"} você na revisão.`:ejercicios===1?"De primeira.":`Tudo de primeira: ${ejercicios} de ${ejercicios}.`¦`${primera} sur ${ejercicios} du premier coup. ${fallados.size===1?"L’erreur t’attend":"Les erreurs t’attendent"} dans la révision.`:ejercicios===1?"Du premier coup.":`Tout du premier coup : ${ejercicios} sur ${ejercicios}.`
+` Como Python, ${pyBien} de ${pyTotal}.`¦` As Python, ${pyBien} of ${pyTotal}.`¦` Como Python, ${pyBien} de ${pyTotal}.`¦` En tant que Python, ${pyBien} sur ${pyTotal}.`
+<h2>Ahora sabes</h2>¦<h2>Now you know</h2>¦<h2>Agora você sabe</h2>¦<h2>Maintenant, tu sais</h2>
+["L","M","X","J","V","S","D"]¦["M","T","W","T","F","S","S"]¦["S","T","Q","Q","S","S","D"]¦["L","M","M","J","V","S","D"]
+>Siguiente: ${prox.nombre}<¦>Next: ${prox.nombre}<¦>Próxima: ${prox.nombre}<¦>Suivante : ${prox.nombre}<
+id="volver">Volver</button>¦id="volver">Back</button>¦id="volver">Voltar</button>¦id="volver">Retour</button>
+"Ese correo no parece completo. Revísalo."¦"That email doesn’t look complete. Check it."¦"Esse e-mail não parece completo. Confira."¦"Cet e-mail ne semble pas complet. Vérifie-le."
+"La contraseña necesita 8 caracteres como mínimo."¦"The password needs at least 8 characters."¦"A senha precisa de pelo menos 8 caracteres."¦"Le mot de passe doit avoir au moins 8 caractères."
+"Esa contraseña es muy fácil de adivinar. Prueba otra."¦"That password is too easy to guess. Try another."¦"Essa senha é muito fácil de adivinhar. Tente outra."¦"Ce mot de passe est trop facile à deviner. Essaies-en un autre."
+"Marca la casilla de la edad para crear la cuenta."¦"Tick the age box to create the account."¦"Marque a caixa da idade para criar a conta."¦"Coche la case de l’âge pour créer le compte."
+"Ya hay una cuenta con ese correo. Prueba a entrar."¦"There’s already an account with that email. Try signing in."¦"Já existe uma conta com esse e-mail. Tente entrar."¦"Il y a déjà un compte avec cet e-mail. Essaie de te connecter."
+"Demasiados intentos seguidos. Espera una hora."¦"Too many attempts in a row. Wait an hour."¦"Muitas tentativas seguidas. Espere uma hora."¦"Trop d’essais de suite. Attends une heure."
+"El correo o la contraseña no coinciden."¦"The email or password doesn’t match."¦"O e-mail ou a senha não conferem."¦"L’e-mail ou le mot de passe ne correspond pas."
+"Demasiados intentos seguidos. Espera un rato."¦"Too many attempts in a row. Wait a while."¦"Muitas tentativas seguidas. Espere um pouco."¦"Trop d’essais de suite. Attends un peu."
+>Elige idioma</h1><p>Toca una línea y seguimos en ese idioma.</p>¦>Choose a language</h1><p>Tap a line and we’ll carry on in that language.</p>¦>Escolha o idioma</h1><p>Toque em uma linha e seguimos nesse idioma.</p>¦>Choisis ta langue</h1><p>Touche une ligne et on continue dans cette langue.</p>
+>Aprende Python paso a paso</h1><p>Con una cuenta, tu progreso te sigue a cualquier dispositivo.</p>¦>Learn Python step by step</h1><p>With an account, your progress follows you to any device.</p>¦>Aprenda Python passo a passo</h1><p>Com uma conta, seu progresso acompanha você em qualquer aparelho.</p>¦>Apprends Python pas à pas</h1><p>Avec un compte, tes progrès te suivent sur tous tes appareils.</p>
+id="nueva">Crear cuenta<¦id="nueva">Create account<¦id="nueva">Criar conta<¦id="nueva">Créer un compte<
+id="tengo">Ya tengo cuenta<¦id="tengo">I have an account<¦id="tengo">Já tenho conta<¦id="tengo">J’ai déjà un compte<
+>Empezar sin cuenta<¦>Start without an account<¦>Começar sem conta<¦>Commencer sans compte<
+"Crear cuenta":"Entrar"¦"Create account":"Sign in"¦"Criar conta":"Entrar"¦"Créer un compte":"Se connecter"
+<label>Correo<¦<label>Email<¦<label>E-mail<¦<label>E-mail<
+<label>Contraseña<¦<label>Password<¦<label>Senha<¦<label>Mot de passe<
+Guárdala bien: todavía no podemos recuperarla por correo.¦Keep it safe: we can’t recover it by email yet.¦Guarde bem: ainda não podemos recuperá-la por e-mail.¦Garde-le bien : nous ne pouvons pas encore le récupérer par e-mail.
+<span>Tengo 14 años o más y he leído <a href="#privacidad" target="_blank">qué datos guardamos</a>.</span>¦<span>I’m 14 or older and I’ve read <a href="#privacidad" target="_blank">what data you keep</a>.</span>¦<span>Tenho 14 anos ou mais e li <a href="#privacidad" target="_blank">quais dados vocês guardam</a>.</span>¦<span>J’ai 15 ans ou plus et j’ai lu <a href="#privacidad" target="_blank">quelles données vous gardez</a>.</span>
+"Ya tengo cuenta":"Crear una cuenta nueva"¦"I have an account":"Create a new account"¦"Já tenho conta":"Criar uma conta nova"¦"J’ai déjà un compte":"Créer un nouveau compte"
+"No hemos podido conectar. Comprueba la conexión y prueba otra vez."¦"We couldn’t connect. Check your connection and try again."¦"Não conseguimos conectar. Verifique a conexão e tente de novo."¦"Connexion impossible. Vérifie ta connexion et réessaie."
+"Un momento…"¦"One moment…"¦"Um momento…"¦"Un instant…"
+>Tu cuenta</h2>¦>Your account</h2>¦>Sua conta</h2>¦>Ton compte</h2>
+Tu progreso se guarda en tu cuenta. Entra con ella en otro dispositivo y sigue donde lo dejaste.¦Your progress is saved in your account. Sign in on another device and pick up where you left off.¦Seu progresso fica salvo na sua conta. Entre com ela em outro aparelho e continue de onde parou.¦Tes progrès sont enregistrés dans ton compte. Connecte-toi sur un autre appareil et reprends où tu en étais.
+>Cerrar sesión<¦>Sign out<¦>Sair da conta<¦>Se déconnecter<
+>Borrar la cuenta</button>¦>Delete the account</button>¦>Apagar a conta</button>¦>Supprimer le compte</button>
+"No hemos podido guardar lo último. Comprueba la conexión antes de salir."¦"We couldn’t save your latest progress. Check your connection before signing out."¦"Não conseguimos salvar o mais recente. Verifique a conexão antes de sair."¦"Impossible d’enregistrer tes derniers progrès. Vérifie ta connexion avant de te déconnecter."
+"¿Seguro? Toca otra vez: se borran la cuenta y el progreso"¦"Are you sure? Tap again: your account and progress will be deleted"¦"Tem certeza? Toque de novo: a conta e o progresso serão apagados"¦"Tu confirmes ? Touche encore : le compte et les progrès seront supprimés"
+"No hemos podido borrarla. Comprueba la conexión y prueba otra vez."¦"We couldn’t delete it. Check your connection and try again."¦"Não conseguimos apagar. Verifique a conexão e tente de novo."¦"Suppression impossible. Vérifie ta connexion et réessaie."
+<h2 tabindex="-1">Qué datos guardamos</h2>¦<h2 tabindex="-1">What data we keep</h2>¦<h2 tabindex="-1">Quais dados guardamos</h2>¦<h2 tabindex="-1">Quelles données nous gardons</h2>
+<h3>Sin cuenta</h3><p>Nada sale de tu dispositivo. El progreso se queda en este navegador.</p>¦<h3>Without an account</h3><p>Your progress never leaves your device. It stays in this browser.</p>¦<h3>Sem conta</h3><p>Seu progresso não sai do seu aparelho. Ele fica neste navegador.</p>¦<h3>Sans compte</h3><p>Tes progrès ne quittent pas ton appareil. Ils restent dans ce navigateur.</p>
+<h3>Con cuenta</h3><p>Tu correo, tu contraseña cifrada y tu progreso, incluido el código que escribes. Sirven para que entres y sigas donde lo dejaste.</p>¦<h3>With an account</h3><p>Your email, your encrypted password and your progress, including the code you write. They let you sign in and pick up where you left off.</p>¦<h3>Com conta</h3><p>Seu e-mail, sua senha cifrada e seu progresso, incluindo o código que você escreve. Servem para você entrar e continuar de onde parou.</p>¦<h3>Avec un compte</h3><p>Ton e-mail, ton mot de passe chiffré et tes progrès, y compris le code que tu écris. Ils servent à te connecter et à reprendre où tu en étais.</p>
+<h3>Dónde</h3><p>En servidores de Supabase en Fráncfort (Alemania). La web se sirve desde GitHub Pages. Los dos reciben tu dirección IP al conectarte.</p>¦<h3>Where</h3><p>On Supabase servers in Frankfurt (Germany). The site is served by GitHub Pages. Both receive your IP address when you connect.</p>¦<h3>Onde</h3><p>Em servidores da Supabase em Frankfurt (Alemanha). O site é servido pelo GitHub Pages. Os dois recebem seu endereço IP quando você se conecta.</p>¦<h3>Où</h3><p>Sur des serveurs de Supabase à Francfort (Allemagne). Le site est servi par GitHub Pages. Les deux reçoivent ton adresse IP quand tu te connectes.</p>
+<h3>Contra los abusos</h3><p>Al crear una cuenta guardamos una huella cifrada de tu dirección IP. Se borra a partir de una hora, con el siguiente registro.</p>¦<h3>Against abuse</h3><p>When you create an account we keep a scrambled fingerprint of your IP address. It’s deleted after an hour, when the next person signs up.</p>¦<h3>Contra abusos</h3><p>Ao criar uma conta, guardamos uma impressão cifrada do seu endereço IP. Ela é apagada depois de uma hora, no cadastro seguinte.</p>¦<h3>Contre les abus</h3><p>À la création d’un compte, nous gardons une empreinte chiffrée de ton adresse IP. Elle est supprimée après une heure, à l’inscription suivante.</p>
+<h3>Qué no hacemos</h3><p>No hay publicidad ni analítica.</p>¦<h3>What we don’t do</h3><p>There are no ads and no analytics.</p>¦<h3>O que não fazemos</h3><p>Não há publicidade nem análise de uso.</p>¦<h3>Ce que nous ne faisons pas</h3><p>Il n’y a ni publicité ni mesure d’audience.</p>
+<h3>Borrarlo todo</h3><p>En Tú, Tu cuenta, Borrar la cuenta. Se borran al momento la cuenta y el progreso.</p>¦<h3>Deleting everything</h3><p>In You, Your account, Delete the account. The account and progress are deleted right away.</p>¦<h3>Apagar tudo</h3><p>Em Você, Sua conta, Apagar a conta. A conta e o progresso são apagados na hora.</p>¦<h3>Tout supprimer</h3><p>Dans Toi, Ton compte, Supprimer le compte. Le compte et les progrès sont supprimés aussitôt.</p>
+<h2>Planes</h2><p>Los tres incluyen lo mismo: el curso, el jardín, los retos y los proyectos. Cambia cada cuánto pagas.</p>¦<h2>Plans</h2><p>All three include the same: the course, the garden, the challenges and the projects. What changes is how often you pay.</p>¦<h2>Planos</h2><p>Os três incluem o mesmo: o curso, o jardim, os desafios e os projetos. Muda a frequência com que você paga.</p>¦<h2>Formules</h2><p>Les trois incluent la même chose : le cours, le jardin, les défis et les projets. Seule la fréquence de paiement change.</p>
+aria-label="País"¦aria-label="Country"¦aria-label="País"¦aria-label="Pays"
+"Brote",mes,"cada mes","Para probar sin prisa."¦"Sprout",mes,"every month","To try it without hurry."¦"Broto",mes,"por mês","Para experimentar sem pressa."¦"Pousse",mes,"par mois","Pour essayer sans se presser."
+"Flor",anyo,"cada año",`Sale a ${dinero(Math.round(anyo/12*100)/100)} al mes.`¦"Flower",anyo,"every year",`That’s ${dinero(Math.round(anyo/12*100)/100)} a month.`¦"Flor",anyo,"por ano",`Sai a ${dinero(Math.round(anyo/12*100)/100)} por mês.`¦"Fleur",anyo,"par an",`Soit ${dinero(Math.round(anyo/12*100)/100)} par mois.`
+"Árbol",siempre,"una sola vez","Pagas una vez y es tuyo."¦"Tree",siempre,"just once","Pay once and it’s yours."¦"Árvore",siempre,"uma única vez","Você paga uma vez e é seu."¦"Arbre",siempre,"une seule fois","Tu paies une fois et c’est à toi."
+<b>Hoy no se paga nada</b><p>Todavía no se puede contratar ningún plan. Mientras tanto, todo Bugi está abierto.</p>¦<b>Nothing to pay today</b><p>You can’t buy any plan yet. In the meantime, all of Bugi is open.</p>¦<b>Hoje não se paga nada</b><p>Ainda não dá para contratar nenhum plano. Enquanto isso, o Bugi inteiro está aberto.</p>¦<b>Rien à payer aujourd’hui</b><p>Aucune formule n’est encore en vente. En attendant, tout Bugi est ouvert.</p>
+>Seguir aprendiendo<¦>Keep learning<¦>Continuar aprendendo<¦>Continuer à apprendre<
+"Precios en euros.":`Equivale a ${¦"Prices in euros.":`Equivalent to ${¦"Preços em euros.":`Equivale a ${¦"Prix en euros.":`Équivaut à ${
+, con el cambio del Banco Central Europeo del ${¦, at the European Central Bank rate of ${¦, pelo câmbio do Banco Central Europeu de ${¦, au taux de la Banque centrale européenne du ${
+, redondeado.`¦, rounded.`¦, arredondado.`¦, arrondi.`
+"¡Jardín regado!"¦"Garden watered!"¦"Jardim regado!"¦"Jardin arrosé !"
+"Eres Python. Toca la línea que lees ahora."¦"You are Python. Tap the line you read now."¦"Você é o Python. Toque na linha que você lê agora."¦"Tu es Python. Touche la ligne que tu lis maintenant."
+`Eres Python. ¿Qué guardas en ${q.k}?`¦`You are Python. What do you store in ${q.k}?`¦`Você é o Python. O que você guarda em ${q.k}?`¦`Tu es Python. Que ranges-tu dans ${q.k} ?`
+"Eres Python. ¿Qué sacas en pantalla?"¦"You are Python. What do you show on screen?"¦"Você é o Python. O que você mostra na tela?"¦"Tu es Python. Qu’affiches-tu à l’écran ?"
+"Casi. "¦"Almost. "¦"Quase. "¦"Presque. "

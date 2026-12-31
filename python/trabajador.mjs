@@ -7,7 +7,7 @@ addEventListener("unhandledrejection", e => { if (!cargado) postMessage({ roto: 
 const listo = (async () => {
   const [py, motor] = await Promise.all([loadPyodide({ jsglobals: {} }), fetch("motor.py" + version).then(r => { if (!r.ok) throw Error("motor"); return r.text(); })]);
   py.FS.writeFile("motor.py", motor);
-  py.runPython("import sys, json\nsys.path.insert(0, '.')\nimport motor\ndef pide(t):\n    p = json.loads(t)\n    return json.dumps(motor.corre(p['codigo'], p.get('resp') or [], p.get('mapa')))");
+  py.runPython("import sys, json\nsys.path.insert(0, '.')\nimport motor\ndef pide(t):\n    p = json.loads(t)\n    return json.dumps(motor.corre(p['codigo'], p.get('resp') or [], p.get('mapa'), nombres=p.get('nombres')))");
   // Los programas compartidos por enlace no son de fiar: sin red, sin almacenamiento y sin acceso a JavaScript
   for (const n of ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "indexedDB", "caches", "BroadcastChannel", "Worker", "importScripts", "WebTransport"])
     for (let o = self; o; o = Object.getPrototypeOf(o)) if (Object.hasOwn(o, n)) { try { Object.defineProperty(o, n, { value: undefined }); } catch {} }

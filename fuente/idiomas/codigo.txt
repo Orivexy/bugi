@@ -1,0 +1,320 @@
+# español ¦ inglés ¦ portugués ¦ francés. Palabras y frases del código de ejemplo. Lo que no está aquí se queda igual.
+avanza¦move¦avanca¦avance
+derecha¦right¦direita¦droite
+izquierda¦left¦esquerda¦gauche
+come¦eat¦come¦mange
+salta¦jump¦pula¦saute
+pinta¦paint¦pinta¦peins
+lee¦read¦le¦lis
+libre¦is_clear¦livre¦libre
+hay_hoja¦on_leaf¦tem_folha¦sur_feuille
+hay_charco¦puddle_ahead¦tem_poca¦flaque_devant
+hay_cartel¦on_sign¦tem_placa¦sur_panneau
+Alumno¦Student¦Aluno¦Eleve
+alto¦height¦altura¦hauteur
+anda¦walk¦anda¦marche
+animales¦animals¦animais¦animaux
+aprobados¦passed¦aprovados¦admis
+avisa¦warn¦avisa¦avertis
+baja¦go_down¦desce¦descends
+bien¦good¦ok¦ok
+binario¦binary¦binario¦binaire
+brazo¦arm¦braco¦bras
+cambia¦change¦muda¦change
+cambio¦change¦troco¦monnaie
+capicua¦palindrome¦palindromo¦palindrome
+capital¦capital¦capital¦capitale
+carnet¦licence¦carteira¦permis
+cesta¦basket¦cesta¦panier
+cifra¦encode¦cifra¦chiffre
+cifras¦digits¦digitos¦chiffres
+ciudad¦city¦cidade¦ville
+clase¦group¦turma¦classe
+clave¦password¦senha¦mot
+Coche¦Car¦Carro¦Voiture
+colores¦colors¦cores¦couleurs
+compra¦shopping¦compras¦courses
+comprime¦compress¦comprime¦comprime
+comunes¦common¦comuns¦communs
+cuenta¦count¦conta¦compte
+Cuenta¦Account¦Conta¦Compte
+dato¦data¦dado¦donnee
+despues¦after¦depois¦apres
+dia¦day¦dia¦jour
+dias¦days¦dias¦jours
+dichas¦guessed¦ditas¦dites
+dinero¦money¦dinheiro¦argent
+divide¦divide¦divide¦divise
+doble¦double¦dobro¦double
+dos¦two¦dois¦deux
+dos cosas¦two things¦duas coisas¦deux choses
+dos_cosas¦two_things¦duas_coisas¦deux_choses
+eco¦echo¦eco¦echo
+edad¦age¦idade¦age
+edades¦ages¦idades¦ages
+escribe¦show¦escreve¦affiche
+extremos¦ends¦extremos¦extremes
+fila¦row¦linha¦rangee
+fin¦end¦fim¦fin
+frase¦sentence¦frase¦phrase
+frutas¦fruits¦frutas¦fruits
+gana¦wins¦ganha¦gagne
+Gato¦Cat¦Gato¦Chat
+gira¦spin¦gira¦tourne
+giro¦spin¦giro¦tour
+giros¦turns¦giros¦tours
+grita¦shout¦grita¦crie
+grupos¦groups¦grupos¦groupes
+habla¦speak¦fala¦parle
+hecha¦done¦feita¦faite
+hora¦hour¦hora¦heure
+Hucha¦MoneyBox¦Cofrinho¦Tirelire
+iniciales¦initials¦iniciais¦initiales
+invierte¦invert¦inverte¦inverse
+iva¦tax¦imposto¦taxe
+junta¦squash¦junta¦colle
+lado¦side¦lado¦cote
+lados¦sides¦lados¦cotes
+ladra¦bark¦late¦aboie
+larga¦longest¦longa¦longue
+letra¦letter¦letra¦lettre
+letras¦letters¦letras¦lettres
+lista¦my_list¦minha_lista¦ma_liste
+Lista¦TodoList¦ListaTarefas¦ListeTaches
+mas¦plus_one¦mais_um¦plus_un
+mayor¦biggest¦maior¦plus_grand
+mayores¦above¦maiores¦plus_grands
+mcd¦gcd¦mdc¦pgcd
+media¦average¦media¦moyenne
+mejor¦best¦melhor¦meilleur
+menor¦smallest¦menor¦plus_petit
+menu¦menu¦menu¦menu
+mete¦put¦guarda¦ajoute
+mi edad¦my age¦minha idade¦mon age
+mi_edad¦my_age¦minha_idade¦mon_age
+mi nombre¦my name¦meu nome¦mon nom
+mi_nombre¦my_name¦meu_nome¦mon_nom
+mira¦look¦olha¦regarde
+mismas¦same¦mesmas¦memes
+mitad¦half¦metade¦moitie
+Moto¦Bike¦Moto¦Moto
+nombre¦name¦nome¦nom
+nombres¦names¦nomes¦noms
+nota¦grade¦nota¦note
+Nota¦Grade¦Nota¦Note
+notas¦grades¦notas¦notes
+nta¦grde¦nta¦nte
+numero¦number¦numero¦nombre
+orden¦order¦ordem¦ordre
+ordena¦sort_list¦ordena¦trie
+palabra¦word¦palavra¦mot
+pares¦evens¦pares¦pairs
+parte¦part¦parte¦partie
+paso¦step¦passo¦pas
+pasos¦steps¦passos¦nb_pas
+patas¦legs¦patas¦pattes
+Pato¦Duck¦Pato¦Canard
+Perro¦Dog¦Cachorro¦Chien
+personas¦people¦pessoas¦personnes
+plana¦flat¦plana¦plate
+pon¦add¦poe¦ajoute
+precio¦price¦preco¦prix
+precios¦prices¦precos¦prix_liste
+primo¦prime¦primo¦premier
+primos¦primes¦primos¦premiers
+prueba¦test¦teste¦essai
+punto¦point¦ponto¦point
+puntos¦points¦pontos¦points
+quedan¦remaining¦faltam¦restantes
+radio¦radius¦raio¦rayon
+raiz¦root¦raiz¦racine
+rama¦branch¦ramo¦branche
+recoge¦collect¦recolhe¦ramasse
+resta¦subtract¦subtrai¦soustrait
+resto¦rest¦resto¦reste
+reves¦backwards¦inverso¦envers
+rival¦rival¦rival¦rival
+rodea¦go_around¦contorna¦contourne
+romano¦roman¦romano¦romain
+ronda¦play_round¦rodada¦manche
+ruedas¦wheels¦rodas¦roues
+sabe¦knows¦sabe¦sait
+saca¦take¦retira¦retire
+saldo¦balance¦saldo¦solde
+saluda¦greet¦sauda¦salue
+saludo¦greeting¦saudacao¦salutation
+segundo¦second¦segundo¦deuxieme
+segura¦secure¦segura¦sur
+siguiente¦next_one¦proximo¦suivant
+stock¦stock¦estoque¦stock
+sube¦go_up¦sobe¦monte
+suma¦add_up¦soma¦somme
+tabla¦table¦tabela¦tableau
+tacha¦cross_off¦risca¦coche
+tapa¦mask¦esconde¦masque
+tapada¦masked¦escondida¦cachee
+Tarea¦Task¦Tarefa¦Tache
+tareas¦tasks¦tarefas¦taches
+texto¦text¦texto¦texte
+ultima¦last¦ultima¦derniere
+ultimo¦last¦ultimo¦dernier
+unicos¦unique¦unicos¦uniques
+ve¦go¦vai¦va
+veces¦times¦vezes¦fois
+vecinas¦neighbors¦vizinhas¦voisines
+vence¦beats¦vence¦bat
+ver¦show¦mostra¦montre
+vidas¦lives¦vidas¦vies
+vocales¦vowels¦vogais¦voyelles
+votos¦votes¦votos¦votes
+ni¦nor¦ou¦ou
+Hola¦Hello¦Olá¦Salut
+hola¦hello¦oi¦salut
+HOLA¦HELLO¦OI¦SALUT
+hola que tal¦how are you¦como vai você¦comment ça va
+qué tal¦how are you¦como vai¦ça va
+Soy Bugi¦I'm Bugi¦Eu sou o Bugi¦Je suis Bugi
+Buenas¦Hi¦Oi¦Coucou
+Muy buenas¦Hi there¦Tudo bem¦Coucou toi
+Buenos días¦Good morning¦Bom dia¦Bonjour
+Buenas tardes¦Good afternoon¦Boa tarde¦Bon après-midi
+Adiós¦Bye¦Tchau¦Au revoir
+adiós¦bye¦tchau¦au revoir
+Uno¦One¦Um¦Un
+Dos¦Two¦Dois¦Deux
+Tres¦Three¦Três¦Trois
+Cuatro¦Four¦Quatro¦Quatre
+uno¦one¦um¦un
+Preparados¦Ready¦Preparar¦À vos marques
+Listos¦Set¦Apontar¦Prêts
+Listo¦Ready¦Pronto¦Prêt
+Ya¦Go¦Já¦Partez
+Tengo¦I'm¦Tenho¦J'ai
+Tengo {n} gatos¦I have {n} cats¦Tenho {n} gatos¦J'ai {n} chats
+Tengo 3 gatos¦I have 3 cats¦Tenho 3 gatos¦J'ai 3 chats
+Tengo n gatos¦I have n cats¦Tenho n gatos¦J'ai n chats
+¿Tu nombre?¦Your name?¦Seu nome?¦Ton nom ?
+¿Nombre?¦Name?¦Nome?¦Nom ?
+¿Edad?¦Age?¦Idade?¦Âge ?
+¿Dónde vives?¦Where do you live?¦Onde você mora?¦Où habites-tu ?
+¿Cómo te llamas?¦What's your name?¦Qual é o seu nome?¦Comment tu t'appelles ?
+¿Qué respondo?¦What do I answer?¦O que eu respondo?¦Je réponds quoi ?
+Tú:¦You:¦Você:¦Toi :
+Número:¦Number:¦Número:¦Nombre :
+Orden:¦Order:¦Ordem:¦Ordre :
+Cuánto:¦How much:¦Quanto:¦Combien :
+Letra:¦Letter:¦Letra:¦Lettre :
+Vidas:¦Lives:¦Vidas:¦Vies :
+Total:¦Total:¦Total:¦Total :
+Tu jugada:¦Your move:¦Sua jogada:¦Ton coup :
+Aprobado¦Pass¦Aprovado¦Admis
+Suspenso¦Fail¦Reprovado¦Recalé
+Sobresaliente¦Excellent¦Excelente¦Excellent
+A repasar¦Review it¦Revisar¦À revoir
+Fin¦End¦Fim¦Fin
+Exacto¦Exactly¦Exato¦Exact
+Bien¦Good¦Bom¦Bien
+Otra vez¦Try again¦De novo¦Encore
+Calor¦Hot¦Quente¦Chaud
+Fresco¦Cool¦Fresco¦Frais
+Puedes conducir¦You can drive¦Você pode dirigir¦Tu peux conduire
+Positivo¦Positive¦Positivo¦Positif
+Cero¦Zero¦Zero¦Zéro
+Entra¦Come in¦Entra¦Entre
+Fuera¦Out¦Fora¦Dehors
+sábado¦saturday¦sábado¦samedi
+domingo¦sunday¦domingo¦dimanche
+lunes¦monday¦segunda¦lundi
+Fiesta¦Party¦Festa¦Fête
+Clase¦Class¦Aula¦Cours
+Alto¦High¦Alto¦Haut
+Medio¦Medium¦Médio¦Moyen
+Ja¦Ha¦Ha¦Ha
+Despegue¦Liftoff¦Decolar¦Décollage
+pera¦pear¦pera¦poire
+mango¦mango¦manga¦mangue
+uva¦grape¦uva¦raisin
+rojo¦red¦vermelho¦rouge
+azul¦blue¦azul¦bleu
+verde¦green¦verde¦vert
+"gato", "perro"¦"cat", "dog"¦"gato", "cachorro"¦"chat", "chien"
+pan¦bread¦pão¦pain
+leche¦milk¦leite¦lait
+sal¦salt¦sal¦sel
+té¦tea¦chá¦thé
+sí¦yes¦sim¦oui
+no¦no¦não¦non
+Sí¦Yes¦Sim¦Oui
+No¦No¦Não¦Non
+Cuidado¦Careful¦Cuidado¦Attention
+Está¦It's there¦Está¦Il y est
+tiene {edad} años¦is {age}¦tem {idade} anos¦a {age} ans
+Pronto, {edad + 1}¦Soon, {age + 1}¦Logo, {idade + 1}¦Bientôt, {age + 1}
+Tienes {edad} años¦You are {age}¦Você tem {idade} anos¦Tu as {age} ans
+Te faltan {18 - edad años¦Years to go: {18 - age¦Faltam {18 - idade anos¦Il te manque {18 - age ans
+Te faltan {18 - edad} años¦Years to go: {18 - age}¦Faltam {18 - idade} anos¦Il te manque {18 - age} ans
+Cuesta {precio} euros¦It costs {price} euros¦Custa {preco} euros¦Ça coûte {prix} euros
+Hay¦Found¦Tem¦Trouvé
+Falta¦Missing¦Falta¦Manque
+Italia¦Italy¦Itália¦Italie
+Francia¦France¦França¦France
+Roma¦Rome¦Roma¦Rome
+París¦Paris¦Paris¦Paris
+Eso no es un número¦That's not a number¦Isso não é um número¦Ce n'est pas un nombre
+Error¦Error¦Erro¦Erreur
+Ojo¦Watch out¦Opa¦Oups
+Solo números, por favor¦Numbers only, please¦Só números, por favor¦Des chiffres, s'il te plaît
+Imposible¦Impossible¦Impossível¦Impossible
+Grande¦Big¦Grande¦Grand
+Corta¦Short¦Curta¦Court
+Vale¦Fine¦Boa¦Bon
+Guau¦Woof¦Au au¦Ouaf
+Miau¦Meow¦Miau¦Miaou
+Pío¦Quack¦Quá¦Coin coin
+Luna¦Luna¦Luna¦Luna
+dieciséis¦sixteen¦dezesseis¦seize
+Sopa¦Soup¦Sopa¦Soupe
+sopa¦soup¦sopa¦soupe
+Par¦Even¦Par¦Pair
+Impar¦Odd¦Ímpar¦Impair
+Más alto¦Higher¦Mais alto¦Plus haut
+Más bajo¦Lower¦Mais baixo¦Plus bas
+Acertaste¦You got it¦Acertou¦Trouvé
+reconocer¦racecar¦arara¦kayak
+mariposa¦butterfly¦borboleta¦papillon
+mariposa7¦butterfly7¦borboleta7¦papillon7
+No se puede¦Not possible¦Não dá¦Impossible
+me gusta programar mucho¦i really like programming¦eu gosto de programar¦je programme tous les jours
+Has dicho¦You said¦Você disse¦Tu as dit
+Me llamo Robi¦I'm Robi¦Eu sou o Robi¦Je suis Robi
+No te entiendo¦I don't understand¦Não entendi¦Je ne comprends pas
+Hasta luego¦See you¦Até logo¦À bientôt
+Aprendido¦Learned¦Aprendido¦Appris
+Con piña no¦No pineapple¦Sem abacaxi¦Sans ananas
+Cantidad no válida¦Invalid amount¦Valor inválido¦Montant invalide
+salir¦exit¦sair¦quitter
+sacar¦withdraw¦sacar¦retirer
+mucho¦lots¦muito¦beaucoup
+Has ganado¦You won¦Você ganhou¦Tu as gagné
+Era¦It was¦Era¦C'était
+piedra¦rock¦pedra¦pierre
+papel¦paper¦papel¦feuille
+tijera¦scissors¦tesoura¦ciseaux
+Empate¦Tie¦Empate¦Égalité
+Ganas¦You win¦Você ganha¦Tu gagnes
+Pierdes¦You lose¦Você perde¦Tu perds
+Leer¦Read¦Ler¦Lire
+Dormir¦Sleep¦Dormir¦Dormir
+Un error¦An error¦Um erro¦Une erreur
+Nada¦Nothing¦Nada¦Rien
+La pregunta¦The question¦A pergunta¦La question
+Siempre 1¦Always 1¦Sempre 1¦Toujours 1
+Un número del 1 al 6¦A number from 1 to 6¦Um número de 1 a 6¦Un nombre de 1 à 6
+Un número del 1 al 5¦A number from 1 to 5¦Um número de 1 a 5¦Un nombre de 1 à 5
+El texto 8¦The text 8¦O texto 8¦Le texte 8
+El número 8¦The number 8¦O número 8¦Le nombre 8
+El número 4¦The number 4¦O número 4¦Le nombre 4
+Un perro hecho con el molde¦A dog made with the mould¦Um cachorro feito com o molde¦Un chien fait avec le moule
+Otro molde¦Another mould¦Outro molde¦Un autre moule
+LUNES¦MONDAY¦SEGUNDA¦LUNDI
+Cuesta 5 euros¦It costs 5 euros¦Custa 5 euros¦Ça coûte 5 euros

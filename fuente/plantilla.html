@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="/*IDIOMA*/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#14203B">
 <title>Bugi: aprende Python paso a paso</title>
-<meta name="description" content="Aprende a programar en Python desde cero, con lecciones cortas, un jardín que se programa y retos que te explican cada error. Sin cuenta.">
-<link rel="canonical" href="https://orivexy.github.io/bugi/">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="iconos/bugi.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="iconos/180.png">
+<meta name="description" content="Aprende a programar en Python desde cero, con lecciones cortas, un jardín que se programa y retos que te explican cada error.">
+<link rel="canonical" href="https://orivexy.github.io/bugi//*RUTA*/">
+/*ALTERNAS*/
+<link rel="manifest" href="/*BASE*/manifest.webmanifest">
+<link rel="icon" href="/*BASE*/iconos/bugi.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/*BASE*/iconos/180.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://orivexy.github.io/bugi/">
 <meta property="og:title" content="Bugi: aprende Python paso a paso">
-<meta property="og:description" content="Lecciones cortas y ejercicios que te explican cada fallo. Sin cuenta.">
+<meta property="og:description" content="Lecciones cortas y ejercicios que te explican cada fallo.">
 <meta property="og:image" content="https://orivexy.github.io/bugi/iconos/portada.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -321,8 +322,61 @@ h1:focus,h2:focus{outline:none}
   .op:not(:disabled):hover{border-color:#8C97B0}.lineas .op:not(:disabled):hover{border-color:#6B7DB3}
   .accion:not(:disabled):hover{background:#1A50E6}.accion.floja:not(:disabled):hover{background:#DFE6F5}
 }
-@media (max-height:700px){.escena h2{font-size:30px}.final .bicho{width:112px}}
+
+/* ---------- Entrada, cuenta y planes ---------- */
+.entrada{background:#3F9E4D}.entrada .escena{min-height:100dvh;padding:0;display:flex}
+.entrada .columna{width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:28px;padding-bottom:150px}
+.entrada .saluda{width:142px;margin:0 0 6px -8px;transform-origin:50% 100%;animation:respira 2.6s ease-in-out infinite}
+.entrada h1{font-size:clamp(38px,11vw,58px);font-weight:900;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.entrada p{font-size:19px;padding:10px 0 20px;text-wrap:pretty}
+.saludos{background:var(--tinta);border-radius:24px;padding:10px;color:#F3F6FF}
+.saludos button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:8px 16px;border-radius:16px;text-align:left}
+.saludos code{font:600 18px var(--codigo)}.saludos b{font-weight:700;font-size:17px;color:#C9D2EA}
+.saludos button:active{background:#33447A}.saludos button:focus-visible{outline-color:var(--sol);outline-offset:-3px}
+.pila{display:grid;gap:12px}.pila .floja{background:#fff;color:var(--tinta);box-shadow:0 4px 0 #D98E00}.pila .enlace{color:var(--tinta);font-size:18px}
+.cuenta .retrato{width:112px}.cuenta h2{text-align:center}.cuenta .centrado{text-align:center;padding-bottom:12px;overflow-wrap:anywhere}
+.cuenta label{display:block;font-weight:700;padding-bottom:14px}.cuenta .campo{margin-top:6px;font-family:var(--texto)}
+.cuenta .marca-si{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:17px;padding:14px 0 6px}
+.marca-si input{flex:none;width:26px;height:26px;accent-color:var(--azul);margin:0}
+.cuenta a,.fino a{color:var(--azul-hondo);text-underline-offset:3px}
+#aviso[role=alert]{color:var(--teja);font-weight:700;font-size:17px;min-height:44px;padding:8px 0}
+.fino{font-size:16px;color:#46516C;text-wrap:pretty}.pagina .fino{padding-top:18px}
+.paises{display:flex;flex-wrap:wrap;gap:8px}.portada .paises{padding-top:18px}
+.paises button{min-height:46px;padding:8px 16px;border-radius:14px;background:#fff;color:var(--tinta);font-weight:700;font-size:16px}
+.paises [aria-pressed=true]{background:var(--tinta);color:#fff}
+.tres{list-style:none;padding:18px 0 0;display:grid;gap:12px}
+.tres li{display:grid;grid-template-columns:92px 1fr;column-gap:16px;align-items:center;background:#fff;border-radius:24px;padding:14px 18px 16px 12px}
+.tres svg{grid-row:1/5;width:92px}.tres h3{font-size:19px;font-weight:800;align-self:end}
+.portada .tres p{padding:0}.portada .tres .precio{font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.portada .tres .cada{font-weight:700;font-size:17px}.portada .tres .nota-plan{font-size:16px;color:var(--gris);padding-top:2px}
+.ahora-gratis{display:flex;gap:16px;align-items:center;padding:26px 0 20px}.ahora-gratis svg{flex:none;width:84px}.ahora-gratis b{font-size:23px;font-weight:900;letter-spacing:-.015em}
+.ajustes{padding-top:24px}a.ficha{text-decoration:none}
+/* Riego y dudas */
+.seca{filter:sepia(.85) saturate(.7) brightness(.82);transform:rotate(-9deg) scaleY(.82);transform-origin:50% 100%}
+.panel .dos{display:flex;gap:4px 16px;flex-wrap:wrap}.panel .dos .enlace{flex:1;white-space:nowrap}.panel .dos svg{vertical-align:-3px;margin-right:7px}
+.leccion:is(.dia,.charco,.noche,.otono,.nieve,.selva,.cueva,.coral,.aurora):not(.explica){background:color-mix(in srgb,var(--cielo) 13%,#fff)}
+.leccion:not(.explica):not(.taller)>main>.columna>.abajo:has(.floja){display:flex;gap:12px;background:color-mix(in srgb,var(--cielo) 13%,#fff)}
+.leccion:not(.taller) .abajo .accion{flex:1.3;padding-inline:10px}.leccion:not(.taller) .abajo .floja{order:-1;flex:1;background:#fff;color:var(--tinta);box-shadow:0 4px 0 #CBD4E8}
+.leccion:not(.taller) .abajo .floja:disabled{color:#66708A;box-shadow:none;background:#F1F4FA}
+.respuesta .ojo{font-weight:700}
+/* Tú eres Python */
+.traza button{display:block;width:100%;text-align:left;padding:6px 16px 6px 30px;white-space:pre-wrap;overflow-wrap:anywhere;opacity:.55;position:relative;font:inherit;color:inherit;user-select:none}
+.traza button.tocable{opacity:1;min-height:44px}.traza button:disabled{cursor:default}
+.traza .tocable:not(.activa)::after{content:"";position:absolute;inset:3px 8px;border:2px dashed #5A6DA6;border-radius:10px;pointer-events:none}
+.traza button:active:not(:disabled){background:#33447A}.traza button:focus-visible{outline-color:var(--sol);outline-offset:-3px}
+.traza .bien{background:#0B6B45;opacity:1}.traza .mal{background:#7A2F10;opacity:1}
+.explica .fichero{flex-wrap:wrap;gap:10px}
+.valor{flex:1 1 28%;min-height:60px;padding:10px 12px;border-radius:14px;background:#fff;color:var(--tinta);font:700 18px/1.3 var(--codigo);overflow-wrap:anywhere;box-shadow:0 4px 0 rgba(20,32,59,.25);transition:transform .08s}
+.valor:active{transform:translateY(4px);box-shadow:none}
+@media (min-width:900px){.tres{grid-template-columns:repeat(3,1fr)}.tres li{display:block;padding:20px 22px 22px}.tres svg{width:120px;margin-left:-10px}.portada .tres .precio{font-size:42px}.traza button.tocable{cursor:pointer}.explica .fichero{max-width:760px;margin:0 auto;width:100%}
+ .entrada .columna{max-width:560px;padding-bottom:210px}.entrada .saluda{width:170px}}
+@media (hover:hover) and (pointer:fine){.saludos button:hover{background:#26345E}.traza .tocable:hover{background:#26345E}.paises button:not([aria-pressed=true]):hover{background:#E4EBFA}.valor:hover{background:#F3F6FD}}
+@media (max-height:700px){.entrada .saluda{width:96px}.escena h2{font-size:30px}.final .bicho{width:112px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.traza{overflow:hidden}
+@media (max-width:350px){.pestanas{gap:0}.pestanas a{font-size:15px;padding-inline:3px}}
+/* entre 900 y 1560 px las tres tiras de plantas van seguidas, sin montarse */
+@media (min-width:900px) and (max-width:1560px){.suelo .lado{left:auto;right:calc(50% + 256px)}.suelo .lado.dcha{right:auto;left:calc(50% + 256px)}.portada .suelo .lado{right:calc(50% + 226px)}.portada .suelo .lado.dcha{right:auto;left:calc(50% + 226px)}}
 </style>
 </head>
 <body>
@@ -330,13 +384,14 @@ h1:focus,h2:focus{outline:none}
 <script>
 /* Generado con fuente/construir.py: no editar index.html a mano */
 const UNIDADES=/*CURSO*/[], JARDIN=/*JARDIN*/[], RETOS=/*RETOS*/[], DIARIO=/*DIARIO*/[], BICHOS=/*BICHOS*/[], PROYECTOS=/*PROYECTOS*/[], SUELTA=/*SUELTA*/[];
+const IDIOMA="/*IDIOMA*/", BASE="/*BASE*/", NOMBRES=/*NOMBRES*/{}, PRECIOS=/*PRECIOS*/{}, COD=IDIOMA==="es"?"":IDIOMA+":";
 const LECCIONES=UNIDADES.flatMap(u=>u.lecciones.map(l=>({...l,escena:u.escena})));
 
 /* ---------- Progreso guardado en el dispositivo ---------- */
-const CLAVE="bugi-prototipo", VACIO=()=>({hechas:[],puntos:0,racha:0,ultimo:"",fallos:[],dias:[],jardin:{},retos:[],bichos:{},diario:"",codigo:{},suelta:[],meta:50,hoy:{d:"",p:0},mejor:0,mio:null});
+const CLAVE="bugi-prototipo", VACIO=()=>({hechas:[],puntos:0,racha:0,ultimo:"",fallos:[],dias:[],jardin:{},retos:[],bichos:{},diario:"",codigo:{},suelta:[],meta:50,hoy:{d:"",p:0},mejor:0,mio:null,visto:false,riego:{},pais:"",sello:0,borrado:0});
 let P=VACIO();
 try{P={...P,...JSON.parse(localStorage.getItem(CLAVE)||"{}")}}catch{}
-const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}};
+const guardar=(cambia=true)=>{if(cambia)P.sello=Date.now();try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}if(cambia)programaSubida()};
 const dia=(d=0)=>{const f=new Date();f.setDate(f.getDate()+d);return f.toLocaleDateString("sv")};
 const rachaHoy=()=>P.ultimo===dia()||P.ultimo===dia(-1)?P.racha:0;
 
@@ -418,7 +473,7 @@ const limpia=s=>s.trim().replace(/^["']|["']$/g,"").replace(/\s+/g," ").toLowerC
 const sinEspacios=s=>limpia(s).replace(/ /g,"");
 const busca=id=>{const [l,n]=id.split("-");if(l==="diario")return DIARIO[n];return LECCIONES.find(x=>x.id===l)?.ej[n]};
 const plural=(n,u,v)=>`${n} ${n===1?u:v}`;
-const abrir=l=>{const c=[];l.ej.forEach((_,n)=>{l.demos.filter(d=>d.antes===n).forEach(d=>c.push(d));c.push(l.id+"-"+n)});sesion(c,l)};
+const abrir=l=>{const c=[];l.ej.forEach((_,n)=>{l.demos.filter(d=>d.antes===n).forEach(d=>c.push(d));c.push(l.id+"-"+n);if(n===2)c.push({py:l.demos[0]})});sesion(c,l)};
 
 /* ---------- Bichos: cada tipo de error es una criatura ---------- */
 const bicho=(k,visto=true,clase="")=>{
@@ -449,11 +504,11 @@ function python(datos,avisa){
       else if(m.roto){tira();mal(m.roto)}
       else if(m.id===id){acaba();m.fallo?mal(m.fallo):bien(m.r)}
     };
-    if(!hilo){hilo=new Worker("python/trabajador.mjs?v=/*VERSION*/",{type:"module"})}
+    if(!hilo){hilo=new Worker(BASE+"python/trabajador.mjs?v=/*VERSION*/",{type:"module"})}
     hilo.addEventListener("message",oye);
     hilo.onerror=e=>{e.preventDefault?.();tira();mal("carga")};
     if(hilo.listo)cuenta(); else avisa(true);
-    hilo.postMessage({id,...datos});
+    hilo.postMessage({id,nombres:NOMBRES,...datos});
   });
 }
 
@@ -463,8 +518,9 @@ const techo=()=>{const r=rachaHoy(),a=seccion();return `<header class="techo"><d
     <span role="img" aria-label="${plural(r,"día seguido","días seguidos")}"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-10z" fill="#FF7A4D"/><path d="M10 11c1 2 4 3 4 6a4 4 0 0 1-8 0c0-3 3-4 4-6z" fill="#FFCB1F"/></svg>${r}</span>
     <span role="img" aria-label="${plural(P.puntos,"punto","puntos")}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L10 15l-5.6 3 1.2-6.2L1 7.5l6.3-.8z" fill="#FFCB1F" stroke="#FFCB1F" stroke-width="1.5" stroke-linejoin="round"/></svg>${P.puntos}</span></div></div>
     <nav class="columna pestanas" aria-label="Secciones">${SECCIONES.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':""}>${n}</a>`).join("")}</nav></header>`};
-const seccion=()=>SECCIONES.find(([k])=>"#"+k===location.hash)?.[0]||"curso";
-const inicio=()=>/^#[jp]=/.test(location.hash)?abreEnlace():({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos,tu:verTu})[seccion()]();
+const seccion=()=>SECCIONES.find(([k])=>"#"+k===location.hash)?.[0]||(OTRAS[location.hash]?"":"curso");
+const OTRAS={"#planes":()=>verPlanes(),"#cuenta":()=>verCuenta("entrar"),"#nueva":()=>verCuenta("nueva"),"#privacidad":()=>verPrivacidad(),"#empieza":()=>verEntrada(2)};
+const inicio=()=>/^#[jp]=/.test(location.hash)?abreEnlace():OTRAS[location.hash]?OTRAS[location.hash]():!location.hash&&!P.visto&&!P.puntos&&!P.hechas.length?verEntrada():({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos,tu:verTu})[seccion()]();
 addEventListener("hashchange",()=>{parar();inicio()});
 const NIVELES=JARDIN.flatMap(g=>g.niveles), LISTA=RETOS.flatMap(g=>g.retos), PASOS=PROYECTOS.flatMap(p=>p.pasos);
 const VISTO='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -496,6 +552,7 @@ function verRetos(){
   app.innerHTML=techo()+portada("noche","Retos","Aquí escribes programas enteros. Si algo falla, te explico el error.",
    `<div class="fichas"><button class="ficha grande" id="diario">${bugi(hoy?"fiesta":"lee")}<span><b>El bug del día</b><small>${hoy?"Cazado. Mañana hay otro.":"Un programa roto. Encuentra la línea."}</small></span></button></div>`)+`<div class="columna pagina">
    <div class="fichas" style="padding-top:24px"><button class="ficha libre" id="libre"><span><b>Tu programa</b><small>Escribe lo que quieras y míralo línea a línea</small></span></button>
+   <button class="ficha" id="soypython"><span><b>Tú eres Python</b><small>Ejecuta un programa de cabeza, línea a línea</small></span></button>
    ${sabidas.length>1?'<button class="ficha" id="mezcla"><span><b>Práctica mezclada</b><small>8 ejercicios de lo que ya has visto</small></span></button>':""}</div>
    <h3>Proyectos</h3><p>Cuatro pasos y acabas con un programa que funciona. Cada paso sigue con tu propio código.</p>
    <div class="fichas">${PROYECTOS.map(p=>`<button class="ficha" data-p="${p.id}"><span><b>${p.nombre}</b><small>${p.que}</small><span class="trozos" role="img" aria-label="${deCada(p.pasos)} pasos">${p.pasos.map(x=>`<i class="${P.retos.includes(x.id)?"si":""}"></i>`).join("")}</span></span></button>`).join("")}</div>
@@ -503,6 +560,7 @@ function verRetos(){
   const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   en("diario",()=>sesion(["diario-"+numDia()%DIARIO.length],null,"¡Bug cazado!",()=>{P.diario=dia()}));
   en("libre",()=>programa("libre",'nombre = "Bugi"\nfor letra in nombre:\n    print(letra)'));
+  en("soypython",()=>{const l=baraja(sabidas.length?sabidas:LECCIONES.slice(0,1))[0];sesion([{py:baraja(l.demos)[0]}],null,"¡Programa ejecutado!")});
   en("mezcla",()=>{
     const todos=sabidas.flatMap(l=>l.ej.map((_,n)=>l.id+"-"+n)), flojos=baraja(P.fallos.filter(busca)).slice(0,4);
     sesion(baraja([...flojos,...baraja(todos.filter(x=>!flojos.includes(x))).slice(0,8-flojos.length)]),null,"¡Práctica terminada!");
@@ -514,7 +572,7 @@ function verRetos(){
 const programa=(clave,inicio,nombre="Tu programa")=>taller({clave,nombre,texto:"Se guarda en este dispositivo.",inicio,comparte:true});
 function pasoDe(p,i){
   const t=p.pasos[i], antes=p.pasos[i-1];
-  taller({clave:t.id,nombre:`${i+1} de 4. ${t.nombre}`,texto:t.pide,inicio:antes?P.codigo[antes.id]||t.inicio:t.inicio,pista:t.pista,pruebas:t.pruebas,sigueTexto:i<3?"Siguiente paso":"Ver el resultado",
+  taller({clave:t.id,nombre:`${i+1} de 4. ${t.nombre}`,texto:t.pide,inicio:antes?P.codigo[COD+antes.id]||t.inicio:t.inicio,pista:t.pista,pruebas:t.pruebas,sigueTexto:i<3?"Siguiente paso":"Ver el resultado",
     hecho:()=>{if(!P.retos.includes(t.id)){P.retos.push(t.id);suma(30)}activo();guardar()},
     sigue:i<3?()=>pasoDe(p,i+1):()=>acabado(p)});
 }
@@ -523,7 +581,7 @@ function acabado(p){
   app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona">${bugi("fiesta","retrato")}<h2 tabindex="-1">${p.nombre}</h2><p class="centrado">Proyecto terminado. Todo el código es tuyo: úsalo, cámbialo o pásaselo a alguien.</p>
    <button class="accion" id="usa">Abrir el programa</button><h3>Repasar un paso</h3><ul class="lista pasos">${p.pasos.map((t,i)=>`<li><button data-n="${i}">${i+1}. ${t.nombre}${VISTO}</button></li>`).join("")}</ul></div></div>`;
   app.querySelector(".cerrar").onclick=inicio;
-  document.getElementById("usa").onclick=()=>programa("fin_"+p.id,P.codigo[p.pasos[3].id]||"",p.nombre);
+  document.getElementById("usa").onclick=()=>programa("fin_"+p.id,P.codigo[COD+p.pasos[3].id]||"",p.nombre);
   app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>pasoDe(p,+b.dataset.n));
   petalos(); scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
 }
@@ -561,9 +619,11 @@ function verTu(){
   app.innerHTML=techo()+portada("aurora","Tú",nada?"Aquí verás lo que vas consiguiendo. Empieza por la primera lección.":`Llevas ${plural(P.puntos,"punto","puntos")} y ${plural(rachaHoy(),"día seguido","días seguidos")}.`,
    `<div class="meta"><b>${hoy>=P.meta?"Meta de hoy cumplida":`Hoy: ${hoy} de ${P.meta} puntos`}</b><div class="progreso" role="progressbar" aria-label="Meta de hoy" aria-valuemin="0" aria-valuemax="${P.meta}" aria-valuenow="${Math.min(hoy,P.meta)}"><i style="width:${Math.min(100,hoy/P.meta*100)}%"></i></div>
     <div class="elegir" role="group" aria-label="Puntos al día">${[[20,"Suave"],[50,"Normal"],[100,"Fuerte"]].map(([n,t])=>`<button data-m="${n}" aria-pressed="${P.meta===n}">${t}: ${n}</button>`).join("")}</div></div>`)+
-   `<div class="columna pagina"><h3>Tus flores<small>${l.filter(x=>x[1]>=x[2]).length} abiertas</small></h3><p>Cada logro es una flor. Se abre pétalo a pétalo.</p>
+   `<div class="columna pagina"><div class="fichas ajustes"><a class="ficha" href="${C?"#cuenta":"#nueva"}"><span><b>${C?"Tu cuenta":"Crear cuenta o entrar"}</b><small>${C?esc(C.correo):"Lleva tu progreso a otro dispositivo"}</small></span></a><a class="ficha" href="#planes"><span><b>Planes</b><small>Desde ${dinero(pais()[3][0])} al mes</small></span></a></div>
+   <h3>Idioma</h3><div class="paises" role="group" aria-label="Idioma">${Object.entries(IDIOMAS).map(([k,[n]])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===IDIOMA}">${n}</button>`).join("")}</div><h3>Tus flores<small>${l.filter(x=>x[1]>=x[2]).length} abiertas</small></h3><p>Cada logro es una flor. Se abre pétalo a pétalo.</p>
    <ul class="flores">${l.map(([n,v,t,u,c])=>`<li>${florLogro(v,t,c)}<b>${n}</b><small>${Math.min(v,t)} de ${t} ${u}</small></li>`).join("")}</ul>
-   <h3>Últimas cuatro semanas</h3><ul class="mes">${dias.map((d,i)=>`<li class="${P.dias.includes(d)?"si":""} ${i===27?"hoy":""}" ${P.dias.includes(d)?`aria-label="${+d.slice(8)}, practicaste"`:""}>${+d.slice(8)}</li>`).join("")}</ul></div>`;
+   <h3>Últimas cuatro semanas</h3><ul class="mes">${dias.map((d,i)=>`<li class="${P.dias.includes(d)?"si":""} ${i===27?"hoy":""}" ${P.dias.includes(d)?`aria-label="${+d.slice(8)}, practicaste"`:""}>${+d.slice(8)}</li>`).join("")}</ul><p class="fino"><a href="#privacidad">Qué datos guardamos</a></p></div>`;
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.dataset.l!==IDIOMA)iraIdioma(b.dataset.l,"#tu")});
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{P.meta=+b.dataset.m;guardar();const y=scrollY;verTu();scrollTo(0,y);app.querySelector(`[data-m="${P.meta}"]`).focus({preventScroll:true})});
   scrollTo(0,0);
 }
@@ -691,6 +751,186 @@ function reto(id){
     sigue:LISTA[j+1]?()=>reto(LISTA[j+1].id):null});
 }
 
+/* ---------- Idioma y país ---------- */
+const IDIOMAS={es:["Español","Hola",""],en:["English","Hello","en/"],pt:["Português","Olá","pt/"],fr:["Français","Salut","fr/"]};
+const iraIdioma=(i,h="")=>{try{localStorage.setItem("bugi-idioma",i)}catch{}location.href=(BASE||"./")+IDIOMAS[i][2]+h};
+const PAISES=PRECIOS[IDIOMA];
+const pais=()=>PAISES.find(p=>p[0]===P.pais)||PAISES.find(p=>navigator.language.endsWith("-"+p[0]))||PAISES[0];
+const dinero=(n,p=pais())=>new Intl.NumberFormat(IDIOMA+"-"+p[0],{style:"currency",currency:p[2],minimumFractionDigits:Number.isInteger(n)?0:2}).format(n);
+
+/* ---------- Cuenta: guarda el progreso y lo lleva a otros dispositivos ---------- */
+const NUBE="https://tcpjnrwllhmveqxfaqpn.supabase.co", LLAVE="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjcGpucndsbGhtdmVxeGZhcXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MTcxMDQsImV4cCI6MjExNDI5MzEwNH0.ehKAaE9ioDkMJdLr4273PIClCj90gsxaIOtWPOcWifQ";
+let C=null; try{C=JSON.parse(localStorage.getItem("bugi-cuenta"))}catch{}
+const guardaCuenta=c=>{C=c;try{c?localStorage.setItem("bugi-cuenta",JSON.stringify(c)):localStorage.removeItem("bugi-cuenta")}catch{}};
+async function pideNube(ruta,cuerpo,extra={},metodo="POST"){
+  const r=await fetch(NUBE+ruta,{method:metodo,headers:{apikey:LLAVE,Authorization:"Bearer "+LLAVE,"Content-Type":"application/json",...extra},body:cuerpo===undefined?undefined:JSON.stringify(cuerpo)});
+  const t=await r.text(); let d=null; try{d=t?JSON.parse(t):null}catch{}
+  if(!r.ok) throw Object.assign(Error("nube"),{estado:r.status,codigo:d?.codigo||d?.error_code||""});
+  return d;
+}
+const abreSesion=d=>guardaCuenta({acceso:d.access_token,refresco:d.refresh_token,caduca:Date.now()+(d.expires_in-60)*1000,id:d.user.id,correo:d.user.email});
+let renovando=null;
+async function permiso(){
+  if(!C) throw Error("sin cuenta");
+  if(Date.now()>C.caduca) await (renovando??=pideNube("/auth/v1/token?grant_type=refresh_token",{refresh_token:C.refresco}).then(abreSesion,e=>{if(e.estado===400||e.estado===401||e.estado===403)guardaCuenta(null);throw e}).finally(()=>{renovando=null}));
+  return {Authorization:"Bearer "+C.acceso};
+}
+/* Une dos progresos sin perder nada: lo conseguido se suma y lo demás lo decide el más reciente */
+function une(a,b){
+  a={...VACIO(),...a}; b={...VACIO(),...b};
+  if(a.borrado>(b.sello||0)) return a; if(b.borrado>(a.sello||0)) return b;
+  const [v,n]=(a.sello||0)<=(b.sello||0)?[a,b]:[b,a], junta=k=>[...new Set([...v[k],...n[k]])], max=(x,y)=>{const r={...x};for(const k in y)r[k]=Math.max(r[k]||0,y[k]);return r};
+  const jardin={...v.jardin}; for(const k in n.jardin) jardin[k]=Math.min(jardin[k]||999,n.jardin[k]);
+  const riego={...v.riego}; for(const k in n.riego) if(!riego[k]||riego[k].d<=n.riego[k].d) riego[k]=n.riego[k];
+  const r=v.ultimo>n.ultimo?v:n;
+  return {...v,...n,hechas:junta("hechas"),retos:junta("retos"),suelta:junta("suelta"),dias:junta("dias").sort().slice(-30),puntos:Math.max(v.puntos,n.puntos),mejor:Math.max(v.mejor,n.mejor),jardin,riego,bichos:max(v.bichos,n.bichos),codigo:{...v.codigo,...n.codigo},racha:r.racha,ultimo:r.ultimo,mio:n.mio||v.mio};
+}
+let espera=null;
+const sube=async()=>{clearTimeout(espera);espera=null;const h=await permiso();await pideNube("/rest/v1/progreso?on_conflict=usuario",{usuario:C.id,datos:P,actualizado:new Date().toISOString()},{...h,Prefer:"resolution=merge-duplicates,return=minimal"})};
+const baja=async()=>{const h=await permiso(),d=await pideNube("/rest/v1/progreso?select=datos",undefined,h,"GET");if(d?.[0]?.datos&&typeof d[0].datos==="object")P=une(P,d[0].datos);guardar(false)};
+const programaSubida=()=>{if(C){clearTimeout(espera);espera=setTimeout(()=>sube().catch(()=>{}),2500)}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&espera)sube().catch(()=>{})});
+const FALLOS={correo:"Ese correo no parece completo. Revísalo.",clave:"La contraseña necesita 8 caracteres como mínimo.",weak_password:"Esa contraseña es muy fácil de adivinar. Prueba otra.",edad:"Marca la casilla de la edad para crear la cuenta.",existe:"Ya hay una cuenta con ese correo. Prueba a entrar.",limite:"Demasiados intentos seguidos. Espera una hora.",invalid_credentials:"El correo o la contraseña no coinciden.",over_request_rate_limit:"Demasiados intentos seguidos. Espera un rato."};
+
+const HOJA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19Q2 5 20 4 21 20 5 19z" fill="#3F9E4D"/><path d="M4 21 15 9" stroke="#14203B" stroke-width="2" stroke-linecap="round"/></svg>';
+/* Primera visita: idioma, cuenta si quieres, y a la primera lección */
+function verEntrada(paso=1){
+  document.body.className="entrada";
+  const lineas=Object.entries(IDIOMAS).map(([k,[n,h]])=>`<button data-l="${k}" lang="${k}"><code>${pinta(`print("${h}")`)}</code><b>${n}</b></button>`).join("");
+  app.innerHTML=`<section class="escena dia">${astro("dia")}<div class="columna">${bugi(paso===1?"bien":"fiesta","saluda")}
+   ${paso===1?`<h1 tabindex="-1">Elige idioma</h1><p>Toca una línea y seguimos en ese idioma.</p><div class="saludos">${lineas}</div>`
+   :`<h1 tabindex="-1">Aprende Python paso a paso</h1><p>Con una cuenta, tu progreso te sigue a cualquier dispositivo.</p><div class="pila"><button class="accion" id="nueva">Crear cuenta</button><button class="accion floja" id="tengo">Ya tengo cuenta</button><button class="enlace" id="sin">Empezar sin cuenta</button></div>`}</div>${suelo("dia")}</section>`;
+  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(l!==IDIOMA)return iraIdioma(l,"#empieza");try{localStorage.setItem("bugi-idioma",l)}catch{}verEntrada(2)});
+  en("nueva",()=>verCuenta("nueva",empieza)); en("tengo",()=>verCuenta("entrar",empieza)); en("sin",empieza);
+  scrollTo(0,0); app.querySelector("h1").focus({preventScroll:true});
+}
+function empieza(){
+  P.visto=true; guardar(); history.replaceState(null,"",location.pathname);
+  P.hechas.length?mapa():abrir(LECCIONES[0]);
+}
+function verCuenta(modo,luego){
+  if(C) return miCuenta();
+  parar(); const nueva=modo!=="entrar"; const vuelve=luego||(()=>{location.hash="#tu"});
+  document.body.className="leccion cuenta";
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><form class="zona" novalidate>${bugi("lee","retrato")}<h2 tabindex="-1">${nueva?"Crear cuenta":"Entrar"}</h2>
+   <label>Correo<input class="campo" type="email" name="correo" autocomplete="email" autocapitalize="none" required></label>
+   <label>Contraseña<input class="campo" type="password" name="clave" autocomplete="${nueva?"new-password":"current-password"}" minlength="8" required></label>
+   ${nueva?`<p class="fino">Guárdala bien: todavía no podemos recuperarla por correo.</p><label class="marca-si"><input type="checkbox" name="edad"><span>Tengo 14 años o más y he leído <a href="#privacidad" target="_blank">qué datos guardamos</a>.</span></label>`:""}
+   <p id="aviso" role="alert"></p><button class="accion">${nueva?"Crear cuenta":"Entrar"}</button><button type="button" class="enlace" id="cambia">${nueva?"Ya tengo cuenta":"Crear una cuenta nueva"}</button></form></div>`;
+  const f=app.querySelector("form"), aviso=app.querySelector("#aviso"), boton=f.querySelector(".accion"), texto=boton.textContent;
+  app.querySelector(".cerrar").onclick=()=>luego?verEntrada(2):vuelve();
+  app.querySelector("#cambia").onclick=()=>verCuenta(nueva?"entrar":"nueva",luego);
+  f.onsubmit=async e=>{
+    e.preventDefault(); const correo=f.correo.value.trim(), clave=f.clave.value, mal=k=>{aviso.textContent=FALLOS[k]||"No hemos podido conectar. Comprueba la conexión y prueba otra vez."};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){mal("correo");f.correo.focus();return}
+    if(nueva&&clave.length<8){mal("clave");f.clave.focus();return}
+    if(nueva&&!f.edad.checked){mal("edad");f.edad.focus();return}
+    boton.disabled=true; boton.textContent="Un momento…"; aviso.textContent="";
+    try{
+      if(nueva) await pideNube("/functions/v1/registro",{correo,clave,edad:true});
+      abreSesion(await pideNube("/auth/v1/token?grant_type=password",{email:correo,password:clave}));
+      try{await baja();await sube()}catch{programaSubida()}
+      P.visto=true; guardar(); luego?luego():miCuenta();
+    }catch(x){boton.disabled=false;boton.textContent=texto;mal(x.codigo)}
+  };
+  scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
+}
+function miCuenta(){
+  parar(); document.body.className="leccion cuenta";
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona">${bugi("bien","retrato")}<h2 tabindex="-1">Tu cuenta</h2><p class="centrado">${esc(C.correo)}</p><p class="centrado">Tu progreso se guarda en tu cuenta. Entra con ella en otro dispositivo y sigue donde lo dejaste.</p>
+   <p id="aviso" role="alert"></p><button class="accion" id="sale">Cerrar sesión</button><button class="enlace" id="fuera">Borrar la cuenta</button></div></div>`;
+  const aviso=app.querySelector("#aviso"), limpia=()=>{clearTimeout(espera);espera=null;guardaCuenta(null);P={...VACIO(),visto:true,pais:P.pais};guardar();location.hash==="#tu"?inicio():location.hash="#tu"};
+  app.querySelector(".cerrar").onclick=()=>{location.hash==="#tu"?inicio():location.hash="#tu"};
+  app.querySelector("#sale").onclick=async e=>{e.target.disabled=true;try{await sube();const h=await permiso();pideNube("/auth/v1/logout?scope=local",{},h).catch(()=>{});limpia()}catch{if(!C)return limpia();e.target.disabled=false;aviso.textContent="No hemos podido guardar lo último. Comprueba la conexión antes de salir."}};
+  app.querySelector("#fuera").onclick=async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent="¿Seguro? Toca otra vez: se borran la cuenta y el progreso";return}
+    try{const h=await permiso();await pideNube("/rest/v1/rpc/borrar_mi_cuenta",{},h);limpia()}catch{aviso.textContent="No hemos podido borrarla. Comprueba la conexión y prueba otra vez."}};
+  scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
+}
+function verPrivacidad(){
+  parar(); document.body.className="leccion detalle";
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona"><h2 tabindex="-1">Qué datos guardamos</h2>
+   <h3>Sin cuenta</h3><p>Nada sale de tu dispositivo. El progreso se queda en este navegador.</p>
+   <h3>Con cuenta</h3><p>Tu correo, tu contraseña cifrada y tu progreso, incluido el código que escribes. Sirven para que entres y sigas donde lo dejaste.</p>
+   <h3>Dónde</h3><p>En servidores de Supabase en Fráncfort (Alemania). La web se sirve desde GitHub Pages. Los dos reciben tu dirección IP al conectarte.</p>
+   <h3>Contra los abusos</h3><p>Al crear una cuenta guardamos una huella cifrada de tu dirección IP. Se borra a partir de una hora, con el siguiente registro.</p>
+   <h3>Qué no hacemos</h3><p>No hay publicidad ni analítica.</p>
+   <h3>Borrarlo todo</h3><p>En Tú, Tu cuenta, Borrar la cuenta. Se borran al momento la cuenta y el progreso.</p></div></div>`;
+  app.querySelector(".cerrar").onclick=()=>history.length>1?history.back():(location.hash="#tu");
+  scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
+}
+
+/* ---------- Planes: la misma planta, cada vez más grande ---------- */
+const PLANTAS=[
+  '<path d="M60 120V78" stroke="#1F6B3A" stroke-width="7" stroke-linecap="round"/><path d="M60 84Q34 84 28 60 56 58 60 84zM60 78Q82 76 88 50 60 52 60 78z" fill="#3F9E4D"/>',
+  '<path d="M60 120V58" stroke="#1F6B3A" stroke-width="7" stroke-linecap="round"/><path d="M58 104Q36 104 30 86 54 82 58 104zM62 96q22 0 28-18-24-4-28 18z" fill="#3F9E4D"/><g transform="translate(60 44)" fill="#FF6B5E">'+[0,72,144,216,288].map(a=>`<ellipse rx="13" ry="20" cy="-19" transform="rotate(${a})"/>`).join("")+'<circle r="12" fill="#FFCB1F"/></g>',
+  '<path d="M52 120 55 70h10l3 50z" fill="#7A4A20"/><g fill="#2FA560"><circle cx="60" cy="38" r="32"/><circle cx="32" cy="60" r="22"/><circle cx="88" cy="60" r="22"/></g><g fill="#FF6B5E"><circle cx="46" cy="36" r="6"/><circle cx="76" cy="30" r="6"/><circle cx="66" cy="56" r="6"/><circle cx="30" cy="62" r="5"/><circle cx="92" cy="62" r="5"/></g>'];
+function verPlanes(){
+  document.body.className="centro planes";
+  const p=pais(), [mes,anyo,siempre]=p[3], eu=PRECIOS.base;
+  const plan=(i,n,precio,cada,nota)=>`<li><svg viewBox="0 0 120 124" aria-hidden="true">${PLANTAS[i]}</svg><h3>${n}</h3><p class="precio">${dinero(precio)}</p><p class="cada">${cada}</p><p class="nota-plan">${nota}</p></li>`;
+  app.innerHTML=techo()+`<section class="escena portada selva"><div class="columna"><h2>Planes</h2><p>Los tres incluyen lo mismo: el curso, el jardín, los retos y los proyectos. Cambia cada cuánto pagas.</p>
+   <div class="paises" role="group" aria-label="País">${PAISES.map(x=>`<button data-c="${x[0]}" aria-pressed="${x===p}">${x[1]}</button>`).join("")}</div>
+   <ul class="tres">${plan(0,"Brote",mes,"cada mes","Para probar sin prisa.")}${plan(1,"Flor",anyo,"cada año",`Sale a ${dinero(Math.round(anyo/12*100)/100)} al mes.`)}${plan(2,"Árbol",siempre,"una sola vez","Pagas una vez y es tuyo.")}</ul></div>${suelo("selva")}</section>
+   <div class="columna pagina"><div class="ahora-gratis">${bugi("fiesta")}<div><b>Hoy no se paga nada</b><p>Todavía no se puede contratar ningún plan. Mientras tanto, todo Bugi está abierto.</p></div></div><button class="accion" id="sigue">Seguir aprendiendo</button>
+   <p class="fino">${p[2]==="EUR"?"Precios en euros.":`Equivale a ${eu.map(n=>new Intl.NumberFormat(IDIOMA,{style:"currency",currency:"EUR"}).format(n)).join(", ")}, con el cambio del Banco Central Europeo del ${new Date(PRECIOS.fecha+"T12:00").toLocaleDateString(IDIOMA,{day:"numeric",month:"long",year:"numeric"})}, redondeado.`}</p></div>`;
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{P.pais=b.dataset.c;guardar();const y=scrollY;verPlanes();scrollTo(0,y);app.querySelector(`[data-c="${P.pais}"]`).focus({preventScroll:true})});
+  app.querySelector("#sigue").onclick=()=>{location.hash="#curso"};
+  scrollTo(0,0);
+}
+
+/* ---------- Riego: cada lección vuelve justo antes de olvidarse ---------- */
+const CADA=[1,3,7,16,35];
+const sedientas=()=>LECCIONES.filter(l=>P.hechas.includes(l.id)&&(P.riego[l.id]?.d||"")<=dia());
+function regar(){
+  const ls=sedientas().sort((a,b)=>(P.riego[a.id]?.d||"").localeCompare(P.riego[b.id]?.d||"")).slice(0,3); if(!ls.length)return inicio();
+  const t=ls.flatMap(l=>{const ids=baraja(l.ej.map((_,n)=>l.id+"-"+n));return [...ids.filter(x=>P.fallos.includes(x)),...ids.filter(x=>!P.fallos.includes(x))].slice(0,2)});
+  t.push({py:ls[0].demos[0]});
+  sesion(t,null,"¡Jardín regado!",mal=>ls.forEach(l=>{const bien=![...mal].some(x=>x.startsWith(l.id+"-")), n=bien?Math.min((P.riego[l.id]?.n??-1)+1,4):0;P.riego[l.id]={n,d:dia(CADA[n])}}));
+}
+
+/* ---------- Tú eres Python: el alumno ejecuta el programa de cabeza ---------- */
+function preguntas(d){
+  const q=[], valores=[...new Set(d.traza.flatMap(t=>Object.values(t[1])))], salidas=d.traza.map((t,i)=>t[2].slice(i?d.traza[i-1][2].length:0).trim());
+  d.traza.forEach(([linea,vars],i)=>{
+    const [antes,previas]=i?d.traza[i-1]:[-1,{}], cod=d.cod[linea], pide=/\binput\(/.test(cod);
+    const tres=(bien,otras)=>[bien,...[...new Set(otras.filter(x=>x!=null&&x!==""&&x!==bien))].slice(0,2)];
+    if(i&&(linea!==antes+1||/^\s*(if|elif|while|for|try)\b/.test(d.cod[antes]))) q.push({i,t:"linea",bien:linea});
+    const k=Object.keys(vars).find(k=>vars[k]!==previas[k]);
+    if(k&&!pide&&vars[k].length<=40){const v=vars[k], num=/^-?\d+$/.test(v), der=cod.includes("=")?cod.split("=").slice(1).join("=").trim():null;
+      const ops=tres(v,[der,previas[k],...(num?[String(+v+1),String(+v-1)]:[]),...valores,...salidas,k]); if(ops.length===3)q.push({i,t:"caja",k,bien:v,ops})}
+    if(salidas[i]&&!pide&&!salidas[i].includes("\n")){const ops=tres(salidas[i],[cod.match(/print\((.*)\)$/)?.[1],...salidas,...valores,/^-?\d+$/.test(salidas[i])?String(+salidas[i]+1):null]); if(ops.length===3)q.push({i,t:"sale",bien:salidas[i],ops})}
+  });
+  return q.length<=6?q:[...Array(6)].map((_,j)=>q[Math.round(j*(q.length-1)/5)]);
+}
+let turnoPy=null;
+function serPython(d,zona,base,acabar){
+  const qs=preguntas(d); let n=0, bien=0;
+  zona.innerHTML=`<div class="habla">${bugi("duda")}<div class="globo" role="status"></div></div><div class="traza">${d.cod.map((l,i)=>`<button data-l="${i}" disabled>${pinta(l)}</button>`).join("")}</div><div class="cajas" aria-label="Variables"></div><div class="pantalla"><span>Pantalla</span><pre></pre></div>`;
+  const $=q=>zona.querySelector(q), dice=t=>{$(".globo").textContent=t}, cara=g=>{$(".habla svg").outerHTML=bugi(g)};
+  const estado=(i,activa)=>{ // cómo está todo después del paso i
+    const [,vars,sale]=i<0?[0,{},""]:d.traza[i], antes=i>0?d.traza[i-1][1]:{};
+    $(".cajas").innerHTML=Object.entries(vars).map(([k,v])=>`<div class="caja ${antes[k]!==v?"nueva":""}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+    $("pre").textContent=sale.trimEnd();
+    zona.querySelectorAll("[data-l]").forEach((x,j)=>x.classList.toggle("activa",j===activa));
+  };
+  const turno=()=>{
+    if(n>=qs.length){turnoPy=null;return acabar(bien,qs.length)}
+    const q=turnoPy=qs[n], linea=d.traza[q.i][0]; cara("lee");
+    estado(q.i-1,q.t==="linea"?d.traza[q.i-1][0]:linea);
+    dice(q.t==="linea"?"Eres Python. Toca la línea que lees ahora.":q.t==="caja"?`Eres Python. ¿Qué guardas en ${q.k}?`:"Eres Python. ¿Qué sacas en pantalla?");
+    const responde=(ok,b)=>{
+      if(ok){bien++;suma(3)} b.classList.add(ok?"bien":"mal"); guardar();
+      zona.querySelectorAll("[data-l]").forEach(x=>{x.disabled=true;x.classList.remove("tocable")});
+      estado(q.i,linea); cara(ok?"fiesta":"duda"); dice((ok?"":"Casi. ")+d.pasos[q.i]);
+      base.className="abajo"; base.innerHTML='<button class="accion">Seguir</button>'; base.firstChild.onclick=()=>{n++;zona.querySelectorAll(".bien,.mal").forEach(x=>x.classList.remove("bien","mal"));turno()}; base.firstChild.focus({preventScroll:true});
+    };
+    if(q.t==="linea"){base.className="abajo";base.innerHTML="";zona.querySelectorAll("[data-l]").forEach(b=>{b.disabled=false;b.classList.add("tocable");b.onclick=()=>responde(+b.dataset.l===q.bien,b)})}
+    else{base.className="abajo fichero";base.innerHTML=baraja(q.ops).map(o=>`<button class="valor">${esc(o)}</button>`).join("");[...base.children].forEach(b=>b.onclick=()=>responde(b.textContent===q.bien,b))}
+  };
+  turno();
+}
+
 /* ---------- Taller: escribir y ejecutar ---------- */
 let parar=()=>{};
 const igual=(a,b)=>{const l=s=>s.split("\n").map(x=>x.trimEnd()).join("\n").trim();return l(a)===l(b)};
@@ -710,9 +950,9 @@ function taller(o){
   const $=s=>app.querySelector(s), caja=$("textarea"), fondo=$(".hojaedit pre"), base=$("#base"), pantalla=$(".salida"), bug=$(".bug");
   parar=()=>{vivo=false;clearTimeout(reloj)};
   $(".cerrar").onclick=()=>{parar();fuera()};
-  caja.value=(o.clave?P.codigo[o.clave]:null)??o.inicio??"";
+  caja.value=(o.clave?P.codigo[COD+o.clave]:null)??o.inicio??"";
   const pintaCodigo=(en=-1,rota=-1)=>{fondo.innerHTML=caja.value.split("\n").map((l,i)=>`<div class="${i===rota?"rota":i===en?"en":""}">${pinta(l).replace(/<span class="hueco".*?<\/span>/g,"___")}</div>`).join("")};
-  const escrito=()=>{if(o.clave){P.codigo[o.clave]=caja.value;guardar()}pintaCodigo()};
+  const escrito=()=>{if(o.clave){P.codigo[COD+o.clave]=caja.value;guardar()}pintaCodigo()};
   const mete=(t,atras=0)=>{const a=caja.selectionStart,b=caja.selectionEnd;caja.setRangeText(t,a,b,"end");if(atras)caja.selectionStart=caja.selectionEnd=caja.selectionEnd-atras;escrito()};
   const linea=()=>{const a=caja.selectionStart,i=caja.value.lastIndexOf("\n",a-1)+1;return caja.value.slice(i,a)};
   caja.oninput=()=>{const limpio=caja.value.replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/\t/g,"    ").replace(/\u00a0/g," ");if(limpio!==caja.value){const p=caja.selectionStart;caja.value=limpio;caja.selectionStart=caja.selectionEnd=p}escrito()};
@@ -845,6 +1085,7 @@ function taller(o){
 
 /* ---------- Mapa ---------- */
 history.scrollRestoration="manual";
+const GOTA='<svg viewBox="0 0 20 24" width="16" aria-hidden="true"><path d="M10 1Q19 12 19 16a9 7.500 0 0 1-18 0Q1 12 10 1z" fill="#3FA0E8"/></svg>';
 const XS=[8,72,104,48], ALTO=136;
 const colocaPrados=()=>document.querySelectorAll(".mapa .escena").forEach(e=>{e.querySelector(".prado").style.top=e.querySelector(".camino").offsetTop+e.querySelector(".columna").offsetTop-36+"px"});
 addEventListener("resize",colocaPrados);
@@ -852,24 +1093,25 @@ document.fonts?.ready.then(colocaPrados);
 function mapa(){
   P.fallos=P.fallos.filter(busca);
   document.body.className="mapa";
-  const sig=LECCIONES.findIndex(l=>!P.hechas.includes(l.id)), prox=LECCIONES[sig]; let k=-1;
+  const sig=LECCIONES.findIndex(l=>!P.hechas.includes(l.id)), prox=LECCIONES[sig], secas=new Set(sedientas().map(l=>l.id)); let k=-1;
   app.innerHTML=techo()+`
    ${UNIDADES.map((u,ui)=>{
      const n=u.lecciones.length, x=i=>XS[i%4]+42, hechas=u.lecciones.filter(l=>P.hechas.includes(l.id)).length;
      const tramo=i=>`M${x(i)} ${i*ALTO+42}C${x(i)} ${i*ALTO+112} ${x(i+1)} ${i*ALTO+66} ${x(i+1)} ${(i+1)*ALTO+42}`;
      const nueva=!ui&&!P.hechas.length;
-     return `<section class="escena ${u.escena} ${nueva?"nueva":""}">${prado}${astro(u.escena)}<div class="columna">${nueva?'<p class="bienvenida"><b>Aprende Python paso a paso</b><span>Lecciones cortas, sin cuenta y sin vidas que perder.</span></p>':""}<h2>${u.nombre}</h2><p class="cuantas">${hechas===n?"Terminada":`${hechas} de ${n} lecciones`}</p>
+     return `<section class="escena ${u.escena} ${nueva?"nueva":""}">${prado}${astro(u.escena)}<div class="columna">${nueva?'<p class="bienvenida"><b>Aprende Python paso a paso</b><span>Lecciones cortas y sin vidas que perder.</span></p>':""}<h2>${u.nombre}</h2><p class="cuantas">${hechas===n?"Terminada":`${hechas} de ${n} lecciones`}</p>
       <ol class="camino"><svg height="${n*ALTO}" aria-hidden="true">${u.lecciones.slice(1).map((l,i)=>`<path d="${tramo(i)}" fill="none" stroke="${P.hechas.includes(u.lecciones[i].id)?"var(--sobre)":"var(--sendero)"}" stroke-width="12" stroke-linecap="round" ${P.hechas.includes(u.lecciones[i].id)?"":'stroke-dasharray="1 22"'}/>`).join("")}</svg>
       ${u.lecciones.map((l,i)=>{k++;const h=P.hechas.includes(l.id), a=k===sig;
-        return `<li style="--x:${XS[i%4]}px">${mata(u.escena,i)}${a?bugi("bien","posado"):""}<button class="paso ${h?"hecho":a?"ahora":""}" data-i="${k}" ${h||a?"":"disabled"}><span class="bola ${l.icono.length>4?"larga":""}" aria-hidden="true">${esc(l.icono)}${h?'<svg class="listo" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span><span><b>${l.nombre}</b><small>${l.tema}</small></span></button></li>`}).join("")}</ol></div>
-      ${ui===UNIDADES.length-1?'<p class="nota">Tu progreso se guarda solo en este dispositivo.</p>':""}${ui===UNIDADES.length-1&&(P.puntos||P.fallos.length)?'<button class="borrar" id="borrar">Empezar de cero</button>':""}${suelo(u.escena)}</section>`}).join("")}
+        return `<li style="--x:${XS[i%4]}px">${mata(u.escena,i).replace('class="mata',secas.has(l.id)?'class="seca mata':'class="mata')}${a?bugi("bien","posado"):""}<button class="paso ${h?"hecho":a?"ahora":""}" data-i="${k}" ${h||a?"":"disabled"}><span class="bola ${l.icono.length>4?"larga":""}" aria-hidden="true">${esc(l.icono)}${h?'<svg class="listo" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span><span><b>${l.nombre}</b><small>${l.tema}</small></span></button></li>`}).join("")}</ol></div>
+      ${ui===UNIDADES.length-1?'<p class="nota">${C?"Tu progreso se guarda en tu cuenta.":"Tu progreso se guarda solo en este dispositivo."}</p>':""}${ui===UNIDADES.length-1&&(P.puntos||P.fallos.length)?'<button class="borrar" id="borrar">Empezar de cero</button>':""}${suelo(u.escena)}</section>`}).join("")}
    <div class="panel"><div class="columna"><div class="fila"><div><small>${prox?`Lección ${sig+1} de ${LECCIONES.length}`:"Curso terminado"}</small><b>${prox?prox.nombre:"Sigue con los retos"}</b></div>${prox?'<button class="accion" id="empezar">Empezar</button>':""}</div>
-   ${P.fallos.length?`<button class="enlace" id="repasar">Repasar ${plural(P.fallos.length,"fallo","fallos")}</button>`:""}</div></div>`;
+   ${secas.size||P.fallos.length?`<div class="dos">${secas.size?`<button class="enlace" id="riega">${GOTA}Regar ${plural(secas.size,"lección","lecciones")}</button>`:""}${P.fallos.length?`<button class="enlace" id="repasar">Repasar ${plural(P.fallos.length,"ejercicio","ejercicios")}</button>`:""}</div>`:""}</div></div>`;
   app.querySelectorAll(".paso").forEach(b=>b.onclick=()=>abrir(LECCIONES[b.dataset.i]));
   const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=()=>f(b)};
   en("empezar",()=>abrir(prox));
+  en("riega",regar);
   en("repasar",()=>sesion([...P.fallos],null));
-  en("borrar",b=>{if(b.dataset.s){P=VACIO();guardar();mapa()}else{b.dataset.s=1;b.textContent="¿Seguro? Toca otra vez para borrar tu progreso"}});
+  en("borrar",b=>{if(b.dataset.s){P={...VACIO(),visto:true,pais:P.pais,borrado:Date.now()};guardar();mapa()}else{b.dataset.s=1;b.textContent="¿Seguro? Toca otra vez para borrar tu progreso"}});
   colocaPrados();
   const aqui=app.querySelector(".ahora");
   if(sig>0&&aqui) scrollTo(0,aqui.getBoundingClientRect().top+scrollY-innerHeight*.36); else scrollTo(0,0);
@@ -897,7 +1139,7 @@ function visor(d,zona,base,final,acabar){
   dibuja(); sigue.focus({preventScroll:true});
 }
 function sesion(tareas,leccion,rotulo,alAcabar){
-  const total=tareas.length, cola=[...tareas], fallados=new Set(), ejercicios=tareas.filter(t=>typeof t==="string").length; let resueltos=0;
+  let pyBien=0, pyTotal=0; const total=tareas.length, cola=[...tareas], fallados=new Set(), ejercicios=tareas.filter(t=>typeof t==="string").length; let resueltos=0;
   const escena=leccion?leccion.escena:"dia";
   app.innerHTML=`<div class="columna"><div class="barra"><button class="cerrar" aria-label="Salir de la lección"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button><div class="progreso" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="${total}"><i></i></div></div><div class="zona"></div><div id="base"></div></div>`;
   app.querySelector(".cerrar").onclick=inicio;
@@ -908,7 +1150,7 @@ function sesion(tareas,leccion,rotulo,alAcabar){
   function siguiente(){
     if(!cola.length) return fin();
     const t=cola.shift();
-    typeof t==="string"?ejercicio(t):explica(t);
+    typeof t==="string"?ejercicio(t):t.py?sePython(t.py):explica(t);
     scrollTo(0,0);
   }
 
@@ -917,15 +1159,20 @@ function sesion(tareas,leccion,rotulo,alAcabar){
     visor(d,zona,base,"A practicar",()=>{resueltos++;avance();siguiente()});
   }
 
+  function sePython(d){
+    document.body.className="leccion explica sepy "+escena;
+    serPython(d,zona,base,(b,n)=>{pyBien+=b;pyTotal+=n;resueltos++;avance();siguiente()});
+  }
+
   function ejercicio(id){
     const e=busca(id); let elegido=null;
     document.body.className="leccion "+escena;
     const salida=e.sale?`<div class="salida"><span>Tiene que salir</span><pre>${esc(e.sale)}</pre></div>`:"";
     const codigo=e.cod?`<div class="codigo">${pinta(e.cod)}</div>`:"";
     zona.innerHTML=`${fallados.has(id)?'<p class="otra">Vamos a por esta otra vez</p>':""}<h2 tabindex="-1">${esc(e.q)}</h2>${salida}${codigo}<div id="juego"></div>`;
-    base.className="abajo"; base.innerHTML='<button class="accion" disabled>Comprobar</button>';
-    const boton=base.firstChild, juego=document.getElementById("juego");
-    const elegir=v=>{elegido=v;boton.disabled=v===null};
+    base.className="abajo"; base.innerHTML='<button class="accion" disabled>Lo tengo claro</button><button class="accion floja" disabled>Creo que sí</button>';
+    const boton=base.firstChild, duda=base.lastChild, juego=document.getElementById("juego");
+    const elegir=v=>{elegido=v;boton.disabled=duda.disabled=v===null};
     const marcar=(b,v)=>{juego.querySelectorAll(".op").forEach(o=>{o.classList.toggle("marcada",o===b);o.setAttribute("aria-pressed",o===b)});elegir(v)};
 
     if(e.t==="elige"||e.t==="hueco"){
@@ -948,7 +1195,8 @@ function sesion(tareas,leccion,rotulo,alAcabar){
       }; dibuja();
     }
 
-    boton.onclick=()=>{
+    boton.onclick=()=>corrige(true); duda.onclick=()=>corrige(false);
+    const corrige=seguro=>{
       let ok,por;
       if(e.t==="elige"||e.t==="hueco"){ok=elegido===0;por=e.ops[elegido][1]}
       else if(e.t==="caza"){ok=elegido===e.bien;por=e.no}
@@ -959,12 +1207,12 @@ function sesion(tareas,leccion,rotulo,alAcabar){
       const h=document.getElementById("hueco"); if(h) h.textContent=e.ops[0][0];
       if(ok){
         resueltos++;
-        if(!fallados.has(id)){suma(10);P.fallos=P.fallos.filter(f=>f!==id)}
+        if(!fallados.has(id)){suma(seguro?12:10);P.fallos=P.fallos.filter(f=>f!==id);if(!seguro)P.fallos.push(id)}
       }else{fallados.add(id);cola.push(id);if(!P.fallos.includes(id))P.fallos.push(id)}
       const premio=ok&&e.t==="caza"&&!fallados.has(id)?captura(e.bicho):"";
       guardar();avance();
       base.className="respuesta "+(ok?"si":"no");
-      base.innerHTML=`${premio}<div class="fila">${bugi(ok?"fiesta":"duda")}<div role="status"><h2>${ok?"¡Eso es!":"Casi"}</h2><p>${esc(ok?e.si:por)}</p></div></div><button class="accion">Seguir</button>`;
+      base.innerHTML=`${premio}<div class="fila">${bugi(ok?"fiesta":"duda")}<div role="status"><h2>${ok?"¡Eso es!":"Casi"}</h2><p>${esc(ok?e.si:por)}</p>${ok===seguro?"":`<p class="ojo">${ok?"Lo sabías mejor de lo que creías. Lo repasarás otra vez para fijarlo.":"Lo tenías claro y no era eso. Míralo con calma: vuelve al final."}</p>`}</div></div><button class="accion">Seguir</button>`;
       const s=base.querySelector("button"); s.onclick=siguiente; s.focus({preventScroll:true});
     };
     zona.querySelector("h2").focus({preventScroll:true});
@@ -972,15 +1220,15 @@ function sesion(tareas,leccion,rotulo,alAcabar){
 
   function fin(){
     const primera=ejercicios-fallados.size, hoy=dia();
-    activo(); alAcabar?.();
+    activo(); alAcabar?.(fallados);
     const nueva=leccion&&!P.hechas.includes(leccion.id);
-    if(nueva)P.hechas.push(leccion.id);
+    if(nueva){P.hechas.push(leccion.id);P.riego[leccion.id]={n:0,d:dia(1)}}
     guardar();
     const unidad=leccion&&UNIDADES.find(u=>u.lecciones.some(l=>l.id===leccion.id));
     const acabada=nueva&&unidad.lecciones.every(l=>P.hechas.includes(l.id));
     const prox=nueva&&LECCIONES.find(l=>!P.hechas.includes(l.id));
     const titulo=!leccion?rotulo||"Repaso terminado":nueva&&!prox?"¡Has terminado el curso!":acabada?`¡«${unidad.nombre}», terminada!`:"¡Lección terminada!";
-    const texto=fallados.size?`${primera} de ${ejercicios} a la primera. ${fallados.size===1?"El fallo te espera":"Los fallos te esperan"} en el repaso.`:ejercicios===1?"A la primera.":`Todo a la primera: ${ejercicios} de ${ejercicios}.`;
+    const texto=(!ejercicios?`Has acertado ${pyBien} de ${pyTotal} pasos.`:fallados.size?`${primera} de ${ejercicios} a la primera. ${fallados.size===1?"El fallo te espera":"Los fallos te esperan"} en el repaso.`:ejercicios===1?"A la primera.":`Todo a la primera: ${ejercicios} de ${ejercicios}.`)+(ejercicios&&pyTotal?` Como Python, ${pyBien} de ${pyTotal}.`:"");
     const lunes=-((new Date().getDay()+6)%7);
     document.body.className="final "+escena;
     app.innerHTML=`<section class="escena ${escena}">${astro(escena)}<div class="columna">${bugi("fiesta","bicho")}<h1 tabindex="-1">${titulo}</h1><p class="resumen">${texto}</p>
@@ -992,7 +1240,11 @@ function sesion(tareas,leccion,rotulo,alAcabar){
     app.querySelector("h1").focus({preventScroll:true}); scrollTo(0,0); petalos();
   }
 }
-inicio();
+{ // quien ya eligió idioma vuelve a él desde la portada
+  let i=null; try{i=localStorage.getItem("bugi-idioma")}catch{}
+  if(!BASE&&!location.hash&&IDIOMAS[i]&&i!==IDIOMA) location.replace(IDIOMAS[i][2]); else inicio();
+}
+if(C) baja().then(()=>{programaSubida();if(document.body.matches(".mapa,.centro")){const y=scrollY;inicio();scrollTo(0,y)}}).catch(()=>{});
 </script>
 </body>
 </html>

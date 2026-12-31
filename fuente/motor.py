@@ -154,7 +154,7 @@ class Jardin:
         return not self.hojas and self.pintadas == self.dibujo and (self.casa is None or self.casa == (self.x, self.y))
 
 
-def corre(codigo, resp=(), mapa=None, limite=5000, pasos=400):
+def corre(codigo, resp=(), mapa=None, limite=5000, pasos=400, nombres=None):
     """salida: todo lo que se ve. impreso: solo los print. traza: [línea, variables después, salida después]."""
     sale, impreso, resp, traza, vueltas = io.StringIO(), [], [str(r) for r in resp], [], 0
     jardin = Jardin(mapa) if mapa else None
@@ -202,7 +202,7 @@ def corre(codigo, resp=(), mapa=None, limite=5000, pasos=400):
     error = None
     entorno = {"__name__": "alumno", "__builtins__": {**vars(builtins), "input": entrada, "print": muestra}}
     if jardin:
-        entorno.update(jardin.ordenes())
+        entorno.update({(nombres or {}).get(k, k): f for k, f in jardin.ordenes().items()})
     antes = sys.gettrace()
     try:
         programa = compile(codigo, "alumno", "exec")

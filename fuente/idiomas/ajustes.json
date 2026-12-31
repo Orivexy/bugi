@@ -1,0 +1,20 @@
+{
+ "en": {
+  "recorretexto.0": {"s\ní": "h\ni", "sí": "hi", "s": "h"},
+  "diccontar.3": {"sí": "hi"},
+  "r_clave": {"cifra": "digit"},
+  "p_ahorcado": {"gato": "goat"}
+ },
+ "pt": {
+  "recorretexto.0": {"s\ní": "o\ni", "sí": "oi", "s": "o"},
+  "recorretexto.2": {"hola": "olá", "\"h\"": "\"o\""},
+  "diccontar.3": {"sí": "oi"},
+  "r_clave": {"cifra": "digito"}
+ },
+ "fr": {
+  "recorretexto.0": {"s\ní": "o\nh", "sí": "oh", "s": "o"},
+  "recorretexto.2": {"\"h\"": "\"s\""},
+  "diccontar.3": {"sí": "oh"},
+  "p_ahorcado": {"gato": "lune", "[\"a\"]": "[\"u\"]", "g": "l", "a": "u", "t": "n", "o": "e"}
+ }
+}
