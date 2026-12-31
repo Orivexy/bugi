@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#14203B">
+<meta name="theme-color" content="#FFFFFF">
 <title>Bugi : apprends Python pas à pas</title>
 <meta name="description" content="Apprends à programmer en Python à partir de zéro, avec des leçons courtes, un jardin à programmer et des défis qui expliquent chaque erreur.">
 <link rel="canonical" href="https://orivexy.github.io/bugi/fr/">
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://orivexy.github.io/bugi/">
 <meta property="og:title" content="Bugi : apprends Python pas à pas">
 <meta property="og:description" content="Des leçons courtes et des exercices qui expliquent chaque erreur.">
-<meta property="og:image" content="https://orivexy.github.io/bugi/iconos/portada.png">
+<meta property="og:image" content="https://orivexy.github.io/bugi/iconos/portada-fr.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face {
@@ -71,54 +71,82 @@ h1:focus,h2:focus{outline:none}
 .accion:disabled{background:#E3E7F0;color:#66708A;box-shadow:none;transform:none;cursor:default}
 .enlace{display:block;width:100%;min-height:48px;padding:10px;font-weight:700;color:var(--azul-hondo)}
 
-/* ---------- Mapa ---------- */
-.mapa{background:#0F1740}
-.techo{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding-top:env(safe-area-inset-top)}
-.techo .columna{display:flex;justify-content:space-between;align-items:center;min-height:56px}
-.marca{font-weight:900;font-size:28px;letter-spacing:-.03em;color:var(--sol)}
-.cuentas{display:flex;gap:18px;font-weight:700;font-variant-numeric:tabular-nums}
-.cuentas span{display:flex;align-items:center;gap:6px}
+/* ---------- Paisajes ---------- */
 .escena{position:relative;background:var(--cielo);color:var(--sobre);overflow:hidden;padding:30px 0 190px}
 .escena .columna{position:relative;z-index:2}
 .escena h2{font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-.025em;max-width:calc(100% - 112px);text-wrap:balance}
-.bienvenida{padding-bottom:30px}
-.bienvenida b{display:block;font-size:42px;font-weight:900;line-height:1;letter-spacing:-.035em;max-width:calc(100% - 100px);text-wrap:balance}
-.bienvenida span{display:block;font-size:19px;padding-top:10px;max-width:calc(100% - 100px);text-wrap:balance}
-.escena.nueva h2{font-size:26px}
-.escena .cuantas{font-weight:600;padding:6px 0 92px}
-.prado{position:absolute;left:0;right:0;top:176px;bottom:0;background:var(--prado)}
-.prado svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:54px;fill:var(--prado)}
-.mata{position:absolute;width:64px;height:84px;top:22px;pointer-events:none;overflow:visible}
-.mata.izq{left:0}.mata.der{right:-14px;top:40px}
 .astro{position:absolute;top:22px;left:calc(50% + min(50vw,250px) - 118px);width:96px;z-index:1}
 .suelo{position:absolute;left:0;bottom:0;width:100%;height:170px;z-index:0}
 .suelo svg{position:absolute;bottom:0}
 .suelo .loma{left:0;width:100%;height:100%}
 .suelo .plantas{left:50%;width:520px;height:170px;transform:translateX(-50%)}
-.camino{list-style:none;padding:0;position:relative}
-.camino>svg{position:absolute;top:0;left:0;width:240px;overflow:visible;pointer-events:none}
-.camino li{position:relative;height:136px;padding-left:var(--x)}
-.paso{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;border-radius:26px}
-.paso:disabled{cursor:default}
-.bola{position:relative;flex:none;width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:var(--loseta);font:700 24px var(--codigo)}
-.bola.larga{font-size:19px}
-.hecho .bola{background:var(--tinta);color:var(--sol)}
-:is(.noche,.cueva,.coral,.aurora) .hecho .bola{background:var(--sol);color:var(--tinta)}
-.ahora .bola{background:var(--azul);color:#fff;box-shadow:0 6px 0 var(--azul-hondo),0 0 0 6px #fff}
-.listo{position:absolute;right:-7px;top:-7px;width:30px;height:30px}
-.paso b{display:block;font-size:21px;font-weight:800;line-height:1.12}
-.paso small{display:block;font-size:16px;font-weight:500;padding-top:2px;line-height:1.25}
-.posado{position:absolute;z-index:2;width:70px;left:calc(var(--x) + 7px);top:-53px;pointer-events:none;animation:respira 2.6s ease-in-out infinite;transform-origin:50% 100%}
+
+/* ---------- Armazón: barra de secciones, camino y columna de ayuda ---------- */
+main{overflow-x:clip}
+.accion{text-transform:uppercase;letter-spacing:.035em;font-size:17px;font-weight:800}
+.accion.hueca,.accion.blanca{background:#fff;color:var(--azul-hondo);border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea)}
+.accion.blanca{border-color:transparent;box-shadow:0 4px 0 rgba(20,32,59,.22)}
+.accion.hueca:active,.accion.blanca:active{box-shadow:none}
+.mapa,.centro,.centro.bichos,.centro.tu{background:#fff}
+.techo{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:env(safe-area-inset-top) 20px 0;background:#fff;border-bottom:2px solid var(--linea)}
+.marca{font-weight:900;font-size:32px;line-height:1;letter-spacing:-.04em;color:var(--azul)}
+.cuentas{display:flex;gap:20px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.cuentas span{display:flex;align-items:center;gap:7px}
+.pestanas{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:space-around;background:#fff;border-top:2px solid var(--linea);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.pestanas a{flex:1;max-width:92px;display:grid;justify-items:center;gap:1px;padding:5px 2px 4px;border:2px solid transparent;border-radius:14px;color:#46516C;font-weight:700;font-size:14px;line-height:1.2;text-decoration:none}
+.pestanas svg{width:32px;height:32px}
+.pestanas a[aria-current]{background:#EAF0FF;border-color:#A9C1FF;color:var(--azul-hondo)}
+.pestanas a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.mapa main,.centro main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+
+/* ---------- Mapa ---------- */
+.ruta{max-width:600px;margin:0 auto;padding:0 16px}
+.unidad{padding-bottom:36px}
+.cartel{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 18px;min-height:78px;border-radius:18px;background:var(--cielo);color:var(--sobre);box-shadow:0 4px 0 var(--sendero),0 -16px 0 10px #fff}
+.cartel>div{flex:1;min-width:0}
+.cartel h2{font-size:22px;font-weight:900;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.cartel p{font-size:16px;font-weight:600;padding-top:2px}
+.cartel svg{flex:none;width:44px;height:44px}
+.camino{list-style:none;padding:40px 0 0;position:relative}
+.camino li{position:relative;height:112px}.camino li:has(.ahora){margin-top:46px}
+.paso{position:absolute;left:calc(50% + var(--x));top:0;width:80px;height:74px;margin-left:-40px;border-radius:50%;display:grid;place-items:center;background:#E3E8F2;color:#566079;box-shadow:0 8px 0 #C5CDDD;font:700 20px var(--codigo);transition:transform .08s,box-shadow .08s}
+.paso.larga{font-size:15px}
+.paso:active{transform:translateY(8px);box-shadow:none}
+.paso.hecho{background:var(--cielo);color:var(--sobre);box-shadow:0 8px 0 var(--sendero)}
+.paso.ahora{background:var(--azul);color:#fff;box-shadow:0 8px 0 var(--azul-hondo)}
+.paso.ahora::before{content:"";position:absolute;inset:-9px -9px -17px;border:6px solid #D5DEF2;border-radius:50%}
+.paso .sello{position:absolute;right:-6px;top:-6px;width:28px;height:28px}
+.paso .sello.gota{width:26px;height:31px;top:-9px;filter:drop-shadow(0 0 0 #fff)}
+.aqui{position:absolute;left:calc(50% + var(--x));top:-56px;z-index:2;transform:translateX(-50%);padding:9px 14px;border:2px solid var(--linea);border-radius:12px;background:#fff;color:var(--azul-hondo);font-weight:800;font-size:16px;line-height:1.1;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:llama 1.5s ease-in-out 4}
+.aqui::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;margin-left:-6px;background:#fff;border:2px solid var(--linea);border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes llama{50%{transform:translate(-50%,-6px)}}
+.adorno{position:absolute;top:-34px;width:120px;pointer-events:none}
+.adorno.dcha{left:calc(50% + 34px)}.adorno.izq{right:calc(50% + 34px)}
+.adorno svg{display:block;width:100%;height:auto;overflow:visible}
+.adorno .bicho{animation:respira 2.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes respira{50%{transform:scale(1.03,.96)}}
-.nota{position:relative;z-index:2;text-align:center;font-size:16px;padding:0 20px}
-.borrar{position:relative;z-index:2;display:block;margin:0 auto;padding:12px;min-height:44px;font-size:16px;color:#fff;text-decoration:underline;text-underline-offset:3px}
-.panel{position:sticky;bottom:0;z-index:5;background:#fff;border-radius:24px 24px 0 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
-.panel .fila{display:flex;align-items:center;gap:16px}
-.panel .fila>div{flex:1;min-width:0}
-.panel small{display:block;color:var(--gris);font-size:16px}
-.panel b{display:block;font-size:20px;font-weight:800;line-height:1.15}
-.panel .accion{width:auto;flex:none;padding:12px 24px}
-.panel .enlace{margin-bottom:-8px}
+.ficha-paso{position:absolute;z-index:3;left:50%;top:94px;width:min(320px,100%);transform:translateX(-50%);padding:18px;border-radius:18px;background:var(--azul);color:#fff;animation:abre .2s cubic-bezier(.2,.8,.2,1)}
+.ficha-paso::before{content:"";position:absolute;top:-7px;left:calc(50% + var(--x));width:16px;height:16px;margin-left:-8px;border-radius:3px;background:inherit;transform:rotate(45deg)}
+.ficha-paso h3{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.ficha-paso p{font-size:17px;padding:3px 0 14px}
+.ficha-paso.hecho{background:var(--cielo);color:var(--sobre)}
+.ficha-paso.cerrado{background:#E3E8F2;color:var(--tinta)}.ficha-paso.cerrado p{padding-bottom:0}
+@keyframes abre{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.96)}}
+.lateral{max-width:600px;margin:0 auto;padding:12px 16px 28px;display:grid;gap:16px}
+.lateral>.cuentas{display:none}
+.carta{border:2px solid var(--linea);border-radius:18px;padding:18px}
+.carta h3{font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.carta p{font-size:17px;padding:4px 0 14px;color:#46516C;text-wrap:pretty}
+.carta .progreso{height:16px;margin-top:10px}
+.carta .accion+.accion{margin-top:14px}
+.carta .fila{display:flex;align-items:center;gap:14px}.carta .fila>div{flex:1;min-width:0}.carta .fila svg{flex:none;width:60px}
+.carta .fila p{padding-bottom:0}
+.carta a{color:var(--azul-hondo);font-weight:700;text-underline-offset:3px}
+.avisos{position:fixed;left:0;right:0;bottom:calc(82px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}
+.avisos button{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:48px;padding:8px 14px;border:2px solid var(--linea);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--linea);color:var(--azul-hondo);font-weight:800;font-size:16px;line-height:1.1;transition:transform .08s,box-shadow .08s}
+.avisos button:active{transform:translateY(3px);box-shadow:none}.avisos svg{flex:none}
+.nota{text-align:center;font-size:16px;color:var(--gris);padding:0 20px}
+.borrar{display:block;margin:0 auto;padding:12px;min-height:44px;font-size:16px;color:#46516C;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Lección ---------- */
 .leccion .columna{display:flex;flex-direction:column;min-height:100dvh}
@@ -129,7 +157,6 @@ h1:focus,h2:focus{outline:none}
 .progreso{flex:1;height:14px;border-radius:7px;background:#E9EDF5;overflow:hidden}
 .explica .progreso{background:var(--loseta)}
 .progreso i{display:block;height:100%;width:0;border-radius:7px;background:var(--azul);transition:width .35s cubic-bezier(.2,.8,.2,1)}
-:is(.noche,.cueva,.coral,.aurora).explica .progreso i{background:var(--sol)}
 .zona{flex:1;padding:8px 0 24px}
 
 /* Explicación: el código se ejecuta línea a línea */
@@ -203,11 +230,11 @@ h1:focus,h2:focus{outline:none}
 .semana .si{background:var(--sol);color:var(--tinta)}
 .semana .hoy{box-shadow:0 0 0 3px var(--tinta)}
 /* ---------- Secciones, taller de código y bichos ---------- */
-.pestanas{display:flex;gap:4px}
-.pestanas a{flex:1 1 auto;text-align:center;padding:10px 4px 12px;color:#C9D2EA;font-weight:700;font-size:17px;text-decoration:none;border-bottom:4px solid transparent}
-.pestanas a[aria-current]{color:#fff;border-color:var(--sol)}
-.pestanas a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
-.centro{background:#EEF2FB;min-height:100dvh}.centro.bichos{background:#FFF4D9}.centro.tu{background:#F1F7EC}
+
+
+
+
+
 .pagina{padding-top:4px;padding-bottom:56px}
 .portada.escena{padding:28px 0 118px}
 .portada h2,.parcela h2{max-width:none}
@@ -313,13 +340,13 @@ h1:focus,h2:focus{outline:none}
 .lado{display:none}
 @media (min-width:900px){
   .mapa .columna{max-width:560px}
-  .bola{transition:transform .15s}
-  .mata.izq{left:-150px;top:0}.mata.der{right:-120px;top:26px}
-  .mata{width:112px;height:147px}
+
+
+
   .astro{width:150px;left:calc(50% + 250px)}
   .suelo{height:230px}.escena{padding-bottom:250px}
   .suelo .lado{display:block;left:0;transform:none}.suelo .lado.dcha{left:auto;right:0;transform:scaleX(-1)}
-  .panel{max-width:600px;margin:-104px auto 0;bottom:20px;border-radius:24px;box-shadow:0 10px 0 rgba(20,32,59,.28)}
+
   .leccion .columna{max-width:680px}
   .explica .columna{max-width:980px}
   .explica .zona{display:grid;grid-template:"habla habla" auto "traza cajas" auto "traza pantalla" 1fr/1.15fr 1fr;column-gap:28px;align-content:start;padding-top:28px}
@@ -337,27 +364,27 @@ h1:focus,h2:focus{outline:none}
 }
 @media (hover:hover) and (pointer:fine){
   .nivelillos button:not(:disabled):hover,.vitrina button:hover,.ficha:hover{transform:translateY(-3px)}
-  .paso:not(:disabled):hover .bola{transform:translateY(-4px)}.lista button:hover{background:#F3F6FD}.pestanas a:hover{color:#fff}
+  .lista button:hover{background:#F3F6FD}
   .op:not(:disabled):hover{border-color:#8C97B0}.lineas .op:not(:disabled):hover{border-color:#6B7DB3}
   .accion:not(:disabled):hover{background:#1A50E6}.accion.floja:not(:disabled):hover{background:#DFE6F5}
 }
 
 /* ---------- Entrada, cuenta y planes ---------- */
-.entrada{background:#3F9E4D}.entrada .escena{min-height:100dvh;padding:0;display:flex}
-.entrada .columna{width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:28px;padding-bottom:150px}
-.entrada .saluda{width:142px;margin:0 0 6px -8px;transform-origin:50% 100%;animation:respira 2.6s ease-in-out infinite}
-.entrada h1{font-size:clamp(38px,11vw,58px);font-weight:900;line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.entrada p{font-size:19px;padding:10px 0 20px;text-wrap:pretty}
-.saludos{background:var(--tinta);border-radius:24px;padding:10px;color:#F3F6FF}
-.saludos button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:8px 16px;border-radius:16px;text-align:left}
-.saludos code{font:600 18px var(--codigo)}.saludos b{font-weight:700;font-size:17px;color:#C9D2EA}
-.saludos button:active{background:#33447A}.saludos button:focus-visible{outline-color:var(--sol);outline-offset:-3px}
+
+
+
+
+
+
+
+
+
 .pila{display:grid;gap:12px}.pila .floja{background:#fff;color:var(--tinta);box-shadow:0 4px 0 #D98E00}.pila .enlace{color:var(--tinta);font-size:18px}
-.cuenta .retrato{width:112px}.cuenta h2{text-align:center}.cuenta .centrado{text-align:center;padding-bottom:12px;overflow-wrap:anywhere}
-.cuenta label{display:block;font-weight:700;padding-bottom:14px}.cuenta .campo{margin-top:6px;font-family:var(--texto)}
-.cuenta .marca-si{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:17px;padding:14px 0 6px}
+
+
+
 .marca-si input{flex:none;width:26px;height:26px;accent-color:var(--azul);margin:0}
-.cuenta a,.fino a{color:var(--azul-hondo);text-underline-offset:3px}
+
 #aviso[role=alert]{color:var(--teja);font-weight:700;font-size:17px;min-height:44px;padding:8px 0}
 .fino{font-size:16px;color:#46516C;text-wrap:pretty}.pagina .fino{padding-top:18px}
 .paises{display:flex;flex-wrap:wrap;gap:8px}.portada .paises{padding-top:18px}
@@ -372,7 +399,7 @@ h1:focus,h2:focus{outline:none}
 .ajustes{padding-top:24px}a.ficha{text-decoration:none}
 /* Riego y dudas */
 .seca{filter:sepia(.85) saturate(.7) brightness(.82);transform:rotate(-9deg) scaleY(.82);transform-origin:50% 100%}
-.panel .dos{display:flex;gap:4px 16px;flex-wrap:wrap}.panel .dos .enlace{flex:1;white-space:nowrap}.panel .dos svg{vertical-align:-3px;margin-right:7px}
+
 .leccion:is(.dia,.charco,.noche,.otono,.nieve,.selva,.cueva,.coral,.aurora):not(.explica){background:color-mix(in srgb,var(--cielo) 13%,#fff)}
 .leccion:not(.explica):not(.taller)>main>.columna>.abajo:has(.floja){display:flex;gap:12px;background:color-mix(in srgb,var(--cielo) 13%,#fff)}
 .leccion:not(.taller) .abajo .accion{flex:1.3;padding-inline:10px}.leccion:not(.taller) .abajo .floja{order:-1;flex:1;background:#fff;color:var(--tinta);box-shadow:0 4px 0 #CBD4E8}
@@ -388,14 +415,180 @@ h1:focus,h2:focus{outline:none}
 .valor{flex:1 1 28%;min-height:60px;padding:10px 12px;border-radius:14px;background:#fff;color:var(--tinta);font:700 18px/1.3 var(--codigo);overflow-wrap:anywhere;box-shadow:0 4px 0 rgba(20,32,59,.25);transition:transform .08s}
 .valor:active{transform:translateY(4px);box-shadow:none}
 @media (min-width:900px){.tres{grid-template-columns:repeat(3,1fr)}.tres li{display:block;padding:20px 22px 22px}.tres svg{width:120px;margin-left:-10px}.portada .tres .precio{font-size:42px}.traza button.tocable{cursor:pointer}.explica .fichero{max-width:760px;margin:0 auto;width:100%}
- .entrada .columna{max-width:560px;padding-bottom:210px}.entrada .saluda{width:170px}}
-@media (hover:hover) and (pointer:fine){.saludos button:hover{background:#26345E}.traza .tocable:hover{background:#26345E}.paises button:not([aria-pressed=true]):hover{background:#E4EBFA}.valor:hover{background:#F3F6FD}}
-@media (max-height:700px){.entrada .saluda{width:96px}.escena h2{font-size:30px}.final .bicho{width:112px}}
+}
+@media (hover:hover) and (pointer:fine){.traza .tocable:hover{background:#26345E}.paises button:not([aria-pressed=true]):hover{background:#E4EBFA}.valor:hover{background:#F3F6FD}}
+@media (max-height:700px){.escena h2{font-size:30px}.final .bicho{width:112px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .traza{overflow:hidden}
-@media (max-width:350px){.pestanas{gap:0}.pestanas a{font-size:15px;padding-inline:3px}}
+
 /* entre 900 y 1560 px las tres tiras de plantas van seguidas, sin montarse */
 @media (min-width:900px) and (max-width:1560px){.suelo .lado{left:auto;right:calc(50% + 256px)}.suelo .lado.dcha{right:auto;left:calc(50% + 256px)}.portada .suelo .lado{right:calc(50% + 226px)}.portada .suelo .lado.dcha{right:auto;left:calc(50% + 226px)}}
+/* ---------- Tarjetas de sección ---------- */
+.centro .escena{width:min(720px,100% - 32px);margin:16px auto 0;border-radius:22px}
+.centro .escena .columna,.centro .pagina{max-width:720px}
+.centro.jardin .portada.escena{padding-bottom:28px}
+.centro .portada h2{font-size:clamp(30px,8vw,40px)}
+.portada .suelo .lado,.parcela .suelo .lado{display:block;left:auto;right:calc(50% + 226px)}.portada .suelo .lado.dcha,.parcela .suelo .lado.dcha{right:auto;left:calc(50% + 226px)}
+.lista{border:2px solid var(--linea);border-radius:20px;overflow:hidden}
+.centro .pagina .ficha{border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea)}
+.centro .pagina .ficha:active{transform:translateY(4px);box-shadow:none}
+.centro .pagina .paises button{border:2px solid var(--linea)}.centro .pagina .paises [aria-pressed=true]{border-color:var(--tinta)}
+
+/* ---------- Lección en blanco, con pie de lado a lado ---------- */
+body.leccion{--cielo:#fff;--sobre:#14203B;--loseta:#E5E9F2;background:#fff}
+body.leccion .progreso{height:16px;border-radius:8px;background:#E5E9F2}
+body.leccion .progreso i{border-radius:8px;background:#2FA560;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
+.leccion .cerrar{color:#66708A}
+.leccion:not(.taller) .op{border-bottom-width:4px;padding-block:12px 10px}
+.leccion:not(.taller) .lineas .op{border-bottom-width:2px;padding-block:9px}
+.op.marcada:not(.mal):not(.bien){background:#EAF0FF;color:var(--azul-hondo)}
+.explica .globo,.explica .pantalla,.explica .caja,.valor{border:2px solid var(--linea)}
+.globo::before{left:-9px;bottom:26px;width:16px;height:16px;border:2px solid var(--linea);border-width:0 0 2px 2px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.explica .caja span{margin:-2px -2px 0}
+.guarda{text-align:center;padding-top:14px}.guarda a{display:inline-block;padding:4px 0}
+.lateral p a{display:inline-block;padding:4px 0}
+.valor{box-shadow:0 4px 0 var(--linea);padding-inline:6px;font-size:clamp(15px,4.4vw,18px);overflow-wrap:break-word}
+.leccion:not(.taller) :is(.abajo,.respuesta){z-index:2}
+.leccion:not(.taller) :is(.abajo,.respuesta)::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:#fff;border-top:2px solid var(--linea)}
+.leccion:not(.taller) .respuesta{margin-inline:0;padding-inline:0;border-radius:0}
+.leccion:not(.taller) .respuesta.si::before{background:var(--menta);border-color:var(--menta)}.leccion:not(.taller) .respuesta.no::before{background:var(--durazno);border-color:var(--durazno)}
+.si .accion{background:#0B7A4C;box-shadow:0 4px 0 #075234}.no .accion{background:#B8460F;box-shadow:0 4px 0 #7A2D08}
+.leccion:not(.explica):not(.taller)>main>.columna>.abajo:has(.floja){background:#fff}
+.leccion:not(.taller) .abajo .floja{border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea)}
+.leccion:not(.taller) .abajo .floja:disabled{border-color:#E3E7F0}
+.atras{border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea)}
+.cuenta .zona .accion+.enlace{margin-top:6px}
+@media (min-width:900px){
+  .leccion:not(.taller) .columna{max-width:980px}
+  .leccion:not(.explica):not(.taller) .zona{width:100%;max-width:640px;margin:0 auto;padding-top:28px}
+  .leccion:not(.taller) .zona h2{font-size:30px}
+  .leccion:not(.taller) :is(.abajo,.abajo:has(.floja)){justify-content:space-between;align-items:center;padding:26px 0 30px}
+  .leccion:not(.taller) .abajo .accion,.leccion:not(.taller) .abajo .floja{flex:0 1 auto;min-width:210px;padding-inline:26px}
+  .leccion:not(.taller) .abajo:has(>.accion:only-child){justify-content:flex-end}
+  .leccion:not(.taller) .respuesta{display:flex;align-items:center;gap:32px;margin:0;padding:22px 0 26px;bottom:0}
+  .leccion:not(.taller) .respuesta .fila{flex:1;padding:0;align-items:center}.leccion:not(.taller) .respuesta .fila svg{width:84px}
+  .leccion:not(.taller) .respuesta .accion{flex:none;width:auto;min-width:210px}
+}
+
+/* ---------- Dos mitades: dibujo y formulario ---------- */
+.puerta main{min-height:100dvh;display:grid;align-content:start}
+.puerta .escena{padding:22px 0 0;height:210px}
+.puerta .escena .columna{display:flex;align-items:flex-end;gap:14px;height:100%}
+.puerta .escena .bugi{width:112px;flex:none;margin-bottom:26px}
+.puerta .escena p{font-size:26px;font-weight:900;line-height:1.05;letter-spacing:-.025em;padding-bottom:56px;text-wrap:balance}
+.puerta .escena .suelo{height:110px}.puerta .escena .suelo .plantas{height:110px;width:336px}
+.puerta label{display:block;font-weight:700;padding-bottom:14px}.puerta .campo{margin-top:6px;font-family:var(--texto)}.puerta .fino{padding-bottom:12px}.puerta .campo+.fino{padding:0}.puerta .centrado{padding-bottom:12px;overflow-wrap:anywhere}
+.puerta .marca-si{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:17px;padding:4px 0 6px}.puerta a{color:var(--azul-hondo);text-underline-offset:3px}.puerta .hoja-cuenta .accion+.accion{margin-top:14px}
+@media (max-width:899px){.puerta .escena .plantas{display:none}}
+.puerta .escena .cerrar{position:absolute;right:14px;top:-10px;margin:0;color:var(--tinta);z-index:3}
+.puerta form,.puerta .hoja-cuenta{width:100%;max-width:440px;margin:0 auto;padding:26px 20px 40px}
+.puerta h2{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1;padding-bottom:16px}
+.puerta .enlace{color:var(--azul-hondo)}
+.puerta .o{display:flex;align-items:center;gap:14px;color:var(--gris);font-weight:700;font-size:16px;padding:14px 0}.puerta .o::before,.puerta .o::after{content:"";flex:1;height:2px;background:var(--linea)}
+.puerta .codigo-correo{font:700 26px var(--codigo);letter-spacing:.24em;text-align:center}
+@media (min-width:900px){
+  .puerta main{grid-template-columns:1.1fr 1fr;align-content:stretch}
+  .puerta .escena{height:auto;min-height:100dvh}
+  .puerta .escena .columna{flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:460px;padding-bottom:180px}
+  .puerta .escena .bugi{width:210px;margin:0}.puerta .escena p{font-size:46px;padding:0}
+  .puerta .escena .suelo{height:230px}.puerta .escena .suelo .plantas{height:230px;width:704px}
+  .puerta .escena .cerrar{right:auto;left:0;top:0;position:absolute}
+  .puerta form,.puerta .hoja-cuenta{align-self:center}
+}
+
+.fino a{color:var(--azul-hondo);text-underline-offset:3px}
+/* ---------- Portada ---------- */
+.puerta .suelo .lado,.inicio .suelo .lado{display:none}
+.inicio{background:#fff}
+.inicio .ancho{width:min(1080px,100% - 40px);margin:0 auto}
+.lengua{display:block;padding:10px 20px;background:var(--tinta);color:#fff;font-weight:700;font-size:16px;text-align:center;text-underline-offset:3px}
+.cabecera{position:sticky;top:0;z-index:6;background:#fff;border-bottom:2px solid var(--linea);padding-top:env(safe-area-inset-top)}
+.cabecera .ancho{display:flex;align-items:center;gap:8px;min-height:66px}
+.cabecera .marca{margin-right:auto;text-decoration:none}
+.cabecera nav{display:none;gap:4px}
+.cabecera a:not(.marca),.pie a{color:var(--tinta);font-weight:700;font-size:17px;text-decoration:none}
+.cabecera nav a{display:block;padding:12px 14px;border-radius:12px}
+.cabecera .accion{width:auto;min-height:46px;padding:8px 12px;font-size:15px;letter-spacing:.02em;flex:none}
+.cabecera .accion.azul{display:none}
+.cabecera select,.pie select{font:inherit;font-weight:700;font-size:16px;color:var(--tinta);min-height:46px;padding:0 8px;border:0;border-radius:12px;background:#fff;cursor:pointer}
+.cabecera select{max-width:92px;padding:0 2px}
+.cabecera select:focus-visible,.inicio a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.heroe{display:grid;gap:34px;padding:34px 0 56px}
+.heroe h1{font-size:clamp(40px,11.500vw,68px);font-weight:900;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.heroe .lema{font-size:20px;line-height:1.4;padding:14px 0 24px;max-width:30em;text-wrap:pretty}
+.heroe .pila{max-width:380px;gap:16px}
+.prueba-heroe{position:relative;border-radius:28px;background:var(--sol);padding:20px 20px 24px;align-self:center}
+.prueba-heroe .bugi{position:absolute;right:16px;top:-46px;width:104px}
+.prueba-heroe h2{font-size:23px;font-weight:900;line-height:1.12;letter-spacing:-.015em;padding:4px 100px 14px 0}
+.prueba-heroe .codigo{margin:0 0 14px;font-size:19px}
+.prueba-heroe .tres-valores{display:flex;gap:10px}
+.prueba-heroe .valor{border-color:transparent;box-shadow:0 4px 0 #D98E00;flex:1;text-align:center;padding-inline:6px}
+.prueba-heroe .valor.bien{background:#0B6B45;color:#fff;box-shadow:0 4px 0 #07472E}.prueba-heroe .valor.mal{background:#7A2F10;color:#fff;box-shadow:0 4px 0 #521C06}
+.prueba-heroe p{font-weight:700;font-size:18px;line-height:1.35;min-height:2.7em;padding-top:16px}
+.tramo{padding:56px 0}
+.tramo .ancho{display:grid;gap:28px;align-items:center}
+.tramo h2,.cierre h2{font-size:clamp(32px,8.500vw,50px);font-weight:900;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.tramo p{font-size:20px;line-height:1.45;padding-top:14px;max-width:32em;text-wrap:pretty}
+.tramo.color{background:var(--cielo);color:var(--sobre)}
+.tramo .traza{grid-area:auto;align-self:center;font-size:18px}
+.obra{display:grid;gap:16px}.obra .traza{padding:12px 0}.obra .traza div{opacity:1;padding-block:4px}.obra .accion{max-width:300px}
+.obra .bug{transition:transform .42s cubic-bezier(.3,.7,.3,1)}.obra .hoja{transition:opacity .2s}
+.tramo .tablero{max-height:none;border-radius:24px}
+.cuatro-bichos{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cuatro-bichos li{text-align:center;font-weight:800;font-size:17px;line-height:1.2;padding:16px 8px;border-radius:24px;background:color-mix(in srgb,var(--c) 18%,#fff)}
+.cuatro-bichos svg{display:block;width:min(120px,80%);margin:0 auto 6px}
+.cuatro-bichos small{display:block;font-size:16px;font-weight:500;color:#46516C;padding-top:2px}
+.vueltas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;border-bottom:10px solid #3F9E4D;border-radius:0 0 6px 6px}
+.vueltas svg{display:block;width:100%;height:auto;overflow:visible}
+.vueltas li{display:flex;flex-direction:column-reverse}.vueltas b{text-align:center;font-weight:800;font-size:17px;padding-bottom:6px}
+.vueltas li:nth-child(1) svg{width:46%;margin:0 auto}.vueltas li:nth-child(2) svg{width:62%;margin:0 auto}.vueltas li:nth-child(3) svg{width:80%;margin:0 auto}
+.cierre{position:relative;padding:64px 0 230px;text-align:center;background:var(--cielo);overflow:hidden}
+.cierre p{font-size:20px;padding:12px 0 26px;text-wrap:pretty}.cierre .accion{max-width:380px;margin:0 auto}
+.cierre .suelo .plantas{width:520px}
+.pie{background:var(--tinta);color:#fff;padding:44px 0 calc(44px + env(safe-area-inset-bottom))}
+.pie .ancho{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px}
+.pie .marca{color:var(--sol);grid-column:1/-1}
+.pie h3{font-size:17px;font-weight:800;padding-bottom:6px;color:#C9D2EA}
+.pie a,.pie .pie-idioma{display:block;color:#fff;padding:8px 0;min-height:44px;font-weight:600;font-size:17px}
+@media (min-width:900px){
+  .cabecera nav{display:flex;margin-right:auto}.cabecera .marca{margin-right:22px}.cabecera .accion.azul{display:block}.cabecera .ancho{min-height:76px;gap:14px}.cabecera select{max-width:none;padding:0 8px}.cabecera .accion{padding:8px 18px;font-size:16px}
+  .heroe{grid-template-columns:1.05fr 1fr;gap:64px;padding:76px 0 96px;align-items:center;min-height:min(680px,100svh - 80px)}
+  .prueba-heroe{padding:32px}.prueba-heroe .bugi{width:150px;top:-74px;right:26px}.prueba-heroe h2{font-size:28px;padding-right:150px;min-height:72px}.prueba-heroe .codigo{font-size:23px}
+  .tramo{padding:104px 0}.tramo .ancho{grid-template-columns:1fr 1fr;gap:72px}.tramo:nth-of-type(odd) .texto{order:2}
+  .cierre{padding:110px 0 300px}
+  .cierre .suelo .lado{display:block;left:auto;right:calc(50% + 256px);transform:none}.cierre .suelo .lado.dcha{right:auto;left:calc(50% + 256px);transform:scaleX(-1)}
+  .pie .ancho{grid-template-columns:1.4fr 1fr 1fr 1fr}.pie .marca{grid-column:auto}
+}
+
+/* ---------- Ordenador: secciones a la izquierda, ayuda a la derecha ---------- */
+@media (min-width:900px){
+  .mapa main,.centro main{padding:0 0 60px 248px}
+  .techo{position:fixed;left:0;top:0;bottom:0;width:248px;display:block;padding:26px 16px;border:0;border-right:2px solid var(--linea)}
+  .techo .marca{font-size:40px;padding:0 14px 26px}
+  .pestanas{position:static;display:grid;justify-content:stretch;gap:8px;padding:0;border:0}
+  .pestanas a{max-width:none;display:flex;align-items:center;gap:16px;justify-items:start;padding:10px 14px;font-size:18px;font-weight:800;letter-spacing:.02em}
+  .pestanas svg{width:36px;height:36px}
+  .techo>.cuentas{padding:26px 16px 0;gap:26px}
+  .cartel{top:18px;margin-top:24px;padding:18px 24px}.cartel h2{font-size:26px}.cartel svg{width:56px;height:56px}
+  .adorno{width:156px;top:-58px}.adorno.dcha{left:calc(50% + 60px)}.adorno.izq{right:calc(50% + 60px)}
+  .avisos{position:static;padding:0;display:grid;justify-content:stretch;gap:12px}.avisos button{justify-content:center}
+  .centro .escena{margin-top:24px}
+}
+@media (min-width:1180px){
+  .dos-columnas{display:grid;grid-template-columns:minmax(0,600px) 340px;gap:44px;justify-content:center;padding:0 24px}
+  .ruta{width:100%;margin:0;padding:0}
+  .lateral{position:sticky;top:0;align-self:start;margin:0;padding:26px 0;width:100%}
+  .lateral>.cuentas{display:flex;justify-content:space-around;padding-bottom:8px;font-size:20px}
+  .mapa .techo>.cuentas{display:none}
+}
+@media (hover:hover) and (pointer:fine){
+  .pestanas a:not([aria-current]):hover{background:#F1F4FA;color:var(--tinta)}
+  .paso:hover{filter:brightness(1.05)}.avisos button:hover,.accion.hueca:not(:disabled):hover,.accion.blanca:not(:disabled):hover{background:#F3F6FD}
+  .si .accion:not(:disabled):hover{background:#096A42}.no .accion:not(:disabled):hover{background:#A23C0B}
+  .cabecera nav a:hover,.cabecera select:hover{background:#F1F4FA}.pie a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media (max-width:350px){.pestanas a{font-size:13px}.cabecera .ancho{gap:2px}.cabecera .accion{padding-inline:9px;font-size:14px;letter-spacing:0}.cabecera select{max-width:82px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -468,7 +661,7 @@ const ESCENAS={
   loma:'<path d="M0 44Q20 10 40 34T74 24 100 36V70H0Z" fill="#3FD6A0" opacity=".45"/><path d="M0 66 18 40 34 62 54 32 74 60 88 42 100 56V100H0Z" fill="#24527D"/><path d="M0 86Q30 64 62 82T100 74V100H0Z" fill="#E4F1FB"/>',
   plantas:pino(60,162,1,"#0B2138")+pino(120,168,.65,"#0B2138")+pino(452,160,1.1,"#0B2138")+pino(396,168,.65,"#0B2138")+[[170,20],[230,50],[290,14],[350,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`).join("")}
 };
-const prado='<div class="prado" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 70Q22-10 50 45T100 20V100H0Z"/></svg></div>';
+
 /* Una mata junto a cada paso, en el lado que queda libre */
 const MATAS={dia:[flor(32,82,46,"#fff")+hierba(48,84,"#2B7D3C",.5),flor(30,82,56,"#FF6B5E")+hierba(12,84,"#2B7D3C",.55),hierba(22,84,"#2B7D3C",.9)+hierba(44,84,"#3F9E4D",.6)],
  charco:[nenufar(32,70,.8),nenufar(30,60,.75)+nenufar(38,84,.5),hierba(30,84,"#1F6B3A",.95)+nenufar(34,86,.7)],
@@ -479,7 +672,6 @@ const MATAS={dia:[flor(32,82,46,"#fff")+hierba(48,84,"#2B7D3C",.5),flor(30,82,56
  cueva:[cristal(32,84,.8,"#6CE0E8"),cristal(28,84,.7,"#B98CFF"),seta(32,84,.6,"#FFB020")],
  coral:[rama(32,82,.75,"#FF8FC2"),hierba(30,84,"#3CC48A",1),rama(32,82,.7,"#FFB020")],
  aurora:[pino(32,84,.68,"#3F8F9E"),pino(26,84,.5,"#3F8F9E")+pino(50,84,.36,"#3F8F9E"),pino(32,84,.6,"#3F8F9E")]};
-const mata=(e,i)=>`<svg class="mata ${i%4===1||i%4===2?"izq":"der"}" viewBox="0 0 64 84" aria-hidden="true">${MATAS[e][i%3]}</svg>`;
 const suelo=e=>`<div class="suelo" aria-hidden="true"><svg class="loma" viewBox="0 0 100 100" preserveAspectRatio="none">${ESCENAS[e].loma}</svg><svg class="plantas" viewBox="0 0 520 170">${ESCENAS[e].plantas}</svg>${["","dcha"].map(c=>`<svg class="plantas lado ${c}" viewBox="0 0 520 170">${ESCENAS[e].plantas}</svg>`).join("")}</div>`;
 const astro=e=>`<svg class="astro" viewBox="0 0 100 100" aria-hidden="true">${ESCENAS[e].astro}</svg>`;
 
@@ -533,13 +725,20 @@ function python(datos,avisa){
 
 /* ---------- Secciones ---------- */
 const SECCIONES=[["curso","Cours"],["jardin","Jardin"],["retos","Défis"],["bichos","Bestioles"],["tu","Toi"]];
-const techo=()=>{const r=rachaHoy(),a=seccion();return `<header class="techo"><div class="columna"><h1 class="marca" tabindex="-1">bugi</h1><div class="cuentas">
-    <span role="img" aria-label="${plural(r,"jour de suite","jours de suite")}"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-10z" fill="#FF7A4D"/><path d="M10 11c1 2 4 3 4 6a4 4 0 0 1-8 0c0-3 3-4 4-6z" fill="#FFCB1F"/></svg>${r}</span>
-    <span role="img" aria-label="${plural(P.puntos,"point","points")}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L10 15l-5.6 3 1.2-6.2L1 7.5l6.3-.8z" fill="#FFCB1F" stroke="#FFCB1F" stroke-width="1.5" stroke-linejoin="round"/></svg>${P.puntos}</span></div></div>
-    <nav class="columna pestanas" aria-label="Rubriques">${SECCIONES.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':""}>${n}</a>`).join("")}</nav></header>`};
+const DIBUJOS={
+ curso:'<path d="M4 14 16 4l12 10v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#FFCB1F"/><path d="M2 15 16 3l14 12" fill="none" stroke="#C2410C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="18" width="8" height="11" rx="2" fill="#7A4A20"/>',
+ jardin:'<path d="M16 30V15" stroke="#1F6B3A" stroke-width="3.5" stroke-linecap="round"/><path d="M16 28Q6 28 4 19q11-1 12 9zM16 26q9 0 11-8-10-1-11 8z" fill="#3F9E4D"/><g transform="translate(16 10)" fill="#FF6B5E"><ellipse rx="4" ry="6" cy="-4"/><ellipse rx="4" ry="6" cy="-4" transform="rotate(72)"/><ellipse rx="4" ry="6" cy="-4" transform="rotate(144)"/><ellipse rx="4" ry="6" cy="-4" transform="rotate(216)"/><ellipse rx="4" ry="6" cy="-4" transform="rotate(288)"/><circle r="3.500" fill="#FFCB1F"/></g>',
+ retos:'<path d="M9 5h14v9a7 7 0 0 1-14 0z" fill="#FFB81F"/><path d="M9 7H4q0 8 6 8M23 7h5q0 8-6 8" fill="none" stroke="#D98E00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20v5" stroke="#D98E00" stroke-width="4"/><rect x="9" y="25" width="14" height="4" rx="2" fill="#7A4A20"/>',
+ bichos:'<path d="M12 7Q10 3 6 3M20 7q2-4 6-4M6 15l-4-2M6 21l-4 3M26 15l4-2M26 21l4 3" fill="none" stroke="#14203B" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="16" cy="18" rx="11" ry="12" fill="#E5484D"/><circle cx="12" cy="13.500" r="3.500" fill="#fff"/><circle cx="20" cy="13.500" r="3.500" fill="#fff"/><circle cx="12.500" cy="14" r="1.700" fill="#14203B"/><circle cx="19.500" cy="14" r="1.700" fill="#14203B"/><path d="M13 21q3 3 6 0" fill="none" stroke="#14203B" stroke-width="2.200" stroke-linecap="round"/>',
+ tu:'<circle cx="16" cy="16" r="14" fill="#92D8FF"/><path d="M5.500 25a11 9 0 0 1 21 0A14 14 0 0 1 5.500 25z" fill="#1F5BFF"/><circle cx="16" cy="13" r="6" fill="#14203B"/>'};
+const marcador=()=>{const r=rachaHoy();return `<div class="cuentas">
+    <span role="img" aria-label="${plural(r,"jour de suite","jours de suite")}"><svg width="22" height="24" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-10z" fill="${r?"#FF7A4D":"#C5CDDD"}"/><path d="M10 11c1 2 4 3 4 6a4 4 0 0 1-8 0c0-3 3-4 4-6z" fill="${r?"#FFCB1F":"#EEF1F7"}"/></svg>${r}</span>
+    <span role="img" aria-label="${plural(P.puntos,"point","points")}"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L10 15l-5.6 3 1.2-6.2L1 7.5l6.3-.8z" fill="#FFB81F" stroke="#FFB81F" stroke-width="1.5" stroke-linejoin="round"/></svg>${P.puntos}</span></div>`};
+const techo=()=>{const a=seccion();return `<header class="techo"><h1 class="marca" tabindex="-1">bugi</h1>
+    <nav class="pestanas" aria-label="Rubriques">${SECCIONES.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':""}><svg viewBox="0 0 32 32" aria-hidden="true">${DIBUJOS[k]}</svg>${n}</a>`).join("")}</nav>${marcador()}</header>`};
 const seccion=()=>SECCIONES.find(([k])=>"#"+k===location.hash)?.[0]||(OTRAS[location.hash]?"":"curso");
-const OTRAS={"#planes":()=>verPlanes(),"#cuenta":()=>verCuenta("entrar"),"#nueva":()=>verCuenta("nueva"),"#privacidad":()=>verPrivacidad(),"#empieza":()=>verEntrada(2)};
-const inicio=()=>/^#[jp]=/.test(location.hash)?abreEnlace():OTRAS[location.hash]?OTRAS[location.hash]():!location.hash&&!P.visto&&!P.puntos&&!P.hechas.length?verEntrada():({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos,tu:verTu})[seccion()]();
+const OTRAS={"#planes":()=>verPlanes(),"#cuenta":()=>verCuenta("entrar"),"#nueva":()=>verCuenta("nueva"),"#privacidad":()=>verPrivacidad(),"#empieza":()=>verPortada(),"#inicio":()=>verPortada()};
+const inicio=()=>/^#[jp]=/.test(location.hash)?abreEnlace():OTRAS[location.hash]?OTRAS[location.hash]():!location.hash&&!P.visto&&!P.puntos&&!P.hechas.length?verPortada():({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos,tu:verTu})[seccion()]();
 addEventListener("hashchange",()=>{parar();inicio()});
 const NIVELES=JARDIN.flatMap(g=>g.niveles), LISTA=RETOS.flatMap(g=>g.retos), PASOS=PROYECTOS.flatMap(p=>p.pasos);
 const VISTO='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -809,70 +1008,151 @@ const sube=async()=>{clearTimeout(espera);espera=null;const h=await permiso();aw
 const baja=async()=>{const h=await permiso(),d=await pideNube("/rest/v1/progreso?select=datos",undefined,h,"GET");if(d?.[0]?.datos&&typeof d[0].datos==="object")P=une(P,d[0].datos);guardar(false)};
 const programaSubida=()=>{if(C){clearTimeout(espera);espera=setTimeout(()=>sube().catch(()=>{}),2500)}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&espera)sube().catch(()=>{})});
-const FALLOS={correo:"Cet e-mail ne semble pas complet. Vérifie-le.",clave:"Le mot de passe doit avoir au moins 8 caractères.",weak_password:"Ce mot de passe est trop facile à deviner. Essaies-en un autre.",edad:"Coche la case de l’âge pour créer le compte.",existe:"Il y a déjà un compte avec cet e-mail. Essaie de te connecter.",limite:"Trop d’essais de suite. Attends une heure.",invalid_credentials:"L’e-mail ou le mot de passe ne correspond pas.",over_request_rate_limit:"Trop d’essais de suite. Attends un peu."};
+const FALLOS={correo:"Cet e-mail ne semble pas complet. Vérifie-le.",clave:"Le mot de passe doit avoir au moins 8 caractères.",weak_password:"Ce mot de passe est trop facile à deviner. Essaies-en un autre.",edad:"Coche la case de l’âge pour créer le compte.",existe:"Il y a déjà un compte avec cet e-mail. Essaie de te connecter.",limite:"Trop d’essais de suite. Attends une heure.",otp_expired:"Le code est incorrect ou a expiré.",otp_disabled:"Le code est incorrect ou a expiré.",sin_correo:"Nous ne pouvons pas encore envoyer d’e-mails. Réessaie plus tard.",cartero:"Impossible d’envoyer l’e-mail. Réessaie dans quelques minutes.",over_email_send_rate_limit:"Trop d’essais de suite. Attends un peu.",invalid_credentials:"L’e-mail ou le mot de passe ne correspond pas.",over_request_rate_limit:"Trop d’essais de suite. Attends un peu."};
 
 const HOJA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19Q2 5 20 4 21 20 5 19z" fill="#3F9E4D"/><path d="M4 21 15 9" stroke="#14203B" stroke-width="2" stroke-linecap="round"/></svg>';
-/* Primera visita: idioma, cuenta si quieres, y a la primera lección */
-function verEntrada(paso=1){
-  document.body.className="entrada";
-  const lineas=Object.entries(IDIOMAS).map(([k,[n,h]])=>`<button data-l="${k}" lang="${k}"><code>${pinta(`print("${h}")`)}</code><b>${n}</b></button>`).join("");
-  app.innerHTML=`<section class="escena dia">${astro("dia")}<div class="columna">${bugi(paso===1?"bien":"fiesta","saluda")}
-   ${paso===1?`<h1 tabindex="-1">Choisis ta langue</h1><p>Touche une ligne et on continue dans cette langue.</p><div class="saludos">${lineas}</div>`
-   :`<h1 tabindex="-1">Apprends Python pas à pas</h1><p>Avec un compte, tes progrès te suivent sur tous tes appareils.</p><div class="pila"><button class="accion" id="nueva">Créer un compte</button><button class="accion floja" id="tengo">J’ai déjà un compte</button><button class="enlace" id="sin">Commencer sans compte</button></div>`}</div>${suelo("dia")}</section>`;
-  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
-  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(l!==IDIOMA)return iraIdioma(l,"#empieza");try{localStorage.setItem("bugi-idioma",l)}catch{}verEntrada(2)});
-  en("nueva",()=>verCuenta("nueva",empieza)); en("tengo",()=>verCuenta("entrar",empieza)); en("sin",empieza);
+/* ---------- Portada: lo primero que ve quien llega ---------- */
+const OBRA=["##.#.#",">***~C","#.##.#"];
+const CASA="https://github.com/Orivexy/bugi";
+const eligeIdioma=(id,clase="")=>`<select id="${id}" class="${clase}" aria-label="Langue">${Object.entries(IDIOMAS).map(([k,[n]])=>`<option value="${k}" lang="${k}" ${k===IDIOMA?"selected":""}>${n}</option>`).join("")}</select>`;
+const EN_TU_LENGUA={es:"Ver esta página en español",en:"See this page in English",pt:"Ver esta página em português",fr:"Voir cette page en français"};
+function verPortada(){
+  parar(); document.body.className="inicio";
+  const suya=navigator.language.slice(0,2), otra=suya!==IDIOMA&&IDIOMAS[suya], planta=(n,i)=>`<li><svg viewBox="0 0 64 84" aria-hidden="true">${MATAS.dia[1]}</svg><b>${n}</b></li>`;
+  const orden=k=>(NOMBRES[k]||k)+"()", obra=["for i in range(3):","    "+orden("avanza"),"    "+orden("come"),orden("salta")];
+  const cuatro=["comillas","nombre","caracol","cero"].map((k,i)=>BICHOS.find(b=>b.id===k)||BICHOS.find(b=>b.forma===k)||BICHOS[i]);
+  app.innerHTML=`${otra?`<a class="lengua" lang="${suya}" href="${(BASE||"./")+IDIOMAS[suya][2]}">${EN_TU_LENGUA[suya]}</a>`:""}
+  <header class="cabecera"><div class="ancho"><a class="marca" href="#inicio">bugi</a><nav aria-label="Accueil"><a href="#como" data-a="como">Comment on apprend</a><a href="#jardin-que" data-a="jardin-que">Le jardin</a><a href="#planes">Formules</a></nav>${eligeIdioma("lengua")}<button class="accion hueca" id="tengo">Se connecter</button><button class="accion azul" id="nueva2">Créer un compte</button></div></header>
+  <section class="heroe ancho"><div><h1 tabindex="-1">Apprends Python pas à pas</h1><p class="lema">Des leçons courtes, des exercices qui expliquent chaque erreur et un jardin à programmer. Sans vies à perdre.</p>
+    <div class="pila"><button class="accion" id="nueva">Commence maintenant</button><button class="accion hueca" id="tengo2">J’ai déjà un compte</button></div></div>
+   <div class="prueba-heroe">${bugi("lee","bugi")}<h2>Tu es Python. Qu’écris-tu à l’écran ?</h2><div class="codigo">${pinta("n = 3\nn = n + 1\nprint(n)")}</div><div class="tres-valores">${["3","4","n"].map(v=>`<button class="valor" data-v="${v}">${v}</button>`).join("")}</div><p role="status">Touche une réponse.</p></div></section>
+  <section class="tramo color charco" id="como"><div class="ancho"><div class="texto"><h2>C’est toi qui exécutes le programme</h2><p>Avant d’écrire du code, tu joues l’ordinateur : tu suis chaque ligne, tu gardes les valeurs et tu dis ce qui s’affiche. Tu comprends ainsi ce qui se passe à l’intérieur.</p></div>
+   <div class="traza">${["age = 15","if age >= 18:","    print(\"adulte\")","else:","    print(\"jeune\")"].map((l,i)=>`<div class="${i===4?"activa":""}">${pinta(l)}</div>`).join("")}</div></div></section>
+  <section class="tramo" id="jardin-que"><div class="ancho"><div class="texto"><h2>Ton code fait bouger Bugi</h2><p>Dans ${NIVELES.length} niveaux, tu écris du vrai Python pour que Bugi traverse le jardin, mange des feuilles et saute par-dessus les flaques. Tu peux aussi créer les tiens et les envoyer à quelqu’un.</p></div><div class="obra">${tablero(OBRA).html}<div class="traza">${obra.map(l=>`<div>${pinta(l)}</div>`).join("")}</div><button class="accion" id="mueve">Exécuter</button></div></div></section>
+  <section class="tramo color aurora"><div class="ancho"><div class="texto"><h2>Chaque erreur est une bestiole</h2><p>Quand quelque chose échoue, on te dit ce qui s’est passé et comment le corriger. La bestiole rejoint ta collection.</p></div>
+   <ul class="cuatro-bichos">${cuatro.map(b=>`<li style="--c:${b.color};color:#14203B">${bicho(b.id)}${b.nombre}<small>${b.que}</small></li>`).join("")}</ul></div></section>
+  <section class="tramo"><div class="ancho"><div class="texto"><h2>Ce que tu apprends ne se dessèche pas</h2><p>Chaque leçon demande de l’eau au fil des jours. Tu l’arroses avec une courte révision et, la fois suivante, elle met plus de temps à revenir.</p></div>
+   <ol class="vueltas">${[[1,"1 jour"],[3,"3 jours"],[7,"7 jours"],[16,"16 jours"]].map(([,t],i)=>planta(t,i)).join("")}</ol></div></section>
+  <section class="cierre dia"><div class="ancho"><h2>Ta première leçon t’attend</h2><p>Aujourd’hui, tout Bugi est ouvert et il n’y a rien à payer.</p><button class="accion" id="nueva3">Commence maintenant</button></div>${suelo("dia")}</section>
+  <footer class="pie"><div class="ancho"><b class="marca">bugi</b><nav aria-label="Apprendre"><h3>Apprendre</h3><a href="#curso">Cours</a><a href="#jardin">Jardin</a><a href="#retos">Défis</a><a href="#bichos">Bestioles</a></nav><nav aria-label="Bugi"><h3>Bugi</h3><a href="#planes">Formules</a><a href="#privacidad">Quelles données nous gardons</a><a href="${CASA}">Code sur GitHub</a></nav><nav aria-label="Langues"><h3>Langues</h3>${Object.entries(IDIOMAS).map(([k,[n]])=>`<a href="${(BASE||"./")+IDIOMAS[k][2]}" lang="${k}" data-l="${k}">${n}</a>`).join("")}</nav></div></footer>`;
+  const en=(id,f)=>{document.getElementById(id).onclick=f};
+  for(const id of ["nueva","nueva2","nueva3"]) en(id,()=>verCuenta("nueva",empieza));
+  for(const id of ["tengo","tengo2"]) en(id,()=>C?empieza():verCuenta("entrar",empieza));
+  document.getElementById("lengua").onchange=e=>iraIdioma(e.target.value);
+  app.querySelectorAll("[data-l]").forEach(a=>a.onclick=e=>{e.preventDefault();iraIdioma(a.dataset.l)});
+  app.querySelector(".lengua")?.addEventListener("click",e=>{e.preventDefault();iraIdioma(suya)});
+  app.querySelectorAll("[data-a]").forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.getElementById(a.dataset.a);scrollTo({top:s.offsetTop-76,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+  app.querySelector("a.marca").onclick=e=>{e.preventDefault();scrollTo(0,0)};
+  const bug=app.querySelector(".obra .bug"), lineas=app.querySelectorAll(".obra .traza div"), hojas=app.querySelectorAll(".obra .hoja"), mueve=document.getElementById("mueve");
+  const pon=(x,salto)=>{bug.style.transform=`translate(${x*40+20}px,60px)${salto?" scale(1.35)":""}`};
+  bug.removeAttribute("transform"); pon(0);
+  mueve.onclick=async()=>{
+    mueve.disabled=true; const pausa=t=>new Promise(r=>setTimeout(r,t)), marca=n=>lineas.forEach((l,i)=>l.classList.toggle("activa",i===n));
+    hojas.forEach(h=>{h.style.opacity=1}); pon(0); marca(-1); await pausa(450);
+    for(let i=0;i<3;i++){marca(0);await pausa(260);marca(1);pon(i+1);await pausa(480);marca(2);hojas[i].style.opacity=0;await pausa(320)}
+    marca(3); pon(4,true); await pausa(300); pon(5); await pausa(500); marca(-1); mueve.disabled=false;
+  };
+  const dice={"3":"Presque. La deuxième ligne ajoute 1 à ce qu’il y avait dans n.","4":"C’est ça ! n valait 3, tu ajoutes 1 et tu écris 4.","n":"Presque. Sans guillemets, print écrit ce qu’il y a dans n."};
+  app.querySelectorAll(".tres-valores .valor").forEach(b=>b.onclick=()=>{app.querySelectorAll(".tres-valores .valor").forEach(x=>x.classList.remove("bien","mal"));const ok=b.dataset.v==="4";b.classList.add(ok?"bien":"mal");
+    const caja=app.querySelector(".prueba-heroe");caja.querySelector("p").textContent=dice[b.dataset.v];caja.querySelector(".bugi").outerHTML=bugi(ok?"fiesta":"duda","bugi")});
   scrollTo(0,0); app.querySelector("h1").focus({preventScroll:true});
 }
 function empieza(){
   P.visto=true; guardar(); history.replaceState(null,"",location.pathname);
   P.hechas.length?mapa():abrir(LECCIONES[0]);
 }
+/* Dibujo a un lado y formulario al otro */
+const puerta=(frase,dentro)=>{parar();document.body.className="puerta";app.innerHTML=`<section class="escena dia"><div class="columna">${CERRAR}${bugi("bien","bugi")}<p>${frase}</p></div>${suelo("dia")}</section>${dentro}`;scrollTo(0,0);const t=app.querySelector("h2");t.setAttribute("aria-level",1);t.focus({preventScroll:true})};
+const correoBien=c=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+const avisa=k=>{app.querySelector("#aviso").textContent=FALLOS[k]||"Connexion impossible. Vérifie ta connexion et réessaie."};
+/* Enseña que está trabajando y, si falla, deja el botón como estaba */
+async function conBoton(b,f){
+  const t=b.textContent; b.disabled=true; b.textContent="Un instant…"; app.querySelector("#aviso").textContent="";
+  try{await f()}catch(x){b.disabled=false;b.textContent=t;avisa(x.codigo)}
+}
+async function dentro(d,luego){
+  abreSesion(d);
+  try{await baja();await sube()}catch{programaSubida()}
+  P.visto=true; guardar(); luego?luego():miCuenta();
+}
 function verCuenta(modo,luego){
   if(C) return miCuenta();
-  parar(); const nueva=modo!=="entrar"; const vuelve=luego||(()=>{location.hash="#tu"});
-  document.body.className="leccion cuenta";
-  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><form class="zona" novalidate>${bugi("lee","retrato")}<h2 tabindex="-1">${nueva?"Créer un compte":"Se connecter"}</h2>
+  const nueva=modo!=="entrar", sale=()=>luego?verPortada():(location.hash="#tu");
+  puerta(nueva?"Garde ce que tu apprends":"Ça fait plaisir de te revoir !",`<form novalidate><h2 tabindex="-1">${nueva?"Créer un compte":"Se connecter"}</h2>
    <label>E-mail<input class="campo" type="email" name="correo" autocomplete="email" autocapitalize="none" required></label>
    <label>Mot de passe<input class="campo" type="password" name="clave" autocomplete="${nueva?"new-password":"current-password"}" minlength="8" required></label>
-   ${nueva?`<p class="fino">Garde-le bien : nous ne pouvons pas encore le récupérer par e-mail.</p><label class="marca-si"><input type="checkbox" name="edad"><span>J’ai 15 ans ou plus et j’ai lu <a href="#privacidad" target="_blank">quelles données vous gardez</a>.</span></label>`:""}
-   <p id="aviso" role="alert"></p><button class="accion">${nueva?"Créer un compte":"Se connecter"}</button><button type="button" class="enlace" id="cambia">${nueva?"J’ai déjà un compte":"Créer un nouveau compte"}</button></form></div>`;
-  const f=app.querySelector("form"), aviso=app.querySelector("#aviso"), boton=f.querySelector(".accion"), texto=boton.textContent;
-  app.querySelector(".cerrar").onclick=()=>luego?verEntrada(2):vuelve();
+   ${nueva?`<p class="fino">8 caractères minimum.</p><label class="marca-si"><input type="checkbox" name="edad"><span>J’ai 15 ans ou plus et j’ai lu <a href="#privacidad" target="_blank">quelles données vous gardez</a>.</span></label>`:""}
+   <p id="aviso" role="alert"></p><button class="accion">${nueva?"Créer un compte":"Se connecter"}</button>${nueva?"":'<button type="button" class="enlace" id="olvido">Mot de passe oublié ?</button>'}
+   <p class="o">ou</p><button type="button" class="accion hueca" id="cambia">${nueva?"J’ai déjà un compte":"Créer un nouveau compte"}</button>${luego&&!P.hechas.length?'<button type="button" class="enlace" id="sin">Commencer sans compte</button>':""}</form>`);
+  const f=app.querySelector("form");
+  app.querySelector(".cerrar").onclick=sale;
   app.querySelector("#cambia").onclick=()=>verCuenta(nueva?"entrar":"nueva",luego);
-  f.onsubmit=async e=>{
-    e.preventDefault(); const correo=f.correo.value.trim(), clave=f.clave.value, mal=k=>{aviso.textContent=FALLOS[k]||"Connexion impossible. Vérifie ta connexion et réessaie."};
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){mal("correo");f.correo.focus();return}
-    if(nueva&&clave.length<8){mal("clave");f.clave.focus();return}
-    if(nueva&&!f.edad.checked){mal("edad");f.edad.focus();return}
-    boton.disabled=true; boton.textContent="Un instant…"; aviso.textContent="";
-    try{
+  if(!nueva) app.querySelector("#olvido").onclick=()=>verOlvido(f.correo.value.trim(),luego);
+  const sin=app.querySelector("#sin"); if(sin) sin.onclick=empieza;
+  f.onsubmit=e=>{
+    e.preventDefault(); const correo=f.correo.value.trim(), clave=f.clave.value;
+    if(!correoBien(correo)){avisa("correo");f.correo.focus();return}
+    if(nueva&&clave.length<8){avisa("clave");f.clave.focus();return}
+    if(nueva&&!f.edad.checked){avisa("edad");f.edad.focus();return}
+    conBoton(f.querySelector(".accion"),async()=>{
       if(nueva) await pideNube("/functions/v1/registro",{correo,clave,edad:true});
-      abreSesion(await pideNube("/auth/v1/token?grant_type=password",{email:correo,password:clave}));
-      try{await baja();await sube()}catch{programaSubida()}
-      P.visto=true; guardar(); luego?luego():miCuenta();
-    }catch(x){boton.disabled=false;boton.textContent=texto;mal(x.codigo)}
+      await dentro(await pideNube("/auth/v1/token?grant_type=password",{email:correo,password:clave}),luego);
+    });
   };
-  scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
+}
+/* Contraseña olvidada: un código al correo y una contraseña nueva */
+function verOlvido(correo,luego){
+  puerta("Ça arrive à tout le monde",`<form novalidate><h2 tabindex="-1">Récupérer le mot de passe</h2><p class="fino">On t’envoie un code par e-mail pour en choisir un nouveau.</p>
+   <label>E-mail<input class="campo" type="email" name="correo" autocomplete="email" autocapitalize="none" value="${esc(correo||"")}" required></label>
+   <p id="aviso" role="alert"></p><button class="accion">Envoyer le code</button><button type="button" class="enlace" id="cambia">Retour à la connexion</button></form>`);
+  const f=app.querySelector("form");
+  app.querySelector(".cerrar").onclick=app.querySelector("#cambia").onclick=()=>verCuenta("entrar",luego);
+  f.onsubmit=e=>{
+    e.preventDefault(); const c=f.correo.value.trim();
+    if(!correoBien(c)){avisa("correo");f.correo.focus();return}
+    conBoton(f.querySelector(".accion"),async()=>{await pideNube("/functions/v1/recuperar",{correo:c,idioma:IDIOMA});verCodigo(c,luego)});
+  };
+}
+function verCodigo(correo,luego){
+  let sesionNueva=null;
+  puerta("Regarde tes e-mails",`<form novalidate><h2 tabindex="-1">Écris le code</h2><p class="fino">S’il existe un compte avec ${esc(correo)}, un code vient d’être envoyé. Regarde aussi dans les indésirables. Il expire dans une heure.</p>
+   <label>Code<input class="campo codigo-correo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
+   <label>Nouveau mot de passe<input class="campo" type="password" name="clave" autocomplete="new-password" minlength="8" required></label><p class="fino">8 caractères minimum.</p>
+   <p id="aviso" role="alert"></p><button class="accion">Changer le mot de passe</button><button type="button" class="enlace" id="cambia">Demander un autre code</button></form>`);
+  const f=app.querySelector("form");
+  app.querySelector(".cerrar").onclick=()=>verCuenta("entrar",luego);
+  app.querySelector("#cambia").onclick=()=>verOlvido(correo,luego);
+  f.onsubmit=e=>{
+    e.preventDefault(); const codigo=f.codigo.value.replace(/\D/g,""), clave=f.clave.value;
+    if(!sesionNueva&&codigo.length<6){avisa("otp_expired");f.codigo.focus();return}
+    if(clave.length<8){avisa("clave");f.clave.focus();return}
+    conBoton(f.querySelector(".accion"),async()=>{
+      // el código solo vale una vez: si luego falla la contraseña, se reintenta con la sesión ya abierta
+      sesionNueva??=await pideNube("/auth/v1/verify",{type:"recovery",email:correo,token:codigo});
+      f.codigo.disabled=true;
+      try{await pideNube("/auth/v1/user",{password:clave},{Authorization:"Bearer "+sesionNueva.access_token},"PUT")}catch(x){if(x.codigo!=="same_password")throw x}
+      await dentro(sesionNueva,luego);
+    });
+  };
 }
 function miCuenta(){
-  parar(); document.body.className="leccion cuenta";
-  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona">${bugi("bien","retrato")}<h2 tabindex="-1">Ton compte</h2><p class="centrado">${esc(C.correo)}</p><p class="centrado">Tes progrès sont enregistrés dans ton compte. Connecte-toi sur un autre appareil et reprends où tu en étais.</p>
-   <p id="aviso" role="alert"></p><button class="accion" id="sale">Se déconnecter</button><button class="enlace" id="fuera">Supprimer le compte</button></div></div>`;
+  puerta("Tes progrès te suivent",`<div class="hoja-cuenta"><h2 tabindex="-1">Ton compte</h2><p class="centrado"><b>${esc(C.correo)}</b></p><p class="centrado">Tes progrès sont enregistrés dans ton compte. Connecte-toi sur un autre appareil et reprends où tu en étais.</p>
+   <p id="aviso" role="alert"></p><button class="accion" id="sigue">Continuer à apprendre</button><button class="accion hueca" id="sale">Se déconnecter</button><button class="enlace" id="fuera">Supprimer le compte</button></div>`);
   const aviso=app.querySelector("#aviso"), limpia=()=>{clearTimeout(espera);espera=null;guardaCuenta(null);P={...VACIO(),visto:true,pais:P.pais};guardar();location.hash==="#tu"?inicio():location.hash="#tu"};
   app.querySelector(".cerrar").onclick=()=>{location.hash==="#tu"?inicio():location.hash="#tu"};
+  app.querySelector("#sigue").onclick=()=>{location.hash==="#curso"?inicio():location.hash="#curso"};
   app.querySelector("#sale").onclick=async e=>{e.target.disabled=true;try{await sube();const h=await permiso();pideNube("/auth/v1/logout?scope=local",{},h).catch(()=>{});limpia()}catch{if(!C)return limpia();e.target.disabled=false;aviso.textContent="Impossible d’enregistrer tes derniers progrès. Vérifie ta connexion avant de te déconnecter."}};
   app.querySelector("#fuera").onclick=async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent="Tu confirmes ? Touche encore : le compte et les progrès seront supprimés";return}
     try{const h=await permiso();await pideNube("/rest/v1/rpc/borrar_mi_cuenta",{},h);limpia()}catch{aviso.textContent="Suppression impossible. Vérifie ta connexion et réessaie."}};
-  scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
 }
 function verPrivacidad(){
   parar(); document.body.className="leccion detalle";
-  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona"><h2 tabindex="-1">Quelles données nous gardons</h2>
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona"><h2 tabindex="-1" aria-level="1">Quelles données nous gardons</h2>
    <h3>Sans compte</h3><p>Tes progrès ne quittent pas ton appareil. Ils restent dans ce navigateur.</p>
    <h3>Avec un compte</h3><p>Ton e-mail, ton mot de passe chiffré et tes progrès, y compris le code que tu écris. Ils servent à te connecter et à reprendre où tu en étais.</p>
    <h3>Où</h3><p>Sur des serveurs de Supabase à Francfort (Allemagne). Le site est servi par GitHub Pages. Les deux reçoivent ton adresse IP quand tu te connectes.</p>
-   <h3>Contre les abus</h3><p>À la création d’un compte, nous gardons une empreinte chiffrée de ton adresse IP. Elle est supprimée après une heure, à l’inscription suivante.</p>
+   <h3>Contre les abus</h3><p>Quand tu crées un compte, nous gardons une empreinte chiffrée de ton adresse IP. Quand tu demandes un code pour le mot de passe, nous en gardons aussi une de ton e-mail. Elles sont supprimées après une heure, à la demande suivante.</p>
+   <h3>E-mails</h3><p>Nous t’écrivons seulement pour t’envoyer le code que tu demandes quand tu oublies ton mot de passe. Ils sont envoyés par Gmail, de Google.</p>
    <h3>Ce que nous ne faisons pas</h3><p>Il n’y a ni publicité ni mesure d’audience.</p>
    <h3>Tout supprimer</h3><p>Dans Toi, Ton compte, Supprimer le compte. Le compte et les progrès sont supprimés aussitôt.</p></div></div>`;
   app.querySelector(".cerrar").onclick=()=>history.length>1?history.back():(location.hash="#tu");
@@ -1105,36 +1385,46 @@ function taller(o){
 /* ---------- Mapa ---------- */
 history.scrollRestoration="manual";
 const GOTA='<svg viewBox="0 0 20 24" width="16" aria-hidden="true"><path d="M10 1Q19 12 19 16a9 7.500 0 0 1-18 0Q1 12 10 1z" fill="#3FA0E8"/></svg>';
-const XS=[8,72,104,48], ALTO=136;
-const colocaPrados=()=>document.querySelectorAll(".mapa .escena").forEach(e=>{e.querySelector(".prado").style.top=e.querySelector(".camino").offsetTop+e.querySelector(".columna").offsetTop-36+"px"});
-addEventListener("resize",colocaPrados);
-document.fonts?.ready.then(colocaPrados);
+const CURVA=[0,-48,-72,-48,0,48,72,48];
 function mapa(){
   P.fallos=P.fallos.filter(busca);
   document.body.className="mapa";
   const sig=LECCIONES.findIndex(l=>!P.hechas.includes(l.id)), prox=LECCIONES[sig], secas=new Set(sedientas().map(l=>l.id)); let k=-1;
-  app.innerHTML=techo()+`
-   ${UNIDADES.map((u,ui)=>{
-     const n=u.lecciones.length, x=i=>XS[i%4]+42, hechas=u.lecciones.filter(l=>P.hechas.includes(l.id)).length;
-     const tramo=i=>`M${x(i)} ${i*ALTO+42}C${x(i)} ${i*ALTO+112} ${x(i+1)} ${i*ALTO+66} ${x(i+1)} ${(i+1)*ALTO+42}`;
-     const nueva=!ui&&!P.hechas.length;
-     return `<section class="escena ${u.escena} ${nueva?"nueva":""}">${prado}${astro(u.escena)}<div class="columna">${nueva?'<p class="bienvenida"><b>Apprends Python pas à pas</b><span>Des leçons courtes, sans vies à perdre.</span></p>':""}<h2>${u.nombre}</h2><p class="cuantas">${hechas===n?"Terminée":`${hechas} sur ${n} leçons`}</p>
-      <ol class="camino"><svg height="${n*ALTO}" aria-hidden="true">${u.lecciones.slice(1).map((l,i)=>`<path d="${tramo(i)}" fill="none" stroke="${P.hechas.includes(u.lecciones[i].id)?"var(--sobre)":"var(--sendero)"}" stroke-width="12" stroke-linecap="round" ${P.hechas.includes(u.lecciones[i].id)?"":'stroke-dasharray="1 22"'}/>`).join("")}</svg>
-      ${u.lecciones.map((l,i)=>{k++;const h=P.hechas.includes(l.id), a=k===sig;
-        return `<li style="--x:${XS[i%4]}px">${mata(u.escena,i).replace('class="mata',secas.has(l.id)?'class="seca mata':'class="mata')}${a?bugi("bien","posado"):""}<button class="paso ${h?"hecho":a?"ahora":""}" data-i="${k}" ${h||a?"":"disabled"}><span class="bola ${l.icono.length>4?"larga":""}" aria-hidden="true">${esc(l.icono)}${h?'<svg class="listo" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span><span><b>${l.nombre}</b><small>${l.tema}</small></span></button></li>`}).join("")}</ol></div>
-      ${ui===UNIDADES.length-1?'<p class="nota">${C?"Tes progrès sont enregistrés dans ton compte.":"Tes progrès sont enregistrés seulement sur cet appareil."}</p>':""}${ui===UNIDADES.length-1&&(P.puntos||P.fallos.length)?'<button class="borrar" id="borrar">Repartir de zéro</button>':""}${suelo(u.escena)}</section>`}).join("")}
-   <div class="panel"><div class="columna"><div class="fila"><div><small>${prox?`Leçon ${sig+1} sur ${LECCIONES.length}`:"Cours terminé"}</small><b>${prox?prox.nombre:"Continue avec les défis"}</b></div>${prox?'<button class="accion" id="empezar">Commencer</button>':""}</div>
-   ${secas.size||P.fallos.length?`<div class="dos">${secas.size?`<button class="enlace" id="riega">${GOTA}Arroser ${plural(secas.size,"leçon","leçons")}</button>`:""}${P.fallos.length?`<button class="enlace" id="repasar">Revoir ${plural(P.fallos.length,"exercice","exercices")}</button>`:""}</div>`:""}</div></div>`;
-  app.querySelectorAll(".paso").forEach(b=>b.onclick=()=>abrir(LECCIONES[b.dataset.i]));
-  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=()=>f(b)};
-  en("empezar",()=>abrir(prox));
+  const hoy=P.hoy.d===dia()?P.hoy.p:0;
+  const unidad=(u,ui)=>{
+    const n=u.lecciones.length, hechas=u.lecciones.filter(l=>P.hechas.includes(l.id)).length, lado=ui%2?-1:1, viva=prox&&u.lecciones.includes(prox), seca=u.lecciones.some(l=>secas.has(l.id));
+    return `<section class="unidad ${u.escena}"><div class="cartel"><div><h2>${u.nombre}</h2><p>${hechas===n?"Terminée":`${hechas} sur ${n} leçons`}</p></div>${astroMini(u.escena)}</div>
+     <ol class="camino">${u.lecciones.map((l,i)=>{k++;const h=P.hechas.includes(l.id), a=k===sig, x=CURVA[i%8]*lado, estado=h?"hecho":a?"ahora":"cerrado";
+      const dibujo=i%8===2||i%8===6?`<div class="adorno ${x<0?"dcha":"izq"}" aria-hidden="true">${viva&&i===2?bugi("bien","bicho"):`<svg class="${seca?"seca":""}" viewBox="0 0 64 84">${MATAS[u.escena][(ui+i)%3]}</svg>`}</div>`:"";
+      return `<li style="--x:${x}px">${dibujo}${a?`<span class="aqui" aria-hidden="true">${k?"Continuer":"Commencer"}</span>`:""}<button class="paso ${estado} ${l.icono.length>4?"larga":""}" data-i="${k}" aria-expanded="false" aria-label="${esc(l.nombre)}${h?secas.has(l.id)?", demande de l’eau":", terminée":a?", la suivante":", verrouillée"}"><span aria-hidden="true">${esc(l.icono)}</span>${h?secas.has(l.id)?GOTA.replace("<svg",'<svg class="sello gota"'):VISTO.replace("<svg",'<svg class="sello"'):""}</button></li>`}).join("")}</ol></section>`};
+  app.innerHTML=techo()+`<div class="dos-columnas"><div class="ruta">${UNIDADES.map(unidad).join("")}
+    <p class="nota">${C?"Tes progrès sont enregistrés dans ton compte.":"Tes progrès sont enregistrés seulement sur cet appareil."}</p>${P.puntos||P.fallos.length?'<button class="borrar" id="borrar">Repartir de zéro</button>':""}</div>
+   <aside class="lateral">${marcador()}${secas.size||P.fallos.length?`<div class="avisos">${secas.size?`<button id="riega">${GOTA}Arroser ${plural(secas.size,"leçon","leçons")}</button>`:""}${P.fallos.length?`<button id="repasar">Revoir ${plural(P.fallos.length,"exercice","exercices")}</button>`:""}</div>`:""}
+    <div class="carta"><h3>${hoy>=P.meta?"Objectif du jour atteint":`Aujourd’hui : ${hoy} sur ${P.meta} points`}</h3><div class="progreso" role="progressbar" aria-label="Objectif du jour" aria-valuemin="0" aria-valuemax="${P.meta}" aria-valuenow="${Math.min(hoy,P.meta)}"><i style="width:${Math.min(100,hoy/P.meta*100)}%"></i></div></div>
+    ${prox?"":`<div class="carta"><div class="fila">${bugi("fiesta")}<div><h3>Cours terminé</h3><p><a href="#retos">Continue avec les défis</a></p></div></div></div>`}
+    ${C?"":`<div class="carta"><h3>Garde tes progrès</h3><p>Avec un compte, tes progrès te suivent sur tous tes appareils.</p><button class="accion" id="haz">Créer un compte</button><button class="accion hueca" id="entra">Se connecter</button></div>`}
+    <div class="carta"><div class="fila"><svg viewBox="0 0 120 124" aria-hidden="true">${PLANTAS[1]}</svg><div><h3>Formules</h3><p><a href="#planes">À partir de ${dinero(pais()[3][0])} par mois</a></p></div></div></div></aside></div>`;
+  const cierra=()=>{app.querySelector(".ficha-paso")?.remove();app.querySelectorAll(".paso[aria-expanded=true]").forEach(b=>b.setAttribute("aria-expanded","false"));app.querySelectorAll(".aqui").forEach(x=>{x.hidden=false})};
+  app.querySelectorAll(".paso").forEach(b=>b.onclick=e=>{
+    e.stopPropagation(); const abierta=b.getAttribute("aria-expanded")==="true"; cierra(); if(abierta) return;
+    const i=+b.dataset.i, l=LECCIONES[i], h=P.hechas.includes(l.id), a=i===sig, d=document.createElement("div");
+    d.className="ficha-paso "+(h?"hecho":a?"":"cerrado");
+    d.innerHTML=`<h3>${l.nombre}</h3><p>${h||a?l.tema:"Termine les précédentes pour l’ouvrir."}</p>${h||a?`<button class="accion blanca" id="empezar">${h?"Refaire":"Commencer"}</button>`:""}`;
+    b.setAttribute("aria-expanded","true"); b.after(d); if(a) b.parentNode.querySelector(".aqui").hidden=true;
+    d.onclick=x=>x.stopPropagation(); const s=d.querySelector("button"); if(s){s.onclick=()=>abrir(l);s.focus({preventScroll:true})}
+    const falta=d.getBoundingClientRect().bottom+100-innerHeight; if(falta>0) scrollBy({top:falta,behavior:"smooth"});
+  });
+  app.onclick=()=>{if(document.body.className==="mapa")cierra()};
+  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=e=>{e.stopPropagation();f(b)}};
   en("riega",regar);
   en("repasar",()=>sesion([...P.fallos],null));
+  en("haz",()=>{location.hash="#nueva"}); en("entra",()=>{location.hash="#cuenta"});
   en("borrar",b=>{if(b.dataset.s){P={...VACIO(),visto:true,pais:P.pais,borrado:Date.now()};guardar();mapa()}else{b.dataset.s=1;b.textContent="Tu confirmes ? Touche encore pour effacer tes progrès"}});
-  colocaPrados();
   const aqui=app.querySelector(".ahora");
-  if(sig>0&&aqui) scrollTo(0,aqui.getBoundingClientRect().top+scrollY-innerHeight*.36); else scrollTo(0,0);
+  if(sig>0&&aqui){const arriba=x=>x.getBoundingClientRect().top+scrollY, u=aqui.closest(".unidad");scrollTo(0,Math.max(arriba(u)-(innerWidth<900?62:0),arriba(aqui)-innerHeight*.5))}else scrollTo(0,0);
 }
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.className==="mapa"){const b=app.querySelector(".paso[aria-expanded=true]");if(b){b.click();b.focus()}}});
+const astroMini=e=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ESCENAS[e].astro}</svg>`;
 
 /* ---------- Lección: explicaciones y ejercicios ---------- */
 function visor(d,zona,base,final,acabar){
@@ -1253,7 +1543,7 @@ function sesion(tareas,leccion,rotulo,alAcabar){
     app.innerHTML=`<section class="escena ${escena}">${astro(escena)}<div class="columna">${bugi("fiesta","bicho")}<h1 tabindex="-1">${titulo}</h1><p class="resumen">${texto}</p>
      <div class="tarjeta">${leccion?`<h2>Maintenant, tu sais</h2><p>${esc(leccion.idea)}</p>`:""}<h2>${plural(P.racha,"jour de suite","jours de suite")}</h2>
      <ul class="semana">${["L","M","M","J","V","S","D"].map((d,i)=>{const f=dia(lunes+i),h=P.dias.includes(f);return `<li><i class="${h?"si":""} ${f===hoy?"hoy":""}">${d}</i></li>`}).join("")}</ul>
-     ${prox?`<button class="accion" id="otra">Suivante : ${prox.nombre}</button><button class="enlace" id="volver">Retour</button>`:'<button class="accion" id="volver">Retour</button>'}</div></div>${suelo(escena)}</section>`;
+     ${prox?`<button class="accion" id="otra">Suivante : ${prox.nombre}</button><button class="enlace" id="volver">Retour</button>`:'<button class="accion" id="volver">Retour</button>'}${!C&&nueva&&P.hechas.length%4===1?'<p class="fino guarda"><a href="#nueva">Crée un compte pour ne pas perdre tes progrès</a></p>':""}</div></div>${suelo(escena)}</section>`;
     document.getElementById("volver").onclick=inicio;
     if(prox) document.getElementById("otra").onclick=()=>abrir(prox);
     app.querySelector("h1").focus({preventScroll:true}); scrollTo(0,0); petalos();

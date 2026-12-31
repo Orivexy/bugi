@@ -20,6 +20,7 @@ El código se ejecuta en tu navegador. El progreso se guarda en tu dispositivo. 
 - `fuente/motor.py` y `fuente/trabajador.mjs`: ejecutan el código del alumno. `construir.py` los copia a `python/`.
 - `fuente/plantilla.html`: diseño y funcionamiento.
 - `fuente/idiomas/`: traducciones. `interfaz.txt` (textos de la pantalla), `codigo.txt` (nombres y frases del código), `en.json`, `pt.json` y `fr.json` (explicaciones) y `ajustes.json` (ejercicios que cambian de un idioma a otro).
+- `fuente/servidor/recuperar.ts`: función de Supabase que envía por correo el código para cambiar la contraseña. Necesita dos secretos en el proyecto: `CORREO_USUARIO` (dirección que envía) y `CORREO_CLAVE` (contraseña de aplicación). Con un servidor distinto de Gmail, añade `CORREO_SERVIDOR`. Sin ellos, la página avisa de que aún no se pueden enviar correos.
 
 ```
 cd fuente
