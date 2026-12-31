@@ -72,22 +72,29 @@ def clasifica(e):
 class Jardin:
     def __init__(self, mapa):
         self.mapa = mapa
-        self.hojas, self.casa = set(), None
+        self.hojas, self.casa, self.dibujo, self.pintadas = set(), None, set(), set()
         for y, fila in enumerate(mapa):
             for x, c in enumerate(fila):
                 if c == "*":
                     self.hojas.add((x, y))
                 elif c == "C":
                     self.casa = (x, y)
-                elif c in ">v<^":
-                    self.x, self.y, self.d = x, y, ">v<^".index(c)
+                elif c == "o":
+                    self.dibujo.add((x, y))
+                elif c in ">v<^RDLU":
+                    self.x, self.y, self.d = x, y, ">v<^RDLU".index(c) % 4
+                    if c in "RDLU":
+                        self.dibujo.add((x, y))
         self.hechos = []
 
     def delante(self):
         return self.x + GIROS[self.d][0], self.y + GIROS[self.d][1]
 
+    def casilla(self, x, y):
+        return self.mapa[y][x] if 0 <= y < len(self.mapa) and 0 <= x < len(self.mapa[y]) else "#"
+
     def es_libre(self, x, y):
-        return 0 <= y < len(self.mapa) and 0 <= x < len(self.mapa[y]) and self.mapa[y][x] != "#"
+        return self.casilla(x, y) not in "#~"
 
     def apunta(self, que):
         marco = sys._getframe(2)
@@ -100,9 +107,29 @@ class Jardin:
             x, y = self.delante()
             if not self.es_libre(x, y):
                 self.apunta("choca")
-                raise Choque("choca")
+                raise Choque("charco" if self.casilla(x, y) == "~" else "choca")
             self.x, self.y = x, y
             self.apunta("anda")
+
+        def salta():
+            x, y = self.delante()
+            dx, dy = GIROS[self.d]
+            if self.casilla(x, y) == "#" or not self.es_libre(x + dx, y + dy):
+                self.apunta("choca")
+                raise Choque("salto")
+            self.x, self.y = x + dx, y + dy
+            self.apunta("salta")
+
+        def pinta():
+            self.pintadas.add((self.x, self.y))
+            self.apunta("pinta")
+
+        def lee():
+            c = self.casilla(self.x, self.y)
+            if not c.isdigit():
+                self.apunta("nada")
+                raise Choque("sin cartel")
+            return int(c)
 
         def derecha():
             self.d = (self.d + 1) % 4
@@ -119,11 +146,12 @@ class Jardin:
             self.hojas.discard((self.x, self.y))
             self.apunta("come")
 
-        return dict(avanza=avanza, derecha=derecha, izquierda=izquierda, come=come,
+        return dict(avanza=avanza, derecha=derecha, izquierda=izquierda, come=come, salta=salta, pinta=pinta, lee=lee,
+                    hay_cartel=lambda: self.casilla(self.x, self.y).isdigit(), hay_charco=lambda: self.casilla(*self.delante()) == "~",
                     libre=lambda: self.es_libre(*self.delante()), hay_hoja=lambda: (self.x, self.y) in self.hojas)
 
     def ganado(self):
-        return not self.hojas and (self.casa is None or self.casa == (self.x, self.y))
+        return not self.hojas and self.pintadas == self.dibujo and (self.casa is None or self.casa == (self.x, self.y))
 
 
 def corre(codigo, resp=(), mapa=None, limite=5000, pasos=400):
@@ -195,4 +223,5 @@ def corre(codigo, resp=(), mapa=None, limite=5000, pasos=400):
     if traza and traza[-1][1] is None:
         traza.pop()
     return {"salida": sale.getvalue().rstrip("\n"), "impreso": "".join(impreso).rstrip("\n"), "error": error, "traza": traza,
-            "jardin": {"hechos": jardin.hechos[:1500], "ganado": jardin.ganado(), "hojas": len(jardin.hojas)} if jardin else None}
+            "jardin": {"hechos": jardin.hechos[:1500], "ganado": jardin.ganado(), "hojas": len(jardin.hojas),
+                       "faltan": len(jardin.dibujo - jardin.pintadas), "sobran": len(jardin.pintadas - jardin.dibujo)} if jardin else None}

@@ -3,6 +3,10 @@ import hashlib, itertools, json, pathlib, shutil, sys
 from motor import corre
 import lecciones, mas_lecciones
 from niveles import JARDIN, RETOS, DIARIO, BICHOS
+import mas_niveles
+from mas_niveles import PROYECTOS, SUELTA
+JARDIN = JARDIN + mas_niveles.JARDIN
+RETOS = RETOS + mas_niveles.RETOS
 
 AQUI = pathlib.Path(__file__).parent
 WEB = AQUI.parent
@@ -71,12 +75,27 @@ for n, j in enumerate(niveles):
     comprueba(len({len(f) for f in j["mapa"]}) == 1, "jardín", n + 1, "mapa irregular")
     comprueba(not corre(j["inicio"] or "x = 1", mapa=j["mapa"])["jardin"]["ganado"], "jardín", n + 1, "ya está resuelto")
     j["oro"] = len([x for x in j["solucion"].split("\n") if x.strip()])
-for t in retos:
+pasos = [t for p in PROYECTOS for t in p["pasos"]]
+for t in retos + pasos:
     for p in t["pruebas"]:
         r = corre(t["solucion"] + "\n" + p.get("tras", ""), p.get("resp", ()))
         comprueba(not r["error"] and r["impreso"], "reto", t["nombre"], r["error"])
         p["espera"] = r["impreso"]
     comprueba(any(corre(t["inicio"] + "\n" + p.get("tras", ""), p.get("resp", ()))["impreso"] != p["espera"] for p in t["pruebas"]), "reto", t["nombre"], "ya está resuelto")
+def distancia(a, b):
+    f = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        f, g = [i], f
+        for j, y in enumerate(b, 1):
+            f.append(min(g[j] + 1, f[-1] + 1, g[j - 1] + (x != y)))
+    return f[-1]
+
+
+for s in SUELTA:
+    comprueba(not corre(s["cod"])["error"], "suelta", s["id"], "no funciona de salida")
+    comprueba(distancia(s["cod"], s["solucion"]) == 1, "suelta", s["id"], "más de un carácter")
+    r = corre(s["solucion"])
+    comprueba(r["error"] and r["error"]["bicho"] == s["id"], "suelta", s["id"], r["error"])
 for b in BICHOS:
     mapa = [">#"] if b["id"] == "piedra" else None
     r = corre(b["mal"], mapa=mapa)
@@ -86,10 +105,10 @@ for b in BICHOS:
 for d in DIARIO:
     caza(d, "diario", d["lin"][0])
 
-ids = [l["id"] for u in UNIDADES for l in u["lecciones"]] + [t["id"] for t in retos]
+ids = [l["id"] for u in UNIDADES for l in u["lecciones"]] + [t["id"] for t in retos + pasos]
 comprueba(len(ids) == len(set(ids)) and not any("-" in i for i in ids), "ids repetidos")
 n_ej = sum(len(l["ej"]) for u in UNIDADES for l in u["lecciones"])
-print(f'{sum(len(u["lecciones"]) for u in UNIDADES)} lecciones, {n_ej} ejercicios, {len(niveles)} jardines, {len(retos)} retos, {len(DIARIO)} bugs del día')
+print(f'{sum(len(u["lecciones"]) for u in UNIDADES)} lecciones, {n_ej} ejercicios, {len(niveles)} jardines, {len(retos)} retos, {len(pasos)} pasos de proyecto, {len(SUELTA)} sueltas, {len(DIARIO)} bugs del día')
 salen = {e["bicho"] for u in UNIDADES for l in u["lecciones"] for e in l["ej"] if e["t"] == "caza"} | {d["bicho"] for d in DIARIO}
 comprueba(salen <= {b["id"] for b in BICHOS}, "bicho sin ficha", salen)
 print("bichos fuera de las cazas:", {b["id"] for b in BICHOS} - salen)
@@ -101,8 +120,8 @@ if errores:
 
 # Las soluciones no van a la web; se guardan aparte para probarla
 if len(sys.argv) > 1:
-    pathlib.Path(sys.argv[1]).write_text(json.dumps({"jardin": [j["solucion"] for j in niveles], "retos": {t["id"]: t["solucion"] for t in retos}, "bichos": {b["id"]: b["mal"] for b in BICHOS}, "cazas": [["\n".join(e["lin"]), e.get("resp", []), e["bicho"]] for e in [x for u in UNIDADES for l in u["lecciones"] for x in l["ej"] if x["t"] == "caza"] + DIARIO]}, ensure_ascii=False), encoding="utf-8")
-for x in niveles + retos:
+    pathlib.Path(sys.argv[1]).write_text(json.dumps({"jardin": [j["solucion"] for j in niveles], "retos": {t["id"]: t["solucion"] for t in retos}, "pasos": {t["id"]: t["solucion"] for t in pasos}, "suelta": [s["solucion"] for s in SUELTA], "bichos": {b["id"]: b["mal"] for b in BICHOS}, "cazas": [["\n".join(e["lin"]), e.get("resp", []), e["bicho"]] for e in [x for u in UNIDADES for l in u["lecciones"] for x in l["ej"] if x["t"] == "caza"] + DIARIO]}, ensure_ascii=False), encoding="utf-8")
+for x in niveles + retos + pasos + SUELTA:
     del x["solucion"]
 
 html = (AQUI / "plantilla.html").read_text(encoding="utf-8")
@@ -112,7 +131,7 @@ shutil.copy(AQUI / "trabajador.mjs", WEB / "python" / "trabajador.mjs")
 version = hashlib.sha256((AQUI / "motor.py").read_bytes() + (AQUI / "trabajador.mjs").read_bytes()).hexdigest()[:8]
 aplica = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 for marca, valor in (("/*FUENTES*/", (AQUI / "fuentes.css").read_text(encoding="utf-8")), ("/*CURSO*/[]", aplica(UNIDADES)),
-                     ("/*JARDIN*/[]", aplica(JARDIN)), ("/*RETOS*/[]", aplica(RETOS)), ("/*DIARIO*/[]", aplica(DIARIO)), ("/*BICHOS*/[]", aplica(BICHOS)), ("/*VERSION*/", version)):
+                     ("/*JARDIN*/[]", aplica(JARDIN)), ("/*RETOS*/[]", aplica(RETOS)), ("/*PROYECTOS*/[]", aplica(PROYECTOS)), ("/*SUELTA*/[]", aplica(SUELTA)), ("/*DIARIO*/[]", aplica(DIARIO)), ("/*BICHOS*/[]", aplica(BICHOS)), ("/*VERSION*/", version)):
     assert html.count(marca) == 1, marca
     html = html.replace(marca, valor)
 (WEB / "index.html").write_text(html, encoding="utf-8", newline="\n")

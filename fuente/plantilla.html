@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#14203B">
 <title>Bugi: aprende Python paso a paso</title>
 <meta name="description" content="Aprende a programar en Python desde cero, con lecciones cortas, un jardín que se programa y retos que te explican cada error. Sin cuenta.">
@@ -35,13 +35,17 @@
 .aurora{--cielo:#123456;--sobre:#fff;--loseta:#24527D;--sendero:#4A8CBF;--prado:#0B2138}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none;scrollbar-color:#8C97B0 transparent}
+::selection{background:var(--sol);color:var(--tinta)}
 body{font:500 18px/1.4 var(--texto);color:var(--tinta);background:#fff;min-height:100dvh;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
+input,textarea{caret-color:var(--azul)}
+button,nav a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 h1:focus,h2:focus{outline:none}
 .columna{max-width:500px;margin:0 auto;padding:0 20px}
+.accion:focus-visible{outline-color:var(--tinta)}
 .accion{display:block;width:100%;min-height:56px;padding:12px 20px;border-radius:16px;background:var(--azul);color:#fff;font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--azul-hondo);transition:transform .08s,box-shadow .08s}
 .accion:active{transform:translateY(4px);box-shadow:none}
 .accion:disabled{background:#E3E7F0;color:#66708A;box-shadow:none;transform:none;cursor:default}
@@ -52,7 +56,7 @@ h1:focus,h2:focus{outline:none}
 .techo{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding-top:env(safe-area-inset-top)}
 .techo .columna{display:flex;justify-content:space-between;align-items:center;min-height:56px}
 .marca{font-weight:900;font-size:28px;letter-spacing:-.03em;color:var(--sol)}
-.cuentas{display:flex;gap:18px;font-weight:700}
+.cuentas{display:flex;gap:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .cuentas span{display:flex;align-items:center;gap:6px}
 .escena{position:relative;background:var(--cielo);color:var(--sobre);overflow:hidden;padding:30px 0 190px}
 .escena .columna{position:relative;z-index:2}
@@ -180,32 +184,68 @@ h1:focus,h2:focus{outline:none}
 .semana .hoy{box-shadow:0 0 0 3px var(--tinta)}
 /* ---------- Secciones, taller de código y bichos ---------- */
 .pestanas{display:flex;gap:4px}
-.pestanas a{flex:1;text-align:center;padding:10px 6px 12px;color:#C9D2EA;font-weight:700;font-size:17px;text-decoration:none;border-bottom:4px solid transparent}
+.pestanas a{flex:1 1 auto;text-align:center;padding:10px 4px 12px;color:#C9D2EA;font-weight:700;font-size:17px;text-decoration:none;border-bottom:4px solid transparent}
 .pestanas a[aria-current]{color:#fff;border-color:var(--sol)}
 .pestanas a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
-.centro{background:#EAF6DF;min-height:100dvh}
-.centro.retos{background:#E8EEFF}.centro.bichos{background:#FFF1CF}
-.pagina{padding-top:28px;padding-bottom:48px}
-.pagina>h2{font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-.025em}
-.pagina>h2+p{padding:8px 0 6px;font-size:18px;text-wrap:pretty}
-.pagina h3{font-size:21px;font-weight:800;padding:26px 0 12px}
-.nivelillos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.nivelillos button{position:relative;aspect-ratio:1;border-radius:18px;background:#fff;font-weight:800;font-size:22px}
-.nivelillos .hecho{background:#2B7D3C;color:#fff}
-.nivelillos .toca{background:var(--azul);color:#fff;box-shadow:0 5px 0 var(--azul-hondo)}
-.nivelillos :disabled{background:#D5E6C6;color:#4C6440;cursor:default}
-.nivelillos svg{position:absolute;right:-5px;top:-6px;width:28px}
-.fichas{display:grid;gap:10px}
-.ficha{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:14px 16px;min-height:64px}
-.ficha b{display:block;font-size:19px;font-weight:800;line-height:1.2}.ficha small{display:block;font-size:16px;color:var(--gris);line-height:1.3}
+.centro{background:#EEF2FB;min-height:100dvh}.centro.bichos{background:#FFF4D9}.centro.tu{background:#F1F7EC}
+.pagina{padding-top:4px;padding-bottom:56px}
+.portada.escena{padding:28px 0 118px}
+.portada h2,.parcela h2{max-width:none}
+.portada p{padding:8px 0 0;font-size:18px;max-width:34em;text-wrap:pretty}
+.portada .suelo,.parcela .suelo{height:118px}
+.portada .suelo .plantas,.parcela .suelo .plantas{height:118px;width:361px}
+.portada .fichas{padding-top:20px}
+.jardin .portada.escena{padding-bottom:0}.jardin .portada .suelo{display:none}
+.pagina h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:23px;font-weight:900;letter-spacing:-.015em;padding:32px 0 12px}
+.pagina h3 small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--gris);font-variant-numeric:tabular-nums}
+.pagina h3+p{margin-top:-6px;padding-bottom:14px;font-size:17px;color:#46516C;text-wrap:pretty}
+.parcela.escena{padding:28px 0 150px}
+.parcela h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:28px;padding-bottom:16px}
+.parcela h2 small{font-size:17px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.nivelillos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.nivelillos button{position:relative;aspect-ratio:1;border-radius:20px;background:#fff;color:var(--tinta);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.nivelillos .hecho{background:var(--tinta);color:var(--sol)}
+:is(.noche,.cueva,.coral,.aurora) .nivelillos .hecho{background:var(--sol);color:var(--tinta)}
+.nivelillos .toca{background:var(--azul);color:#fff;box-shadow:0 5px 0 var(--azul-hondo),0 0 0 4px #fff}
+.nivelillos :disabled{background:var(--loseta);color:var(--sobre);cursor:default}
+.nivelillos svg{position:absolute;right:-6px;top:-7px;width:28px}
+:is(.nivelillos button,.ficha,.vitrina button,.lista button):active:not(:disabled){transform:scale(.97)}
+.fichas{display:grid;gap:12px}
+.ficha{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;color:var(--tinta);border-radius:20px;padding:14px 18px;min-height:72px;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.ficha b{display:block;font-size:19px;font-weight:800;line-height:1.2}.ficha small{display:block;font-size:16px;color:var(--gris);line-height:1.3;padding-top:2px}
 .ficha>span{flex:1;min-width:0}.ficha>svg{flex:none;width:30px}
-.ficha.grande{background:var(--tinta);color:#fff;padding:18px}.ficha.grande small{color:#C9D2EA}.ficha.grande>svg{width:72px}
+.ficha.grande{padding:16px 18px}.ficha.grande>svg{width:72px}
 .ficha.libre{background:var(--azul);color:#fff}.ficha.libre small{color:#fff}
-.vitrina{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:20px}
-.vitrina button{background:#fff;border-radius:20px;padding:12px 4px 12px;text-align:center;min-width:0}
-.vitrina svg{width:76px;max-width:80%;display:block;margin:0 auto 4px}
-.vitrina b{display:block;font-size:16px;font-weight:800;overflow-wrap:anywhere}.vitrina small{font-size:15px;color:var(--gris)}
+.trozos{display:flex;gap:5px;padding-top:9px}.trozos i{flex:1;height:8px;border-radius:4px;background:#DDE4F2}.trozos .si{background:var(--verde)}
+.lista{list-style:none;padding:0;background:#fff;border-radius:20px;overflow:hidden}
+.lista li+li{border-top:1px solid var(--linea)}
+.lista button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 18px;text-align:left;font-size:18px;font-weight:600}
+.lista svg{flex:none;width:26px}
+.vitrina{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:24px}
+.vitrina button{background:color-mix(in srgb,var(--c,#fff) 20%,#fff);border-radius:22px;padding:14px 4px 12px;text-align:center;min-width:0;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.vitrina svg{width:78px;max-width:82%;display:block;margin:0 auto 4px}
+.vitrina b{display:block;font-size:16px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.vitrina small{font-size:15px;color:#46516C}
 .vitrina .oculto{background:#F6DFA6}.vitrina .oculto small{color:#5F4A12}
+.flores{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px;list-style:none;padding:0;text-align:center}
+.flores svg{width:92px;max-width:100%;display:block;margin:0 auto 6px;overflow:visible}
+.flores b{display:block;font-size:16px;font-weight:800;line-height:1.2;text-wrap:balance}.flores small{display:block;line-height:1.25;padding-top:2px;text-wrap:balance;font-size:15px;color:#46516C;font-variant-numeric:tabular-nums}
+.meta{background:#fff;color:var(--tinta);border-radius:22px;padding:18px;margin-top:20px}
+.meta b{font-size:21px;font-weight:800}.meta .progreso{margin:12px 0 16px;flex:none}.meta .progreso i{background:var(--verde)}
+.elegir{display:flex;gap:8px}.elegir button{flex:1;min-height:46px;border-radius:14px;background:#EDF1FA;font-weight:700;font-size:16px}.elegir [aria-pressed=true]{background:var(--tinta);color:#fff}
+.mes{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;list-style:none;padding:0;text-align:center;max-width:460px}
+.mes li{display:grid;place-items:center;aspect-ratio:1;border-radius:13px;background:#DDE8D3;color:#46603A;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.mes .si{background:var(--sol);color:var(--tinta)}.mes .hoy{box-shadow:0 0 0 3px var(--tinta)}
+/* Crear un jardín */
+.lienzo{display:grid;grid-template-columns:repeat(8,1fr);background:#7CC655;border-radius:18px;padding:5px;touch-action:none;margin:14px auto;max-width:calc(54dvh*4/3)}
+.lienzo button{aspect-ratio:1;display:block;padding:0}.lienzo svg{display:block;width:100%;pointer-events:none}
+.lienzo button:focus-visible{outline-offset:-3px}
+.moldes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.moldes button{border-radius:14px;background:#EDF1FA;padding:8px 2px;font-size:15px;font-weight:700}.moldes svg{display:block;width:38px;margin:0 auto 3px}
+.moldes [aria-pressed=true]{background:var(--tinta);color:#fff}
+.crea .zona p{padding:10px 0;font-size:17px}.crea .zona h2{padding-bottom:0}.crea .campo{font-family:var(--texto)}
+.petalos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.petalos i{position:absolute;top:-30px;width:15px;height:22px;border-radius:100% 0;animation:cae-petalo 2.4s cubic-bezier(.3,.2,.6,1) both}
+@keyframes cae-petalo{to{transform:translate(var(--dx),108vh) rotate(var(--g))}}
 .retrato{width:170px;display:block;margin:0 auto}
 .detalle h2{text-align:center;padding-bottom:4px!important}.detalle h3{font-size:18px;font-weight:800;padding:14px 0 6px}
 .detalle .centrado{text-align:center;padding-bottom:10px}
@@ -217,6 +257,7 @@ h1:focus,h2:focus{outline:none}
 .tablero{display:block;width:100%;max-height:44dvh;border-radius:18px;background:#7CC655}
 .tablero .bug{transition:transform .2s linear}
 .tablero .hoja.comida{opacity:0;transition:opacity .15s}
+.tablero .pintada{fill:#FF8A5B;transition:fill .15s}
 .editor{background:var(--tinta);border-radius:18px;margin-top:14px;overflow:auto;color:#F3F6FF}
 .editor:focus-within{outline:3px solid var(--azul);outline-offset:2px}
 .hojaedit{display:grid;min-width:100%;width:max-content;font:500 16px/1.6 var(--codigo);tab-size:4}
@@ -241,9 +282,8 @@ h1:focus,h2:focus{outline:none}
 @media (min-width:900px){
   .techo .columna{max-width:1040px!important}.techo{display:flex}.techo .columna{flex:1}
   .techo nav.columna{flex:0 0 auto;order:2}.pestanas{gap:20px}.pestanas a{padding:16px 6px 12px}
-  .centro .pagina{max-width:760px}.nivelillos{grid-template-columns:repeat(10,1fr);gap:12px}.fichas{grid-template-columns:1fr 1fr}.ficha.grande,.ficha.libre{grid-column:1/-1}
-  .vitrina{grid-template-columns:repeat(5,1fr)}
-  .nivelillos button:not(:disabled):hover,.vitrina button:hover,.ficha:hover{transform:translateY(-3px)}
+  .centro .pagina,.centro .escena .columna{max-width:800px}.nivelillos{grid-template-columns:repeat(10,1fr)}.fichas{grid-template-columns:1fr 1fr}.portada.escena{padding:44px 0 150px}.portada h2{font-size:46px}.portada .suelo,.portada .suelo .plantas{height:150px}.portada .suelo .plantas{width:459px}.flores{grid-template-columns:repeat(5,1fr)}.lista{display:grid;grid-template-columns:1fr 1fr}.lista li+li{border-top:0}.lista li{box-shadow:0 1px 0 var(--linea)}.crea .columna{max-width:620px}.ficha.grande,.ficha.libre:only-child{grid-column:1/-1}
+  .vitrina{grid-template-columns:repeat(5,1fr)}.moldes{grid-template-columns:repeat(8,1fr)}
   .taller .columna{max-width:1040px}.taller:not(.solo) .zona{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-content:start}
   .taller:not(.solo) .cabeza{grid-column:1/-1}.tablero{max-height:62dvh}.editor{margin-top:0}
   .taller.solo .columna{max-width:760px}.hojaedit{font-size:18px}.teclas{flex-wrap:wrap}
@@ -254,7 +294,6 @@ h1:focus,h2:focus{outline:none}
 @media (min-width:900px){
   .mapa .columna{max-width:560px}
   .bola{transition:transform .15s}
-  .paso:not(:disabled):hover .bola{transform:translateY(-4px)}
   .mata.izq{left:-150px;top:0}.mata.der{right:-120px;top:26px}
   .mata{width:112px;height:147px}
   .astro{width:150px;left:calc(50% + 250px)}
@@ -273,10 +312,14 @@ h1:focus,h2:focus{outline:none}
   .pantalla{grid-area:pantalla;align-self:start;min-height:150px}.pantalla pre{font-size:19px}
   .explica .abajo{justify-content:center;padding-bottom:36px}.explica .abajo .accion{max-width:420px}
   .codigo,.op,.lineas .op{font-size:18px}
-  .op:not(:disabled):hover{border-color:#8C97B0}.lineas .op:not(:disabled):hover{border-color:#6B7DB3}
   .abajo{padding-bottom:36px}
   .respuesta{margin:0 0 28px;padding:22px 24px 26px;border-radius:24px;bottom:28px}
-  .accion:not(:disabled):hover{background:#1A50E6}
+}
+@media (hover:hover) and (pointer:fine){
+  .nivelillos button:not(:disabled):hover,.vitrina button:hover,.ficha:hover{transform:translateY(-3px)}
+  .paso:not(:disabled):hover .bola{transform:translateY(-4px)}.lista button:hover{background:#F3F6FD}.pestanas a:hover{color:#fff}
+  .op:not(:disabled):hover{border-color:#8C97B0}.lineas .op:not(:disabled):hover{border-color:#6B7DB3}
+  .accion:not(:disabled):hover{background:#1A50E6}.accion.floja:not(:disabled):hover{background:#DFE6F5}
 }
 @media (max-height:700px){.escena h2{font-size:30px}.final .bicho{width:112px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -286,11 +329,11 @@ h1:focus,h2:focus{outline:none}
 <main id="app"></main>
 <script>
 /* Generado con fuente/construir.py: no editar index.html a mano */
-const UNIDADES=/*CURSO*/[], JARDIN=/*JARDIN*/[], RETOS=/*RETOS*/[], DIARIO=/*DIARIO*/[], BICHOS=/*BICHOS*/[];
+const UNIDADES=/*CURSO*/[], JARDIN=/*JARDIN*/[], RETOS=/*RETOS*/[], DIARIO=/*DIARIO*/[], BICHOS=/*BICHOS*/[], PROYECTOS=/*PROYECTOS*/[], SUELTA=/*SUELTA*/[];
 const LECCIONES=UNIDADES.flatMap(u=>u.lecciones.map(l=>({...l,escena:u.escena})));
 
 /* ---------- Progreso guardado en el dispositivo ---------- */
-const CLAVE="bugi-prototipo", VACIO=()=>({hechas:[],puntos:0,racha:0,ultimo:"",fallos:[],dias:[],jardin:{},retos:[],bichos:{},diario:"",codigo:{}});
+const CLAVE="bugi-prototipo", VACIO=()=>({hechas:[],puntos:0,racha:0,ultimo:"",fallos:[],dias:[],jardin:{},retos:[],bichos:{},diario:"",codigo:{},suelta:[],meta:50,hoy:{d:"",p:0},mejor:0,mio:null});
 let P=VACIO();
 try{P={...P,...JSON.parse(localStorage.getItem(CLAVE)||"{}")}}catch{}
 const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}};
@@ -415,84 +458,236 @@ function python(datos,avisa){
 }
 
 /* ---------- Secciones ---------- */
-const SECCIONES=[["curso","Curso"],["jardin","Jardín"],["retos","Retos"],["bichos","Bichos"]];
+const SECCIONES=[["curso","Curso"],["jardin","Jardín"],["retos","Retos"],["bichos","Bichos"],["tu","Tú"]];
 const techo=()=>{const r=rachaHoy(),a=seccion();return `<header class="techo"><div class="columna"><h1 class="marca" tabindex="-1">bugi</h1><div class="cuentas">
     <span role="img" aria-label="${plural(r,"día seguido","días seguidos")}"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-10z" fill="#FF7A4D"/><path d="M10 11c1 2 4 3 4 6a4 4 0 0 1-8 0c0-3 3-4 4-6z" fill="#FFCB1F"/></svg>${r}</span>
     <span role="img" aria-label="${plural(P.puntos,"punto","puntos")}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L10 15l-5.6 3 1.2-6.2L1 7.5l6.3-.8z" fill="#FFCB1F" stroke="#FFCB1F" stroke-width="1.5" stroke-linejoin="round"/></svg>${P.puntos}</span></div></div>
     <nav class="columna pestanas" aria-label="Secciones">${SECCIONES.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':""}>${n}</a>`).join("")}</nav></header>`};
 const seccion=()=>SECCIONES.find(([k])=>"#"+k===location.hash)?.[0]||"curso";
-const inicio=()=>({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos})[seccion()]();
+const inicio=()=>/^#[jp]=/.test(location.hash)?abreEnlace():({curso:mapa,jardin:verJardin,retos:verRetos,bichos:verBichos,tu:verTu})[seccion()]();
 addEventListener("hashchange",()=>{parar();inicio()});
-const NIVELES=JARDIN.flatMap(g=>g.niveles), LISTA=RETOS.flatMap(g=>g.retos);
+const NIVELES=JARDIN.flatMap(g=>g.niveles), LISTA=RETOS.flatMap(g=>g.retos), PASOS=PROYECTOS.flatMap(p=>p.pasos);
 const VISTO='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ORO='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.8 7.8 8.6 1.1-6.3 5.9 1.6 8.5L15 21.200l-7.7 4.1 1.6-8.5-6.3-5.9 8.6-1.100z" fill="#FFCB1F" stroke="#14203B" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const numDia=()=>Math.floor(Date.parse(dia()+"T00:00Z")/864e5);
-const activo=()=>{const hoy=dia();if(P.ultimo!==hoy){P.racha=P.ultimo===dia(-1)?P.racha+1:1;P.ultimo=hoy}if(!P.dias.includes(hoy))P.dias=[...P.dias,hoy].slice(-30)};
+const activo=()=>{const hoy=dia();if(P.ultimo!==hoy){P.racha=P.ultimo===dia(-1)?P.racha+1:1;P.ultimo=hoy}if(!P.dias.includes(hoy))P.dias=[...P.dias,hoy].slice(-30);P.mejor=Math.max(P.mejor,P.racha)};
 
+const suma=n=>{const d=dia();P.puntos+=n;P.hoy={d,p:(P.hoy.d===d?P.hoy.p:0)+n}};
+
+/* Cada sección se abre con un paisaje; en el jardín, cada grupo de niveles es uno */
+const PARCELAS=["dia","selva","otono","nieve","cueva","charco","aurora","coral","noche"];
+const portada=(e,titulo,texto,extra="")=>`<section class="escena portada ${e}"><div class="columna"><h2>${titulo}</h2><p>${texto}</p>${extra}</div>${suelo(e)}</section>`;
+const estrella=i=>P.jardin[i]&&P.jardin[i]<=NIVELES[i].oro;
 function verJardin(){
   const sig=NIVELES.findIndex((_,i)=>!P.jardin[i]); let k=-1;
-  document.body.className="centro";
-  app.innerHTML=techo()+`<div class="columna pagina"><h2>El jardín</h2><p>Programa a Bugi con Python para que se coma las hojas y llegue a la flor. Con pocas líneas ganas la estrella.</p>
-   ${JARDIN.map(g=>`<h3>${g.nombre}</h3><div class="nivelillos">${g.niveles.map(n=>{k++;const h=P.jardin[k];return `<button data-i="${k}" class="${h?"hecho":k===sig?"toca":""}" ${h||k===sig?"":"disabled"} aria-label="Nivel ${k+1}: ${n.nombre}${h?h<=n.oro?", con estrella":", hecho":""}">${k+1}${h&&h<=n.oro?ORO:""}</button>`}).join("")}</div>`).join("")}</div>`;
+  document.body.className="centro jardin";
+  app.innerHTML=techo()+portada("dia","El jardín","Programa a Bugi con Python para que cumpla cada nivel. Con pocas líneas ganas la estrella.",
+    `<div class="fichas"><button class="ficha grande" id="crea">${bugi("lee")}<span><b>Crea tu jardín</b><small>Dibújalo, resuélvelo y pásaselo a alguien</small></span></button></div>`)+
+   JARDIN.map((g,gi)=>{const a=k+1, total=g.niveles.length, hechos=g.niveles.filter((_,i)=>P.jardin[a+i]).length, abre=g.niveles.findIndex((_,i)=>!P.jardin[a+i]);
+    return `<section class="escena parcela ${PARCELAS[gi%9]}"><div class="columna"><h2>${g.nombre}<small>${hechos} de ${total}</small></h2><div class="nivelillos">${g.niveles.map((n,i)=>{k++;const h=P.jardin[k];return `<button data-i="${k}" class="${h?"hecho":k===sig?"toca":""}" ${h||i===abre?"":"disabled"} aria-label="Nivel ${k+1}: ${n.nombre}${h?estrella(k)?", con estrella":", hecho":""}">${k+1}${estrella(k)?ORO:""}</button>`}).join("")}</div></div>${suelo(PARCELAS[gi%9])}</section>`}).join("");
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>nivel(+b.dataset.i));
-  scrollTo(0,0); if(sig>9) app.querySelector(".toca")?.scrollIntoView({block:"center"});
+  document.getElementById("crea").onclick=crear;
+  scrollTo(0,0); if(sig>4) app.querySelector(".toca")?.scrollIntoView({block:"center"});
 }
+const deCada=(l,f=x=>P.retos.includes(x.id))=>`${l.filter(f).length} de ${l.length}`;
 function verRetos(){
   document.body.className="centro retos";
-  const hoy=P.diario===dia();
-  app.innerHTML=techo()+`<div class="columna pagina"><h2>Retos</h2><p>Aquí escribes programas enteros. Si algo falla, te explico el error.</p>
-   <div class="fichas" style="padding-top:18px"><button class="ficha grande" id="diario">${bugi(hoy?"fiesta":"lee")}<span><b>El bug del día</b><small>${hoy?"Cazado. Mañana hay otro.":"Un programa roto. Encuentra la línea."}</small></span></button>
-   <button class="ficha libre" id="libre"><span><b>Tu programa</b><small>Escribe lo que quieras y míralo línea a línea</small></span></button></div>
-   ${RETOS.map(g=>`<h3>${g.nombre}</h3><div class="fichas">${g.retos.map(t=>`<button class="ficha" data-r="${t.id}"><span><b>${t.nombre}</b></span>${P.retos.includes(t.id)?VISTO:""}</button>`).join("")}</div>`).join("")}</div>`;
-  document.getElementById("diario").onclick=()=>sesion(["diario-"+numDia()%DIARIO.length],null,"¡Bug cazado!",()=>{P.diario=dia()});
-  document.getElementById("libre").onclick=()=>taller({clave:"libre",nombre:"Tu programa",texto:"Se guarda en este dispositivo.",inicio:'nombre = "Bugi"\nfor letra in nombre:\n    print(letra)'});
+  const hoy=P.diario===dia(), sabidas=LECCIONES.filter(l=>P.hechas.includes(l.id));
+  app.innerHTML=techo()+portada("noche","Retos","Aquí escribes programas enteros. Si algo falla, te explico el error.",
+   `<div class="fichas"><button class="ficha grande" id="diario">${bugi(hoy?"fiesta":"lee")}<span><b>El bug del día</b><small>${hoy?"Cazado. Mañana hay otro.":"Un programa roto. Encuentra la línea."}</small></span></button></div>`)+`<div class="columna pagina">
+   <div class="fichas" style="padding-top:24px"><button class="ficha libre" id="libre"><span><b>Tu programa</b><small>Escribe lo que quieras y míralo línea a línea</small></span></button>
+   ${sabidas.length>1?'<button class="ficha" id="mezcla"><span><b>Práctica mezclada</b><small>8 ejercicios de lo que ya has visto</small></span></button>':""}</div>
+   <h3>Proyectos</h3><p>Cuatro pasos y acabas con un programa que funciona. Cada paso sigue con tu propio código.</p>
+   <div class="fichas">${PROYECTOS.map(p=>`<button class="ficha" data-p="${p.id}"><span><b>${p.nombre}</b><small>${p.que}</small><span class="trozos" role="img" aria-label="${deCada(p.pasos)} pasos">${p.pasos.map(x=>`<i class="${P.retos.includes(x.id)?"si":""}"></i>`).join("")}</span></span></button>`).join("")}</div>
+   ${RETOS.map(g=>`<h3>${g.nombre}<small>${deCada(g.retos)}</small></h3><ul class="lista">${g.retos.map(t=>`<li><button data-r="${t.id}">${t.nombre}${P.retos.includes(t.id)?VISTO.replace('aria-hidden="true"','role="img" aria-label="Resuelto"'):""}</button></li>`).join("")}</ul>`).join("")}</div>`;
+  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  en("diario",()=>sesion(["diario-"+numDia()%DIARIO.length],null,"¡Bug cazado!",()=>{P.diario=dia()}));
+  en("libre",()=>programa("libre",'nombre = "Bugi"\nfor letra in nombre:\n    print(letra)'));
+  en("mezcla",()=>{
+    const todos=sabidas.flatMap(l=>l.ej.map((_,n)=>l.id+"-"+n)), flojos=baraja(P.fallos.filter(busca)).slice(0,4);
+    sesion(baraja([...flojos,...baraja(todos.filter(x=>!flojos.includes(x))).slice(0,8-flojos.length)]),null,"¡Práctica terminada!");
+  });
   app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>reto(b.dataset.r));
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=PROYECTOS.find(x=>x.id===b.dataset.p),i=p.pasos.findIndex(x=>!P.retos.includes(x.id));i<0?acabado(p):pasoDe(p,i)});
   scrollTo(0,0);
+}
+const programa=(clave,inicio,nombre="Tu programa")=>taller({clave,nombre,texto:"Se guarda en este dispositivo.",inicio,comparte:true});
+function pasoDe(p,i){
+  const t=p.pasos[i], antes=p.pasos[i-1];
+  taller({clave:t.id,nombre:`${i+1} de 4. ${t.nombre}`,texto:t.pide,inicio:antes?P.codigo[antes.id]||t.inicio:t.inicio,pista:t.pista,pruebas:t.pruebas,sigueTexto:i<3?"Siguiente paso":"Ver el resultado",
+    hecho:()=>{if(!P.retos.includes(t.id)){P.retos.push(t.id);suma(30)}activo();guardar()},
+    sigue:i<3?()=>pasoDe(p,i+1):()=>acabado(p)});
+}
+function acabado(p){
+  parar(); document.body.className="leccion detalle";
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona">${bugi("fiesta","retrato")}<h2 tabindex="-1">${p.nombre}</h2><p class="centrado">Proyecto terminado. Todo el código es tuyo: úsalo, cámbialo o pásaselo a alguien.</p>
+   <button class="accion" id="usa">Abrir el programa</button><h3>Repasar un paso</h3><ul class="lista pasos">${p.pasos.map((t,i)=>`<li><button data-n="${i}">${i+1}. ${t.nombre}${VISTO}</button></li>`).join("")}</ul></div></div>`;
+  app.querySelector(".cerrar").onclick=inicio;
+  document.getElementById("usa").onclick=()=>programa("fin_"+p.id,P.codigo[p.pasos[3].id]||"",p.nombre);
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>pasoDe(p,+b.dataset.n));
+  petalos(); scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
 }
 function verBichos(){
   document.body.className="centro bichos";
-  const n=BICHOS.filter(b=>P.bichos[b.id]).length;
-  app.innerHTML=techo()+`<div class="columna pagina"><h2>Tus bichos</h2><p>Cada error de Python es un bicho. Lo cazas al encontrarlo en una lección o cuando te sale en tu propio código. Llevas ${n} de ${BICHOS.length}.</p>
-   <div class="vitrina">${BICHOS.map(b=>{const v=P.bichos[b.id];return `<button data-b="${b.id}" class="${v?"":"oculto"}">${bicho(b.id,!!v)}<b>${v?b.nombre:"Sin cazar"}</b><small>${v?plural(v,"vez","veces"):"Ver pista"}</small></button>`}).join("")}</div></div>`;
+  const n=BICHOS.filter(b=>P.bichos[b.id]).length, falta=SUELTA.find(x=>!P.suelta.includes(x.id));
+  app.innerHTML=techo()+portada("selva","Tus bichos",`Cada error de Python es un bicho. Lo cazas al encontrarlo en una lección o cuando te sale en tu propio código. Llevas ${n} de ${BICHOS.length}.`,
+   `<div class="fichas"><button class="ficha grande" id="suelta">${bicho((falta||SUELTA[0]).id)}<span><b>Suelta el bicho</b><small>${falta?"Un programa que funciona. Rómpelo cambiando un solo carácter.":"Los has soltado todos. Puedes repetir."}</small><span class="trozos" role="img" aria-label="${P.suelta.length} de ${SUELTA.length}">${SUELTA.map((_,i)=>`<i class="${i<P.suelta.length?"si":""}"></i>`).join("")}</span></span></button></div>`)+
+   `<div class="columna pagina"><div class="vitrina">${BICHOS.map(b=>{const v=P.bichos[b.id];return `<button data-b="${b.id}" class="${v?"":"oculto"}" style="--c:${b.color}">${bicho(b.id,!!v)}<b>${v?b.nombre:"Sin cazar"}</b><small>${v?plural(v,"vez","veces"):"Ver pista"}</small></button>`}).join("")}</div></div>`;
   app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>fichaBicho(b.dataset.b));
+  document.getElementById("suelta").onclick=()=>soltar((falta||SUELTA[0]).id);
   scrollTo(0,0);
+}
+function soltar(k){
+  const t=SUELTA.find(x=>x.id===k), b=BICHOS.find(x=>x.id===k), j=[...SUELTA.slice(SUELTA.indexOf(t)+1),...SUELTA].find(x=>x.id!==k&&!P.suelta.includes(x.id));
+  taller({clave:"s_"+k,nombre:`Suelta: ${b.nombre}`,texto:`${b.que} Cambia, quita o añade un solo carácter para que salga.`,inicio:t.cod,pista:b.arregla,suelta:k,
+    hecho:()=>{if(!P.suelta.includes(k)){P.suelta.push(k);suma(20)}activo();guardar()},sigue:j?()=>soltar(j.id):null});
+}
+/* Cambios de un carácter que separan dos textos */
+const distancia=(a,b)=>{let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const g=[i];for(let j=1;j<=b.length;j++)g.push(Math.min(f[j]+1,g[j-1]+1,f[j-1]+(a[i-1]!==b[j-1])));f=g}return f[b.length]};
+
+/* ---------- Tú: meta del día y logros que florecen ---------- */
+const LOGROS=()=>[
+  ["Buen comienzo",P.hechas.length,12,"lecciones","#FF6B5E"],["Curso entero",P.hechas.length,LECCIONES.length,"lecciones","#1F5BFF"],
+  ["Manos verdes",Object.keys(P.jardin).length,20,"niveles","#FFB81F"],["Jardín completo",Object.keys(P.jardin).length,NIVELES.length,"niveles","#C850B0"],
+  ["Pocas líneas",NIVELES.filter((_,i)=>estrella(i)).length,30,"estrellas","#FF8A5B"],["Con ganas",LISTA.filter(t=>P.retos.includes(t.id)).length,10,"retos","#2F8FD2"],
+  ["Sin miedo",LISTA.filter(t=>P.retos.includes(t.id)).length,LISTA.length,"retos","#7A5BE0"],["De principio a fin",PROYECTOS.filter(p=>p.pasos.every(t=>P.retos.includes(t.id))).length,PROYECTOS.length,"proyectos","#E8486A"],
+  ["Coleccionista",BICHOS.filter(b=>P.bichos[b.id]).length,BICHOS.length,"bichos","#12A594"],["Rompetodo",P.suelta.length,SUELTA.length,"soltados","#D9480F"],
+  ["Una semana",Math.max(P.mejor,P.racha),7,"días seguidos","#FFB81F"],["Arquitecto",P.mio?.ok?1:0,1,"jardín tuyo","#1F5BFF"]];
+const florLogro=(v,t,c)=>{const n=8,a=Math.min(n,Math.floor(v/t*n)),todo=v>=t;
+  return `<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 114V52M50 98Q30 98 26 82 46 82 50 98M50 90Q70 90 74 74 54 74 50 90" fill="#3F9E4D" stroke="#2B7D3C" stroke-width="5" stroke-linecap="round"/><g transform="translate(50 42)">${[...Array(n)].map((_,i)=>`<ellipse rx="10" ry="${i<a?19:12}" cy="${i<a?-22:-14}" transform="rotate(${i*45})" fill="${i<a?c:"#C9DBBC"}"/>`).join("")}<circle r="13" fill="${todo?"#FFCB1F":"#8FA881"}"/>${todo?'<path d="M-5-3v2M5-3v2M-5 4q5 5 10 0" stroke="#14203B" stroke-width="3" fill="none" stroke-linecap="round"/>':""}</g></svg>`};
+function verTu(){
+  document.body.className="centro tu";
+  const hoy=P.hoy.d===dia()?P.hoy.p:0, l=LOGROS(), dias=[...Array(28)].map((_,i)=>dia(i-27)), nada=!P.puntos;
+  app.innerHTML=techo()+portada("aurora","Tú",nada?"Aquí verás lo que vas consiguiendo. Empieza por la primera lección.":`Llevas ${plural(P.puntos,"punto","puntos")} y ${plural(rachaHoy(),"día seguido","días seguidos")}.`,
+   `<div class="meta"><b>${hoy>=P.meta?"Meta de hoy cumplida":`Hoy: ${hoy} de ${P.meta} puntos`}</b><div class="progreso" role="progressbar" aria-label="Meta de hoy" aria-valuemin="0" aria-valuemax="${P.meta}" aria-valuenow="${Math.min(hoy,P.meta)}"><i style="width:${Math.min(100,hoy/P.meta*100)}%"></i></div>
+    <div class="elegir" role="group" aria-label="Puntos al día">${[[20,"Suave"],[50,"Normal"],[100,"Fuerte"]].map(([n,t])=>`<button data-m="${n}" aria-pressed="${P.meta===n}">${t}: ${n}</button>`).join("")}</div></div>`)+
+   `<div class="columna pagina"><h3>Tus flores<small>${l.filter(x=>x[1]>=x[2]).length} abiertas</small></h3><p>Cada logro es una flor. Se abre pétalo a pétalo.</p>
+   <ul class="flores">${l.map(([n,v,t,u,c])=>`<li>${florLogro(v,t,c)}<b>${n}</b><small>${Math.min(v,t)} de ${t} ${u}</small></li>`).join("")}</ul>
+   <h3>Últimas cuatro semanas</h3><ul class="mes">${dias.map((d,i)=>`<li class="${P.dias.includes(d)?"si":""} ${i===27?"hoy":""}" ${P.dias.includes(d)?`aria-label="${+d.slice(8)}, practicaste"`:""}>${+d.slice(8)}</li>`).join("")}</ul></div>`;
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{P.meta=+b.dataset.m;guardar();const y=scrollY;verTu();scrollTo(0,y);app.querySelector(`[data-m="${P.meta}"]`).focus({preventScroll:true})});
+  scrollTo(0,0);
+}
+function petalos(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const d=document.createElement("div"); d.className="petalos"; d.setAttribute("aria-hidden","true");
+  d.innerHTML=[...Array(22)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${["#FF6B5E","#FFCB1F","#1F5BFF","#7CC655"][i%4]};animation-delay:${(Math.random()*.7).toFixed(2)}s;--dx:${Math.round(Math.random()*160-80)}px;--g:${Math.round(Math.random()*720-360)}deg"></i>`).join("");
+  document.body.append(d); setTimeout(()=>d.remove(),3300);
+}
+
+/* ---------- Compartir: todo va dentro del enlace, no pasa por ningún servidor ---------- */
+const enTexto=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const deTexto=s=>new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
+const enlace=(tipo,s)=>location.origin+location.pathname+"#"+tipo+"="+enTexto(s);
+async function compartir(url,b){
+  try{
+    if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({url});return}
+    await navigator.clipboard.writeText(url); b.textContent="Enlace copiado";
+  }catch(e){
+    if(e.name==="AbortError")return;
+    const c=document.createElement("input");c.className="campo";c.readOnly=true;c.value=url;c.setAttribute("aria-label","Enlace para copiar");b.replaceWith(c);c.select();
+  }
+}
+const ANCHO=8, FILAS=6;
+const mapaValido=m=>Array.isArray(m)&&m.length===FILAS&&m.every(f=>typeof f==="string"&&f.length===ANCHO&&/^[#.*C~o1-9>v<^]+$/.test(f))&&m.join("").replace(/[^>v<^]/g,"").length===1&&m.join("").split("C").length<3&&/[C*o]/.test(m.join(""));
+function abreEnlace(){
+  const [,tipo,dato]=location.hash.match(/^#([jp])=(.*)$/);
+  try{
+    const s=deTexto(dato);
+    if(tipo==="p"){if(!s.trim()||s.length>6000)throw 0;return taller({clave:"",nombre:"Un programa para ti",texto:"Te lo han pasado con un enlace. Puedes ejecutarlo y cambiarlo.",inicio:s,comparte:true,fuera:()=>{location.hash="#retos"}})}
+    const {n,m}=JSON.parse(s); if(!mapaValido(m)||typeof n!=="string")throw 0;
+    taller({clave:"",nombre:n.slice(0,30)||"Un jardín para ti",texto:"Alguien ha dibujado este jardín para ti.",inicio:"",mapa:m,teclas:TODAS,hecho(){activo();guardar()},fuera:()=>{location.hash="#jardin"}});
+  }catch{
+    parar(); document.body.className="leccion detalle";
+    app.innerHTML=`<div class="columna"><div class="zona" style="padding-top:60px">${bugi("duda","retrato")}<h2 tabindex="-1">Este enlace está incompleto</h2><p class="centrado">Pide que te lo manden otra vez y ábrelo entero.</p><button class="accion">Ir al curso</button></div></div>`;
+    app.querySelector(".accion").onclick=()=>{location.hash="#curso"};
+  }
 }
 const CERRAR='<button class="cerrar" aria-label="Salir"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>';
 function fichaBicho(k){
   const b=BICHOS.find(x=>x.id===k), v=P.bichos[k];
   document.body.className="leccion detalle";
   app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona">${bicho(k,!!v,"retrato")}<h2 tabindex="-1">${v?b.nombre:"Sin cazar"}</h2><p class="centrado">${b.que}</p>
-   ${v?`<h3>Así aparece</h3><div class="codigo">${pinta(b.mal)}</div>${b.mensaje?`<h3>Lo que dice Python</h3><p class="mensaje">${esc(b.mensaje)}</p>`:""}<h3>Cómo se arregla</h3><p>${b.arregla}</p><div class="codigo" style="margin-top:10px">${pinta(b.bien)}</div>`:`<p class="centrado">${k==="piedra"?"Búscalo en el jardín.":"Sale en las lecciones y en el bug del día. También puedes provocarlo tú en Tu programa."}</p>`}</div></div>`;
+   ${v?`<h3>Así aparece</h3><div class="codigo">${pinta(b.mal)}</div>${b.mensaje?`<h3>Lo que dice Python</h3><p class="mensaje">${esc(b.mensaje)}</p>`:""}<h3>Cómo se arregla</h3><p>${b.arregla}</p><div class="codigo" style="margin-top:10px">${pinta(b.bien)}</div>${SUELTA.some(x=>x.id===k)?'<button class="accion" id="suelto" style="margin-top:20px">Soltarlo a propósito</button>':""}`:`<p class="centrado">${k==="piedra"?"Búscalo en el jardín.":"Sale en las lecciones y en el bug del día. También puedes provocarlo tú en Tu programa."}</p>`}</div></div>`;
+  const suelto=document.getElementById("suelto"); if(suelto) suelto.onclick=()=>soltar(k);
   app.querySelector(".cerrar").onclick=inicio; scrollTo(0,0); app.querySelector("h2").focus({preventScroll:true});
 }
 
 /* ---------- Jardín: el tablero ---------- */
 const MOV=[[1,0],[0,1],[-1,0],[0,-1]];
+const CUERPO='<g stroke="#14203B" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M9-5q7-3 7-8M9 5q7 3 7 8M-5-12l-3-4M3-12l1-5M-5 12l-3 4M3 12l1 5"/></g><circle cx="9" r="7" fill="#14203B"/><circle cx="12.5" cy="-3.5" r="2.6" fill="#fff"/><circle cx="12.5" cy="3.5" r="2.6" fill="#fff"/><ellipse cx="-2" rx="12.5" ry="11.5" fill="#1F5BFF" stroke="#fff" stroke-width="1.5"/><path d="M-14 0H9" stroke="#14203B" stroke-width="2"/><g fill="#FFCB1F"><circle cx="-6" cy="-5.5" r="2.5"/><circle cx="-6" cy="5.5" r="2.5"/><circle cx="2" cy="-5.5" r="2"/><circle cx="2" cy="5.5" r="2"/></g>';
+const celda=(c,x,y)=>{
+  const t=`translate(${x*40} ${y*40})`;
+  if(c==="#") return `<g transform="${t}"><rect x="1" y="3" width="38" height="36" rx="11" fill="#1F6B3A"/><rect x="1" y="1" width="38" height="33" rx="11" fill="#2B8A45"/><path d="M9 14q4-6 8 0M22 22q4-6 8 0M24 10q3-4 6 0" stroke="#6CC27A" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+  const s=`<rect data-c="${x},${y}" x="${x*40+1}" y="${y*40+1}" width="38" height="38" rx="9" fill="${(x+y)%2?"#CDEBA8":"#DDF3BF"}"/>`;
+  if(c==="*") return s+`<g class="hoja" data-h="${x},${y}" transform="${t}"><path d="M8 31Q5 9 32 8 33 33 8 31z" fill="#1E8A4C"/><path d="M6 34 25 15" stroke="#0B4F2C" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  if(c==="C") return s+`<g transform="translate(${x*40+20} ${y*40+20})" fill="#FF6B5E">${[0,72,144,216,288].map(a=>`<ellipse rx="7" ry="10" cy="-9" transform="rotate(${a})"/>`).join("")}<circle r="6.5" fill="#FFCB1F"/></g>`;
+  if(c==="~") return s+`<g transform="${t}"><path d="M5 21C3 9 14 5 22 7s15 4 13 15-10 12-18 11S6 30 5 21z" fill="#3FA0E8"/><path d="M11 17q4-4 8 0t8 0M14 25q3-3 6 0t6 0" stroke="#D2EFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+  if(c==="o"||/[RDLU]/.test(c)) return s+`<rect x="${x*40+6}" y="${y*40+6}" width="28" height="28" rx="7" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-dasharray="5 4.300" stroke-linecap="round"/>`;
+  if(/\d/.test(c)) return s+`<g transform="${t}"><path d="M20 24v13" stroke="#7A4A20" stroke-width="5" stroke-linecap="round"/><rect x="6" y="4" width="28" height="23" rx="6" fill="#B87333"/><rect x="8.500" y="6.500" width="23" height="18" rx="4" fill="#FFF3D6"/><text x="20" y="21" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="16" fill="#14203B">${c}</text></g>`;
+  return s;
+};
 function tablero(m){
   const W=m[0].length,H=m.length; let s="",x0,y0,d0;
-  m.forEach((f,y)=>[...f].forEach((c,x)=>{
-    const t=`translate(${x*40} ${y*40})`;
-    if(c==="#") s+=`<g transform="${t}"><rect x="1" y="3" width="38" height="36" rx="11" fill="#1F6B3A"/><rect x="1" y="1" width="38" height="33" rx="11" fill="#2B8A45"/><path d="M9 14q4-6 8 0M22 22q4-6 8 0M24 10q3-4 6 0" stroke="#6CC27A" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
-    else{ s+=`<rect x="${x*40+1}" y="${y*40+1}" width="38" height="38" rx="9" fill="${(x+y)%2?"#CDEBA8":"#DDF3BF"}"/>`;
-      if(c==="*") s+=`<g class="hoja" data-h="${x},${y}" transform="${t}"><path d="M8 31Q5 9 32 8 33 33 8 31z" fill="#1E8A4C"/><path d="M6 34 25 15" stroke="#0B4F2C" stroke-width="2.5" stroke-linecap="round"/></g>`;
-      else if(c==="C") s+=`<g transform="translate(${x*40+20} ${y*40+20})" fill="#FF6B5E">${[0,72,144,216,288].map(a=>`<ellipse rx="7" ry="10" cy="-9" transform="rotate(${a})"/>`).join("")}<circle r="6.5" fill="#FFCB1F"/></g>`;
-      else if(c!=="."){x0=x;y0=y;d0=">v<^".indexOf(c)} }
-  }));
-  const cuerpo='<g stroke="#14203B" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M9-5q7-3 7-8M9 5q7 3 7 8M-5-12l-3-4M3-12l1-5M-5 12l-3 4M3 12l1 5"/></g><circle cx="9" r="7" fill="#14203B"/><circle cx="12.5" cy="-3.5" r="2.6" fill="#fff"/><circle cx="12.5" cy="3.5" r="2.6" fill="#fff"/><ellipse cx="-2" rx="12.5" ry="11.5" fill="#1F5BFF" stroke="#fff" stroke-width="1.5"/><path d="M-14 0H9" stroke="#14203B" stroke-width="2"/><g fill="#FFCB1F"><circle cx="-6" cy="-5.5" r="2.5"/><circle cx="-6" cy="5.5" r="2.5"/><circle cx="2" cy="-5.5" r="2"/><circle cx="2" cy="5.5" r="2"/></g>';
-  return {html:`<svg class="tablero" viewBox="-4 -4 ${W*40+8} ${H*40+8}" role="img" aria-label="Jardín de ${W} por ${H}">${s}<g class="bug">${cuerpo}</g></svg>`,x:x0,y:y0,d:d0};
+  m.forEach((f,y)=>[...f].forEach((c,x)=>{s+=celda(c,x,y);const d=">v<^RDLU".indexOf(c);if(d>=0){x0=x;y0=y;d0=d%4}}));
+  return {html:`<svg class="tablero" viewBox="-4 -4 ${W*40+8} ${H*40+8}" role="img" aria-label="Jardín de ${W} por ${H}">${s}<g class="bug">${CUERPO}</g></svg>`,x:x0,y:y0,d:d0};
 }
 
+/* ---------- Crear un jardín ---------- */
+const MOLDES=[[">","Bugi"],["C","Flor"],["*","Hoja"],["#","Seto"],["~","Charco"],["1","Cartel"],["o","Pintar"],[".","Borrar"]];
+const TODAS=["avanza()","derecha()","izquierda()","come()","salta()","pinta()","for i in range(3):","while libre():","if ","else:","not ","libre()","hay_hoja()","hay_charco()","hay_cartel()","lee()","def "];
+const dibujo=(c,x=0,y=0)=>`<svg viewBox="${x*40} ${y*40} 40 40" aria-hidden="true">${celda(c,x,y)}${">v<^".includes(c)?`<g transform="translate(${x*40+20} ${y*40+20}) rotate(${">v<^".indexOf(c)*90})">${CUERPO}</g>`:""}</svg>`;
+function crear(){
+  parar(); let molde="#";
+  P.mio??={n:"",m:["........",".>......","........","......C.","........","........"],ok:false};
+  document.body.className="leccion crea";
+  app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona"><h2 tabindex="-1">Crea tu jardín</h2><p>Elige una pieza y toca el mapa. Si tocas otra vez a Bugi, gira. Si tocas otra vez un cartel, sube el número.</p>
+   <div class="moldes" role="group" aria-label="Piezas">${MOLDES.map(([c,n])=>`<button data-m="${c}" aria-pressed="${c===molde}">${dibujo(c)}${n}</button>`).join("")}</div>
+   <div class="lienzo"></div><input class="campo" aria-label="Nombre del jardín" placeholder="Ponle un nombre" maxlength="30" autocomplete="off" enterkeyhint="done"><p id="aviso" role="status"></p></div><div class="abajo" id="base"></div></div>`;
+  const $=q=>app.querySelector(q), lienzo=$(".lienzo"), nombre=$(".campo");
+  nombre.value=P.mio.n; nombre.oninput=()=>{P.mio.n=nombre.value;guardar()};
+  nombre.onkeydown=e=>{if(e.key==="Enter")nombre.blur()};
+  $(".cerrar").onclick=inicio;
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{molde=b.dataset.m;app.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  const QUE=c=>">v<^".includes(c)?"Bugi":/\d/.test(c)?"Cartel "+c:c==="."?"Vacía":MOLDES.find(x=>x[0]===c)[1];
+  const dibuja=()=>{
+    P.mio.m.forEach((f,y)=>[...f].forEach((c,x)=>{const b=lienzo.children[y*ANCHO+x];if(b.dataset.c!==c){b.dataset.c=c;b.innerHTML=dibujo(c,x,y);b.setAttribute("aria-label",`Fila ${y+1}, columna ${x+1}: ${QUE(c)}`)}}));
+    const t=P.mio.m.join(""), vale=mapaValido(P.mio.m);
+    $("#aviso").textContent=!/[>v<^]/.test(t)?"Falta Bugi.":!vale?"Pon algo que hacer: una flor, una hoja o una casilla por pintar.":P.mio.ok?"Resuelto. Ya puedes compartirlo.":"Resuélvelo para poder compartirlo. Así seguro que tiene solución.";
+    $("#base").innerHTML=`${P.mio.ok&&vale?'<button class="accion" id="pasa">Compartir</button><button class="enlace" id="prueba">Volver a jugarlo</button>':`<button class="accion" id="prueba" ${vale?"":"disabled"}>Resolverlo</button>`}`;
+    $("#prueba").onclick=probar;
+    const pasa=$("#pasa"); if(pasa) pasa.onclick=()=>compartir(enlace("j",JSON.stringify({n:P.mio.n.trim(),m:P.mio.m})),pasa);
+  };
+  const pon=(i,arrastra)=>{
+    const m=P.mio.m.map(f=>[...f]), x=i%ANCHO, y=Math.floor(i/ANCHO), c=m[y][x]; let n=molde;
+    if(molde===">"){ if(arrastra)return; if(">v<^".includes(c))n=">v<^"[(">v<^".indexOf(c)+1)%4]; else m.forEach(f=>f.forEach((v,k)=>{if(">v<^".includes(v))f[k]="."})) }
+    else if(molde==="1"&&/\d/.test(c)){ if(arrastra)return; n=String(c%9+1) }
+    else if(molde==="C") m.forEach(f=>f.forEach((v,k)=>{if(v==="C")f[k]="."}));
+    if(c===n)return;
+    m[y][x]=n; P.mio.m=m.map(f=>f.join("")); P.mio.ok=false; guardar(); dibuja();
+  };
+  const probar=()=>taller({clave:"mio",nombre:P.mio.n.trim()||"Tu jardín",texto:"Resuélvelo para poder compartirlo.",inicio:"",mapa:P.mio.m,teclas:TODAS,fuera:crear,
+    hecho(){if(!P.mio.ok){P.mio.ok=true;suma(20)}activo();guardar()},sigue:crear,sigueTexto:"Compartirlo"});
+  lienzo.innerHTML="<button></button>".repeat(ANCHO*FILAS);
+  let ultima=-1;
+  const cual=e=>[...lienzo.children].indexOf(document.elementFromPoint(e.clientX,e.clientY));
+  lienzo.onpointerdown=e=>{ultima=cual(e);if(ultima>=0){lienzo.setPointerCapture(e.pointerId);pon(ultima)}};
+  lienzo.onpointermove=e=>{if(!lienzo.hasPointerCapture(e.pointerId))return;const i=cual(e);if(i>=0&&i!==ultima){ultima=i;pon(i,true)}};
+  [...lienzo.children].forEach((b,i)=>b.onclick=e=>{if(!e.detail)pon(i)});
+  dibuja(); scrollTo(0,0); $("h2").focus({preventScroll:true});
+}
+
+const NUEVAS=[["salta()","hay_charco()"],["lee()","hay_cartel()"],["pinta()","lee()"],["lee()","hay_cartel()","= "]];
 function nivel(i){
   const n=NIVELES[i];
   taller({clave:"j"+i,nombre:`${i+1}. ${n.nombre}`,texto:n.texto,inicio:n.inicio,pista:n.pista,mapa:n.mapa,oro:n.oro,
-    teclas:["avanza()","derecha()","izquierda()","come()",...(i>7?["for i in range(3):"]:[]),...(i>17?["while libre():","if hay_hoja():","else:","not ","libre()","hay_hoja()"]:[]),...(i>27?["def ","return "]:[])],
-    hecho:l=>{const antes=P.jardin[i];if(!antes)P.puntos+=20;P.jardin[i]=Math.min(antes||999,l);activo();guardar()},
+    teclas:["avanza()","derecha()","izquierda()","come()",...(i>39?NUEVAS[JARDIN.findIndex(g=>g.niveles.includes(n))-5]:[]),...(i>7?["for i in range(3):"]:[]),...(i>17?["while libre():","if hay_hoja():","else:","not ","libre()","hay_hoja()"]:[]),...(i>27?["def ","return "]:[])],
+    hecho:l=>{const antes=P.jardin[i];if(!antes)suma(20);P.jardin[i]=Math.min(antes||999,l);activo();guardar()},
     sigue:NIVELES[i+1]?()=>nivel(i+1):null});
 }
 function reto(id){
   const t=LISTA.find(x=>x.id===id), j=LISTA.indexOf(t);
   taller({clave:id,nombre:t.nombre,texto:t.pide,inicio:t.inicio,pista:t.pista,pruebas:t.pruebas,
-    hecho:()=>{if(!P.retos.includes(id)){P.retos.push(id);P.puntos+=30}activo();guardar()},
+    hecho:()=>{if(!P.retos.includes(id)){P.retos.push(id);suma(30)}activo();guardar()},
     sigue:LISTA[j+1]?()=>reto(LISTA[j+1].id):null});
 }
 
@@ -500,24 +695,24 @@ function reto(id){
 let parar=()=>{};
 const igual=(a,b)=>{const l=s=>s.split("\n").map(x=>x.trimEnd()).join("\n").trim();return l(a)===l(b)};
 function explicaError(e){
-  if(e.bicho==="piedra") return e.detalle==="choca"?"Bugi se ha chocado. Antes de avanzar, gira o pregunta con libre().":"Aquí no hay ninguna hoja que comer. Pregunta antes con hay_hoja().";
+  if(e.bicho==="piedra") return {choca:"Bugi se ha chocado. Antes de avanzar, gira o pregunta con libre().",charco:"Bugi ha caído al charco. Pásalo por encima con salta().",salto:"Bugi no puede caer ahí. Con salta() avanza dos casillas, y la segunda tiene que estar libre.","sin cartel":"Aquí no hay ningún cartel que leer. Pregunta antes con hay_cartel()."}[e.detalle]||"Aquí no hay ninguna hoja que comer. Pregunta antes con hay_hoja().";
   const b=BICHOS.find(x=>x.id===e.bicho); return b?`${b.que} ${b.arregla}`:"";
 }
 function taller(o){
   parar();
-  let vivo=true, reloj=null, resp=[]; const T=o.mapa?tablero(o.mapa):null;
+  const fuera=o.fuera||inicio; let vivo=true, reloj=null, resp=[]; const T=o.mapa?tablero(o.mapa):null;
   document.body.className="leccion taller"+(o.mapa?"":" solo");
   const teclas=["→",...(o.teclas||["print()","=",'""',":","( )","[ ]","for ","in ","if ","def ","return "])];
   app.innerHTML=`<div class="columna"><div class="barra">${CERRAR}</div><div class="zona"><div class="cabeza"><h2 tabindex="-1">${esc(o.nombre)}</h2><p>${esc(o.texto)}</p></div>${T?T.html:""}
    <div><div class="editor"><div class="hojaedit"><pre aria-hidden="true"></pre><textarea aria-label="Tu código" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí tu código"></textarea></div></div>
    <div class="teclas">${teclas.map((t,i)=>`<button data-t="${i}" ${t==="→"?'aria-label="Meter la línea hacia dentro"':""}>${esc(t.trim())}</button>`).join("")}</div>
-   ${o.pista?'<button class="ayuda" id="pista">Ver pista</button>':""}<div class="salida" hidden><span>Pantalla</span><pre></pre></div></div></div><div id="base"></div></div>`;
+   ${o.pista?'<button class="ayuda" id="pista">Ver pista</button>':""}${o.comparte?'<button class="ayuda" id="comparte">Compartir este programa</button>':""}<div class="salida" hidden><span>Pantalla</span><pre></pre></div></div></div><div id="base"></div></div>`;
   const $=s=>app.querySelector(s), caja=$("textarea"), fondo=$(".hojaedit pre"), base=$("#base"), pantalla=$(".salida"), bug=$(".bug");
   parar=()=>{vivo=false;clearTimeout(reloj)};
-  $(".cerrar").onclick=()=>{parar();inicio()};
-  caja.value=P.codigo[o.clave]??o.inicio??"";
+  $(".cerrar").onclick=()=>{parar();fuera()};
+  caja.value=(o.clave?P.codigo[o.clave]:null)??o.inicio??"";
   const pintaCodigo=(en=-1,rota=-1)=>{fondo.innerHTML=caja.value.split("\n").map((l,i)=>`<div class="${i===rota?"rota":i===en?"en":""}">${pinta(l).replace(/<span class="hueco".*?<\/span>/g,"___")}</div>`).join("")};
-  const escrito=()=>{P.codigo[o.clave]=caja.value;guardar();pintaCodigo()};
+  const escrito=()=>{if(o.clave){P.codigo[o.clave]=caja.value;guardar()}pintaCodigo()};
   const mete=(t,atras=0)=>{const a=caja.selectionStart,b=caja.selectionEnd;caja.setRangeText(t,a,b,"end");if(atras)caja.selectionStart=caja.selectionEnd=caja.selectionEnd-atras;escrito()};
   const linea=()=>{const a=caja.selectionStart,i=caja.value.lastIndexOf("\n",a-1)+1;return caja.value.slice(i,a)};
   caja.oninput=()=>{const limpio=caja.value.replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/\t/g,"    ").replace(/\u00a0/g," ");if(limpio!==caja.value){const p=caja.selectionStart;caja.value=limpio;caja.selectionStart=caja.selectionEnd=p}escrito()};
@@ -531,14 +726,15 @@ function taller(o){
   app.querySelectorAll("[data-t]").forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{
     let t=teclas[b.dataset.t], atras=0;
     if(t==="→") t="    ";
-    else if(o.mapa){ if(/\)$|:$/.test(t)&&!/^(libre|hay)/.test(t)&&linea().trim()&&!/(while |if |not )$/.test(linea())) salto(); }
+    else if(o.mapa){ if(/\)$|:$/.test(t)&&!/^(libre|hay|lee)/.test(t)&&linea().trim()&&!/(while |if |not )$/.test(linea())) salto(); }
     else if(/^(print\(\)|""|\( \)|\[ \])$/.test(t)){t=t.replace(" ","");atras=1}
     mete(t,atras); caja.focus({preventScroll:true});
   }});
+  if(o.comparte) $("#comparte").onclick=e=>{if(caja.value.trim())compartir(enlace("p",caja.value.slice(0,6000)),e.target)};
   if(o.pista) $("#pista").onclick=e=>{const p=document.createElement("p");p.className="pista";p.textContent=o.pista;e.target.replaceWith(p)};
 
   const mueve=(x,y,d)=>{bug.setAttribute("style",`transform:translate(${x*40+20}px,${y*40+20}px) rotate(${d*90}deg)`)};
-  let giro=0; const coloca=()=>{if(!T)return;giro=T.d;mueve(T.x,T.y,giro);app.querySelectorAll(".hoja").forEach(h=>h.classList.remove("comida"))};
+  let giro=0; const coloca=()=>{if(!T)return;giro=T.d;mueve(T.x,T.y,giro);app.querySelectorAll(".hoja").forEach(h=>h.classList.remove("comida"));app.querySelectorAll(".pintada").forEach(h=>h.classList.remove("pintada"))};
   const quieto=()=>{base.className="abajo";base.innerHTML='<button class="accion floja" id="limpia">Reiniciar</button><button class="accion" id="corre">Ejecutar</button>';
     $("#corre").onclick=ejecuta;
     $("#limpia").onclick=e=>{if(e.target.dataset.s){caja.value=o.inicio??"";escrito();coloca();pantalla.hidden=true;quieto()}else{e.target.dataset.s=1;e.target.textContent="¿Borrar todo?"}}};
@@ -560,12 +756,19 @@ function taller(o){
     caja.readOnly=true;
     try{
       if(o.mapa){const r=await python({codigo:cod,mapa:o.mapa},avisa);if(vivo)anima(r,cod)}
-      else if(o.pruebas){
+      else if(o.suelta){
+        const d=distancia(o.inicio,cod);
+        if(d!==1){hoja(false,d?"Un solo carácter":"Sin cambios",d?`Has hecho ${d} cambios. Pulsa Reiniciar y prueba con uno.`:"El programa sigue igual. Cambia, quita o añade un carácter.",{},[seguir]);return}
+        const r=await python({codigo:cod},avisa); if(!vivo)return; muestra(r.salida);
+        if(!r.error) hoja(false,"Sigue funcionando","Ese cambio no lo rompe. Prueba en otro sitio.",{},[seguir]);
+        else if(r.error.bicho!==o.suelta) hoja(false,"Ha salido otro",`Este es «${BICHOS.find(b=>b.id===r.error.bicho)?.nombre||"otro error"}». Buscamos «${BICHOS.find(b=>b.id===o.suelta).nombre}».`,{bicho:captura(r.error.bicho)},[seguir]);
+        else{const premio=captura(o.suelta);o.hecho();petalos();hoja(true,"¡Suelto!",BICHOS.find(b=>b.id===o.suelta).arregla,{bicho:premio},[["Volver",()=>{parar();fuera()}],...(o.sigue?[["Siguiente",o.sigue]]:[])])}
+      }else if(o.pruebas){
         for(const [i,p] of o.pruebas.entries()){
           const r=await python({codigo:cod+"\n"+(p.tras||""),resp:p.resp||[]},avisa); if(!vivo)return;
           if(r.error||!igual(r.impreso,p.espera)){suspende(r,p,cod);return}
         }
-        muestra(""); o.hecho(); hoja(true,"¡Resuelto!",o.pruebas.length>1?`Funciona con las ${o.pruebas.length} pruebas.`:"Sale justo lo que tenía que salir.",{},[["Volver",()=>{parar();inicio()}],...(o.sigue?[["Siguiente reto",o.sigue]]:[])]);
+        muestra(""); o.hecho(); hoja(true,"¡Resuelto!",o.pruebas.length>1?`Funciona con las ${o.pruebas.length} pruebas.`:"Sale justo lo que tenía que salir.",{},[["Volver",()=>{parar();fuera()}],...(o.sigue?[[o.sigueTexto||"Siguiente reto",o.sigue]]:[])]);
       }else{const r=await python({codigo:cod,resp},avisa);if(vivo)libre(r,cod)}
     }catch(e){ if(vivo) hoja(false,"Python no ha cargado","Comprueba la conexión y vuelve a intentarlo.",{},[["Reintentar",ejecuta]]) }
     finally{ caja.readOnly=false }
@@ -597,7 +800,8 @@ function taller(o){
   function anima(r,cod){
     const hs=r.jardin?r.jardin.hechos:[], cada=Math.max(35,Math.min(300,9000/(hs.length||1))); let i=0;
     if(matchMedia("(prefers-reduced-motion:reduce)").matches) i=Math.max(0,hs.length-1);
-    if(i) hs.slice(0,i).forEach(h=>{if(h[4]==="come")$(`[data-h="${h[1]},${h[2]}"]`)?.classList.add("comida")});
+    const marca=h=>{if(h[4]==="come")$(`[data-h="${h[1]},${h[2]}"]`)?.classList.add("comida");if(h[4]==="pinta")$(`[data-c="${h[1]},${h[2]}"]`)?.classList.add("pintada")};
+    hs.slice(0,i).forEach(marca);
     bug.style.transitionDuration=cada*.8+"ms";
     base.innerHTML='<button class="accion floja" id="salta">Saltar</button>';
     const turno=()=>{
@@ -605,18 +809,18 @@ function taller(o){
       if(i>=hs.length) return acaba();
       const [l,x,y,d,q]=hs[i++]; giro+=((d-((giro%4)+4)%4+5)%4)-1; pintaCodigo(l);
       if(q==="choca"){const [a,b]=MOV[d];mueve(x+a*.3,y+b*.3,giro)} else mueve(x,y,giro);
-      if(q==="come") $(`[data-h="${x},${y}"]`)?.classList.add("comida");
+      marca(hs[i-1]);
       reloj=setTimeout(turno,cada);
     };
-    $("#salta").onclick=()=>{clearTimeout(reloj);hs.slice(i).forEach(h=>{if(h[4]==="come")$(`[data-h="${h[1]},${h[2]}"]`)?.classList.add("comida")});const u=hs.at(-1);giro=u[3];mueve(u[1],u[2],giro);acaba()};
+    $("#salta").onclick=()=>{clearTimeout(reloj);hs.slice(i).forEach(marca);const u=hs.at(-1);giro=u[3];mueve(u[1],u[2],giro);acaba()};
     const acaba=()=>{
       pintaCodigo(); muestra(r.salida);
       if(r.jardin?.ganado&&!r.error){
         const l=cod.split("\n").filter(x=>x.trim()&&!x.trim().startsWith("#")).length, oro=l<=o.oro;
-        o.hecho(l);
-        hoja(true,oro?"¡Con estrella!":"¡Conseguido!",oro?`Lo has resuelto en ${plural(l,"línea","líneas")}.`:`Lo has resuelto en ${plural(l,"línea","líneas")}. Con ${o.oro} ganas la estrella.`,{},[[oro?"Volver":"Mejorarlo",oro?()=>{parar();inicio()}:()=>{quieto();coloca()}],...(o.sigue?[["Siguiente",o.sigue]]:[["Volver al jardín",()=>{parar();inicio()}]])]);
+        o.hecho(l); if(oro||!o.oro)petalos();
+        hoja(true,oro?"¡Con estrella!":"¡Conseguido!",oro?`Lo has resuelto en ${plural(l,"línea","líneas")}.`:`Lo has resuelto en ${plural(l,"línea","líneas")}.${o.oro?` Con ${o.oro} ganas la estrella.`:""}`,{},[[oro?"Volver":"Mejorarlo",oro?()=>{parar();fuera()}:()=>{quieto();coloca()}],...(o.sigue?[[o.sigueTexto||"Siguiente",o.sigue]]:[["Volver al jardín",()=>{parar();fuera()}]])]);
       }else if(r.error) falla(r,cod);
-      else{const h=r.jardin.hojas;hoja(false,"Casi",!hs.length?"Bugi no se ha movido. Comprueba que las órdenes llevan paréntesis.":h?`${h===1?"Queda 1 hoja":`Quedan ${h} hojas`} por comer.`:"No queda ninguna hoja, pero Bugi no ha llegado a la flor.",{},[seguir])}
+      else{const {hojas:h,faltan:f,sobran:m}=r.jardin;hoja(false,"Casi",!hs.length?"Bugi no se ha movido. Comprueba que las órdenes llevan paréntesis.":h?`${h===1?"Queda 1 hoja":`Quedan ${h} hojas`} por comer.`:m?`${m===1?"Has pintado 1 casilla":`Has pintado ${m} casillas`} de más.`:f?`${f===1?"Falta 1 casilla":`Faltan ${f} casillas`} por pintar.`:"Bugi no ha llegado a la flor.",{},[seguir])}
     };
     turno();
   }
@@ -755,7 +959,7 @@ function sesion(tareas,leccion,rotulo,alAcabar){
       const h=document.getElementById("hueco"); if(h) h.textContent=e.ops[0][0];
       if(ok){
         resueltos++;
-        if(!fallados.has(id)){P.puntos+=10;P.fallos=P.fallos.filter(f=>f!==id)}
+        if(!fallados.has(id)){suma(10);P.fallos=P.fallos.filter(f=>f!==id)}
       }else{fallados.add(id);cola.push(id);if(!P.fallos.includes(id))P.fallos.push(id)}
       const premio=ok&&e.t==="caza"&&!fallados.has(id)?captura(e.bicho):"";
       guardar();avance();
@@ -785,7 +989,7 @@ function sesion(tareas,leccion,rotulo,alAcabar){
      ${prox?`<button class="accion" id="otra">Siguiente: ${prox.nombre}</button><button class="enlace" id="volver">Volver</button>`:'<button class="accion" id="volver">Volver</button>'}</div></div>${suelo(escena)}</section>`;
     document.getElementById("volver").onclick=inicio;
     if(prox) document.getElementById("otra").onclick=()=>abrir(prox);
-    app.querySelector("h1").focus({preventScroll:true}); scrollTo(0,0);
+    app.querySelector("h1").focus({preventScroll:true}); scrollTo(0,0); petalos();
   }
 }
 inicio();
