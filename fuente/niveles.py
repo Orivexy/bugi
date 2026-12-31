@@ -1,0 +1,200 @@
+"""Jardín (40 niveles), retos (24), bug del día (30) y fichas de los bichos."""
+from mas_lecciones import C
+
+
+def J(nombre, texto, mapa, solucion, pista, inicio=""):
+    return {"nombre": nombre, "texto": texto, "mapa": mapa, "solucion": solucion.strip("\n"), "pista": pista, "inicio": inicio.strip("\n")}
+
+
+# Mapa: # seto · . camino · * hoja · C flor (la casa de Bugi) · > v < ^ Bugi y hacia dónde mira
+JARDIN = [
+ {"nombre": "Dar órdenes", "niveles": [
+  J("Primeros pasos", "Lleva a Bugi hasta la flor. Cada avanza() es un paso.", [">.C"],
+    "avanza()\navanza()", "La flor está a dos pasos. Escribe avanza() dos veces, una en cada línea."),
+  J("Girar", "derecha() gira a Bugi sin moverlo del sitio.", [">..", "..C"],
+    "avanza()\navanza()\nderecha()\navanza()", "Dos pasos, un giro a la derecha y otro paso."),
+  J("Hacia el otro lado", "También hay izquierda().", ["..C", ">.."],
+    "avanza()\navanza()\nizquierda()\navanza()", "Igual que antes, pero girando a la izquierda."),
+  J("A comer", "Ponte encima de la hoja y usa come(). Hay que comérselas todas.", [">*C"],
+    "avanza()\ncome()\navanza()", "Un paso, comer y otro paso."),
+  J("Un seto en medio", "Los setos no se pueden cruzar. Da un rodeo.", [">#C", "..."],
+    "derecha()\navanza()\nizquierda()\navanza()\navanza()\nizquierda()\navanza()", "Baja, pasa por debajo del seto y vuelve a subir."),
+  J("Media vuelta", "La hoja está detrás de ti.", ["*>.C"],
+    "derecha()\nderecha()\navanza()\ncome()\nderecha()\nderecha()\navanza()\navanza()\navanza()", "Dos giros seguidos te dan la vuelta."),
+  J("Dos hojas", "Rodea el seto y cómete las dos.", ["v.C", "*#.", "..*"],
+    "avanza()\ncome()\navanza()\nizquierda()\navanza()\navanza()\ncome()\nizquierda()\navanza()\navanza()", "Bugi empieza mirando hacia abajo. Fíjate en su cabeza antes de girar."),
+  J("Arregla el giro", "Este programa tiene un bug. Encuéntralo y arréglalo.", [">.#", "#.C"],
+    "avanza()\nderecha()\navanza()\nizquierda()\navanza()", "Pulsa Ejecutar y mira en qué línea se choca.",
+    "avanza()\nizquierda()\navanza()\nizquierda()\navanza()"),
+ ]},
+ {"nombre": "Repetir", "niveles": [
+  J("Muchos pasos", "Con for repites sin escribir lo mismo seis veces.", [">.....C"],
+    "for i in range(6):\n    avanza()", "La línea de dentro del for lleva cuatro espacios delante. El botón → los pone."),
+  J("Fila de hojas", "Dentro del for caben varias órdenes.", [">*****C"],
+    "for i in range(5):\n    avanza()\n    come()\navanza()", "Repite cinco veces avanzar y comer. El último paso va fuera del for."),
+  J("Tres esquinas", "Hay una hoja en cada esquina. Repite el lado entero.", [">..*", "....", "....", "*..*"],
+    "for i in range(3):\n    avanza()\n    avanza()\n    avanza()\n    come()\n    derecha()", "Un lado son tres pasos, comer y girar. Hazlo tres veces."),
+  J("La escalera", "Busca lo que se repite en cada escalón.", [">.###", "#..##", "##..#", "###..", "####C"],
+    "for i in range(4):\n    avanza()\n    derecha()\n    avanza()\n    izquierda()", "Cada escalón es avanzar, girar, avanzar y volver a girar."),
+  J("Una sí, una no", "Las hojas están en casillas alternas.", [">.*.*.*C"],
+    "for i in range(3):\n    avanza()\n    avanza()\n    come()\navanza()", "Entre hoja y hoja hay dos pasos."),
+  J("Se queda corto", "Bugi no llega. Arréglalo.", [">....C"],
+    "for i in range(5):\n    avanza()", "Cuenta los pasos que faltan y cambia el número de range.", "for i in range(4):\n    avanza()"),
+  J("Un for dentro de otro", "Dos filas de tres hojas. Un for puede llevar otro dentro.", [">***", "...*", "...*", "...*"],
+    "for lado in range(2):\n    for i in range(3):\n        avanza()\n        come()\n    derecha()", "El for de fuera cuenta los lados y el de dentro, los pasos."),
+  J("Pasos distintos", "Cada tramo mide una cosa. Un for también recorre una lista.", [">....", "####.", "C...."],
+    "for n in [4, 2, 4]:\n    for i in range(n):\n        avanza()\n    derecha()", "Prueba con for n in [4, 2, 4]: y usa n en el range de dentro."),
+  J("El peine", "Sube a por cada hoja y vuelve a bajar.", ["*#*#*##", ".#.#.##", ">.....C"],
+    "for i in range(3):\n    izquierda()\n    avanza()\n    avanza()\n    come()\n    derecha()\n    derecha()\n    avanza()\n    avanza()\n    izquierda()\n    avanza()\n    avanza()", "Subir, comer, bajar y dar dos pasos a la derecha. Tres veces."),
+  J("La espiral crece", "Cada tramo tiene un paso más que el anterior.", ["C...", "....", "..>.", "....", "...."],
+    "for n in range(1, 5):\n    for i in range(n):\n        avanza()\n    derecha()", "range(1, 5) da 1, 2, 3 y 4: justo lo que mide cada tramo."),
+ ]},
+ {"nombre": "Mirar antes de andar", "niveles": [
+  J("Hasta el final", "libre() te dice si puedes avanzar. Con while no hace falta contar.", [">......C"],
+    "while libre():\n    avanza()", "Mientras esté libre, avanza."),
+  J("Tres tramos", "Avanza hasta el seto, gira y repite.", [">....", "####.", "C...."],
+    "for i in range(3):\n    while libre():\n        avanza()\n    derecha()", "Mete el while dentro de un for de tres vueltas."),
+  J("¿Hay hoja?", "Si usas come() donde no hay hoja, falla. hay_hoja() te avisa.", [">.*..**"],
+    "while libre():\n    avanza()\n    if hay_hoja():\n        come()", "Después de cada paso, pregunta con if hay_hoja():"),
+  J("La ronda", "Da la vuelta al jardín comiendo lo que encuentres.", [">*..*", ".....", "....*", "*.*.."],
+    "for i in range(3):\n    while libre():\n        avanza()\n        if hay_hoja():\n            come()\n    derecha()", "Es el nivel anterior, repetido en tres lados."),
+  J("Decide solo", "Si está libre, avanza. Si no, gira.", [">....", "####.", "C###.", ".###.", "....."],
+    "for i in range(17):\n    if libre():\n        avanza()\n    else:\n        derecha()", "Un if con su else, dentro de un for con bastantes vueltas."),
+  J("Come sin mirar", "Este programa come donde no hay nada. Arréglalo.", [">.*.*"],
+    "while libre():\n    avanza()\n    if hay_hoja():\n        come()", "Falta preguntar antes de comer.", "while libre():\n    avanza()\n    come()"),
+  J("Hasta el muro y arriba", "No cuentes los pasos: deja que lo haga while.", ["###C", "###.", ">..."],
+    "while libre():\n    avanza()\nizquierda()\nwhile libre():\n    avanza()", "Dos while, con un giro en medio."),
+  J("Las hojas marcan el camino", "Gira a la derecha cada vez que comas.", [">.*..", "#....", "C....", "*.*.."],
+    "while libre():\n    avanza()\n    if hay_hoja():\n        come()\n        derecha()", "El giro va dentro del if, junto a come()."),
+  J("Cuenta las hojas", "Baja tantos pasos como hojas te hayas comido.", [">.*.*.*", ".......", ".......", "......C", "......."],
+    "n = 0\nwhile libre():\n    avanza()\n    if hay_hoja():\n        come()\n        n = n + 1\nderecha()\nfor i in range(n):\n    avanza()", "Empieza con n = 0 y suma 1 cada vez que comas. Luego usa range(n)."),
+  J("Hasta encontrarla", "not le da la vuelta a una pregunta.", [">..*..", "......", "......", "...*.."],
+    "for i in range(2):\n    while not hay_hoja():\n        avanza()\n    come()\n    derecha()", "while not hay_hoja(): avanza hasta dar con una."),
+ ]},
+ {"nombre": "Inventar órdenes", "niveles": [
+  J("anda(n)", "Crea una orden que dé los pasos que le digas.", [">.....", "......", "...C..", "......"],
+    "def anda(n):\n    for i in range(n):\n        avanza()\nanda(5)\nderecha()\nanda(3)\nderecha()\nanda(2)\nderecha()\nanda(1)", "def anda(n): con un for dentro. Luego, anda(5), derecha(), anda(3)...",
+    "def anda(n):\n    for i in range(n):\n        avanza()\n\nanda(5)"),
+  J("Rodear setos", "Rodear un seto son ocho órdenes. Escríbelas una sola vez.", [".......", ">.#.#.C"],
+    "def rodea():\n    izquierda()\n    avanza()\n    derecha()\n    avanza()\n    avanza()\n    derecha()\n    avanza()\n    izquierda()\navanza()\nrodea()\nrodea()\navanza()", "Sube, pasa por encima del seto y baja. Acaba mirando como al principio."),
+  J("Ramas desiguales", "Cada rama tiene una altura. Tu orden tiene que servir para todas.", ["*######", ".#*####", ".#.#*##", ">.....C"],
+    "def rama():\n    izquierda()\n    while libre():\n        avanza()\n    come()\n    derecha()\n    derecha()\n    while libre():\n        avanza()\n    izquierda()\nfor i in range(3):\n    rama()\n    avanza()\n    avanza()", "Dentro de rama(), sube y baja con while libre()."),
+  J("Segar el prado", "Recorre las tres filas, una en cada sentido.", [">.*.*", "*.*..", ".**.*"],
+    "def fila():\n    while libre():\n        avanza()\n        if hay_hoja():\n            come()\nfila()\nderecha()\navanza()\nderecha()\nfila()\nizquierda()\navanza()\nizquierda()\nfila()", "Crea fila() y úsala tres veces. Entre medias, cambia de fila."),
+  J("Devolver la cuenta", "Haz una función que coma y devuelva cuántas hojas había.", [">**.*", ".....", ".....", "....C", "....."],
+    "def recoge():\n    n = 0\n    while libre():\n        avanza()\n        if hay_hoja():\n            come()\n            n = n + 1\n    return n\npasos = recoge()\nderecha()\nfor i in range(pasos):\n    avanza()", "Acaba la función con return n y guarda el resultado al llamarla."),
+  J("No se mueve", "No da ningún error, pero Bugi no se mueve. ¿Por qué?", [">...C"],
+    "def paso():\n    avanza()\nfor i in range(4):\n    paso()", "Mira cómo se llama a una función.", "def paso():\n    avanza()\n\nfor i in range(4):\n    paso"),
+ ]},
+ {"nombre": "Laberintos", "niveles": [
+  J("La mano en la pared", "Para salir de un laberinto, sigue siempre la pared de tu derecha.", [">.#.*", "#.#.#", "#...#"],
+    "while not hay_hoja():\n    derecha()\n    while not libre():\n        izquierda()\n    avanza()\ncome()", "En cada paso: gira a la derecha y, mientras no esté libre, gira a la izquierda. Luego avanza."),
+  J("Más pasillos", "El mismo programa tendría que servir.", [">.#...#", "#.#.#.#", "#...#..", "###.##.", "*...#..", "#.###.#", "#.....#"],
+    "while not hay_hoja():\n    derecha()\n    while not libre():\n        izquierda()\n    avanza()\ncome()", "Prueba el programa del nivel anterior. Si era general, funciona."),
+  J("Tres tesoros", "Ahora hay tres hojas escondidas.", [">..#..*", "##.#.##", "*.....#", "##.##.#", "*..#..."],
+    "for i in range(3):\n    while not hay_hoja():\n        derecha()\n        while not libre():\n            izquierda()\n        avanza()\n    come()", "Mete la búsqueda entera en un for de tres vueltas."),
+  J("El caracol", "Llega al centro de la espiral.", [">......", "######.", ".....#.", ".###.#.", ".#*..#.", ".#####.", "......."],
+    "for i in range(7):\n    while libre():\n        avanza()\n    derecha()\ncome()", "Hasta el seto y a la derecha. Cuenta cuántos tramos hay."),
+  J("El gran prado", "Seis filas. Una función puede recibir otra función.", [">.*..*", "*..*..", "..*..*", "**..*.", ".*..*.", "*.*..."],
+    "def fila(gira):\n    while libre():\n        avanza()\n        if hay_hoja():\n            come()\n    gira()\n    if libre():\n        avanza()\n    gira()\nfor i in range(3):\n    fila(derecha)\n    fila(izquierda)", "Con def fila(gira): puedes llamar a fila(derecha) y a fila(izquierda), sin paréntesis detrás."),
+  J("El laberinto final", "Cuatro hojas y todo lo que sabes.", [">.....#*", "####.##.", "*..#.#..", "##.#.#.#", ".......#", ".##.####", ".#*.....", ".######*"],
+    "for i in range(4):\n    while not hay_hoja():\n        derecha()\n        while not libre():\n            izquierda()\n        avanza()\n    come()", "Tres tesoros ya sabías encontrarlos. Aquí hay uno más."),
+ ]},
+]
+
+
+def R(id, nombre, pide, solucion, pruebas, pista, inicio="", tras=None):
+    ps = [{"resp": p} for p in pruebas] if tras is None else [{"tras": t} for t in tras]
+    return {"id": id, "nombre": nombre, "pide": pide, "solucion": solucion.strip("\n"), "pruebas": ps, "pista": pista, "inicio": inicio}
+
+
+RETOS = [
+ {"nombre": "Con lo básico", "retos": [
+  R("r_saludo", "Saludo", "Pregunta un nombre con input y saluda. Con Ana tiene que salir: Hola, Ana", 'n = input("¿Cómo te llamas? ")\nprint("Hola, " + n)', [["Ana"], ["Leo"]], "Guarda lo que devuelve input y únelo con +."),
+  R("r_suma", "Sumar dos números", "Pregunta dos números y muestra su suma.", "a = int(input())\nb = int(input())\nprint(a + b)", [["2", "3"], ["10", "-4"]], "input da texto: pásalo a número con int."),
+  R("r_par", "Par o impar", "Pregunta un número y muestra Par o Impar.", 'n = int(input())\nif n % 2 == 0:\n    print("Par")\nelse:\n    print("Impar")', [["4"], ["7"], ["0"]], "n % 2 es el resto de dividir entre 2. En los pares es 0."),
+  R("r_mayor", "El mayor de tres", "Pregunta tres números y muestra el mayor.", "a = int(input())\nb = int(input())\nc = int(input())\nprint(max(a, b, c))", [["3", "9", "5"], ["8", "2", "1"], ["1", "2", "7"]], "Guarda el primero como mayor y compáralo con los otros dos."),
+  R("r_atras", "Cuenta atrás", "Pregunta un número y cuenta hacia atrás hasta 1. Al final, muestra Despegue.", 'n = int(input())\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Despegue")', [["3"], ["5"]], "Un while que sigue mientras n sea mayor que 0 y le resta 1 en cada vuelta."),
+  R("r_tabla", "La tabla de multiplicar", "Pregunta un número y muestra su tabla del 1 al 10, un resultado en cada línea.", "n = int(input())\nfor i in range(1, 11):\n    print(n * i)", [["3"], ["7"]], "range(1, 11) va del 1 al 10."),
+  R("r_pimpam", "Pim pam", "Cuenta del 1 al 15. En los múltiplos de 3 muestra Pim; en los de 5, Pam; en los de los dos, PimPam.", 'for i in range(1, 16):\n    if i % 15 == 0:\n        print("PimPam")\n    elif i % 3 == 0:\n        print("Pim")\n    elif i % 5 == 0:\n        print("Pam")\n    else:\n        print(i)', [[]], "Empieza preguntando por los que son múltiplos de los dos."),
+  R("r_adivina", "Adivina el número", "El número secreto es 7. Pregunta hasta que acierten: muestra Más alto, Más bajo o Acertaste.", 'n = 0\nwhile n != 7:\n    n = int(input())\n    if n < 7:\n        print("Más alto")\n    elif n > 7:\n        print("Más bajo")\nprint("Acertaste")', [["3", "9", "7"], ["7"]], "Un while que sigue mientras el número no sea 7. Más alto quiere decir que el secreto es mayor."),
+ ]},
+ {"nombre": "Con funciones", "retos": [
+  R("r_vocales", "Contar vocales", "Crea vocales(texto), que devuelve cuántas vocales tiene. No hace falta contar tildes ni mayúsculas.", 'def vocales(texto):\n    n = 0\n    for c in texto:\n        if c in "aeiou":\n            n = n + 1\n    return n', None, 'Recorre el texto y mira si cada letra está en "aeiou".', "def vocales(texto):\n    ", ['print(vocales("murcielago"))', 'print(vocales("sol"))', 'print(vocales("brr"))']),
+  R("r_reves", "Al revés", "Crea reves(texto), que devuelve el texto del revés.", 'def reves(texto):\n    r = ""\n    for c in texto:\n        r = c + r\n    return r', None, "Empieza con un texto vacío y pon cada letra delante.", "def reves(texto):\n    ", ['print(reves("sol"))', 'print(reves("python"))']),
+  R("r_capicua", "Se lee igual", "Crea capicua(palabra): devuelve True si se lee igual del revés.", "def capicua(palabra):\n    return palabra == palabra[::-1]", None, "Dale la vuelta y compara las dos con ==.", "def capicua(palabra):\n    ", ['print(capicua("reconocer"))', 'print(capicua("gato"))', 'print(capicua("ana"))']),
+  R("r_media", "La media", "Crea media(notas), que devuelve la media. Si la lista está vacía, devuelve 0.", "def media(notas):\n    if len(notas) == 0:\n        return 0\n    return sum(notas) / len(notas)", None, "Mira primero si len(notas) es 0: no se puede dividir entre cero.", "def media(notas):\n    ", ["print(media([5, 7, 9]))", "print(media([4, 5]))", "print(media([]))"]),
+  R("r_mayores", "Los que pasan", "Crea mayores(lista, n): devuelve otra lista solo con los números mayores que n.", "def mayores(lista, n):\n    r = []\n    for x in lista:\n        if x > n:\n            r.append(x)\n    return r", None, "Crea una lista vacía y añade con append los que cumplan.", "def mayores(lista, n):\n    ", ["print(mayores([3, 8, 5, 10], 5))", "print(mayores([1, 2], 9))"]),
+  R("r_unicos", "Sin repetir", "Crea unicos(lista): devuelve la lista sin repetidos y en el mismo orden.", "def unicos(lista):\n    r = []\n    for x in lista:\n        if x not in r:\n            r.append(x)\n    return r", None, "Antes de añadir, mira si ya está con not in.", "def unicos(lista):\n    ", ["print(unicos([1, 2, 1, 3, 2]))", 'print(unicos(["b", "a", "b"]))']),
+  R("r_cifras", "Sumar cifras", "Crea cifras(n), que devuelve la suma de sus cifras. cifras(123) es 6.", "def cifras(n):\n    t = 0\n    for c in str(n):\n        t = t + int(c)\n    return t", None, "Pásalo a texto con str y recorre sus cifras.", "def cifras(n):\n    ", ["print(cifras(123))", "print(cifras(9))", "print(cifras(4051))"]),
+  R("r_factorial", "Factorial", "Crea factorial(n): multiplica todos los números de 1 a n. factorial(4) es 24.", "def factorial(n):\n    r = 1\n    for i in range(1, n + 1):\n        r = r * i\n    return r", None, "Empieza en 1, no en 0, y ve multiplicando.", "def factorial(n):\n    ", ["print(factorial(4))", "print(factorial(1))", "print(factorial(7))"]),
+ ]},
+ {"nombre": "Para pensar", "retos": [
+  R("r_primo", "¿Es primo?", "Crea primo(n): devuelve True si solo se puede dividir entre 1 y él mismo. El 1 no es primo.", "def primo(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True", None, "Prueba a dividirlo entre todos los números desde 2. Si alguno da resto 0, no es primo.", "def primo(n):\n    ", ["print(primo(7))", "print(primo(9))", "print(primo(1))", "print(primo(2))"]),
+  R("r_letras", "Contar letras", "Crea cuenta(texto): devuelve un diccionario con cuántas veces sale cada letra.", "def cuenta(texto):\n    d = {}\n    for c in texto:\n        d[c] = d.get(c, 0) + 1\n    return d", None, "d.get(c, 0) + 1 sirve también la primera vez.", "def cuenta(texto):\n    ", ['print(cuenta("ala") == {"a": 2, "l": 1})', 'print(cuenta("oso")["o"])', 'print(len(cuenta("")))']),
+  R("r_clave", "Contraseña segura", "Crea segura(clave): devuelve True si tiene 8 letras o más y al menos una cifra.", "def segura(clave):\n    cifra = False\n    for c in clave:\n        if c.isdigit():\n            cifra = True\n    return cifra and len(clave) >= 8", None, "Recorre la clave buscando una cifra con isdigit. Luego une las dos condiciones con and.", "def segura(clave):\n    ", ['print(segura("mariposa7"))', 'print(segura("mariposa"))', 'print(segura("sol7"))']),
+  R("r_votos", "Quién gana", "Crea gana(votos): recibe una lista de nombres y devuelve el que más se repite.", "def gana(votos):\n    mejor = votos[0]\n    for v in votos:\n        if votos.count(v) > votos.count(mejor):\n            mejor = v\n    return mejor", None, "votos.count(nombre) te dice cuántas veces sale.", "def gana(votos):\n    ", ['print(gana(["Ana", "Leo", "Ana"]))', 'print(gana(["Eva", "Leo", "Leo", "Eva", "Leo"]))']),
+  R("r_divide", "Dividir sin romperse", "Crea divide(a, b): devuelve a / b o, si b es 0, el texto No se puede.", 'def divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return "No se puede"', None, "Puedes usar try y except, o mirar antes si b es 0.", "def divide(a, b):\n    ", ["print(divide(8, 2))", "print(divide(5, 0))"]),
+  R("r_fibo", "Fibonacci", "Crea fibo(n): devuelve una lista con los n primeros. Empieza en 0 y 1, y cada uno es la suma de los dos anteriores.", "def fibo(n):\n    r = []\n    a, b = 0, 1\n    for i in range(n):\n        r.append(a)\n        a, b = b, a + b\n    return r", None, "Lleva dos variables, a y b, y cámbialas a la vez: a, b = b, a + b", "def fibo(n):\n    ", ["print(fibo(8))", "print(fibo(1))"]),
+  R("r_ordena", "Ordenar a mano", "Crea ordena(lista): devuelve otra lista de menor a mayor. Intenta no usar sorted ni sort.", "def ordena(lista):\n    resto = lista[:]\n    r = []\n    while resto:\n        m = min(resto)\n        resto.remove(m)\n        r.append(m)\n    return r", None, "Busca el menor, quítalo, añádelo a otra lista y repite hasta que no quede nada.", "def ordena(lista):\n    ", ["print(ordena([3, 1, 2]))", "print(ordena([5, 5, 1]))", "print(ordena([]))"]),
+  R("r_cuenta", "Una cuenta", "Crea la clase Cuenta. Empieza con saldo 0. mete(n) suma y saca(n) resta, pero solo si hay bastante.", "class Cuenta:\n    def __init__(self):\n        self.saldo = 0\n    def mete(self, n):\n        self.saldo = self.saldo + n\n    def saca(self, n):\n        if n <= self.saldo:\n            self.saldo = self.saldo - n", None, "En saca, comprueba con un if que n no sea mayor que self.saldo.", "class Cuenta:\n    def __init__(self):\n        self.saldo = 0\n", ["c = Cuenta()\nc.mete(50)\nc.saca(20)\nprint(c.saldo)", "c = Cuenta()\nc.mete(10)\nc.saca(30)\nprint(c.saldo)"]),
+ ]},
+]
+
+DIARIO = [
+ C(['nombre = "Eva"', "if nombre == \"Eva\"", '    print("Hola")'], 1, 'if nombre == "Eva":', "El if acaba en dos puntos.", "Falla la línea 2: faltan los dos puntos al final."),
+ C(["precio = 20", 'print("Total: " + precio)'], 1, 'print("Total: " + str(precio))', "Para unirlo a un texto, el número pasa antes por str.", "Falla la línea 2: no se puede unir un texto con un número."),
+ C(["dias = [1, 2, 3]", "for d in dias:", "print(d)"], 2, "    print(d)", "Lo de dentro del for lleva cuatro espacios.", "Falla la línea 3: tiene que ir hacia dentro."),
+ C(["total = 0", "for i in range(3):", "    totl = total + i", "print(totl2)"], 3, "print(total)", "totl2 no existe.", "Falla la línea 4: nadie ha creado totl2."),
+ C(['ciudad = "Vigo', "print(ciudad)"], 0, 'ciudad = "Vigo"', "Las comillas se abren y se cierran.", "Falla la línea 1: faltan las comillas del final."),
+ C(["n = [4, 5, 6]", "ultimo = n[len(n)]", "print(ultimo)"], 1, "ultimo = n[len(n) - 1]", "Con tres elementos, el último está en la posición 2.", "Falla la línea 2: len(n) es 3, y la posición 3 no existe."),
+ C(["personas = 0", "pizza = 8", "print(pizza / personas)"], 2, "print(pizza)", "No se puede dividir entre cero.", "Falla la línea 3: personas vale 0 y no se puede dividir entre cero."),
+ C(['edad = int("dieciséis")', "print(edad)"], 0, 'edad = int("16")', "int solo entiende cifras.", "Falla la línea 1: int no sabe leer un número escrito con letras."),
+ C(["def saluda(nombre):", '    print("Hola " + nombre)', "saluda()"], 2, 'saluda("Ana")', "La función espera un nombre.", "Falla la línea 3: falta el nombre entre los paréntesis."),
+ C(["x = 5", "while x > 0:", "    print(x)", "    x = x + 1"], 3, "    x = x - 1", "Si x sube, nunca deja de ser mayor que 0.", "La culpable es la línea 4: x sube en vez de bajar.", q="No para nunca. Toca la línea culpable"),
+ C(["print((2 + 3) * 4", 'print("Fin")'], 0, "print((2 + 3) * 4)", "Cada paréntesis abierto se cierra.", "Falla la línea 1: hay dos paréntesis abiertos y solo uno cerrado."),
+ C(['menu = {"sopa": 4}', 'print(menu["sopa"])', 'print(menu["Sopa"])'], 2, 'print(menu["sopa"])', "Las mayúsculas cuentan.", "Falla la línea 3: la clave es sopa, en minúsculas."),
+ C(["a = 3", "if a = 3:", '    print("Tres")'], 1, "if a == 3:", "Para comparar, dos iguales.", "Falla la línea 2: un solo = guarda, no compara."),
+ C(["n = 12", "n.append(3)", "print(n)"], 1, "n = [12, 3]", "append es de las listas, y n es un número.", "Falla la línea 2: n es un número, y append solo lo tienen las listas."),
+ C(["for i in range(3)", "    print(i)"], 0, "for i in range(3):", "El for acaba en dos puntos.", "Falla la línea 1: faltan los dos puntos."),
+ C(['t = "hola"', "print(t.uper())"], 1, "print(t.upper())", "Es upper, con dos pes.", "Falla la línea 2: uper no existe. Es upper."),
+ C(["Nota = 7", "print(nota)"], 1, "print(Nota)", "Nota y nota son dos nombres distintos.", "Falla la línea 2: la variable se llama Nota, con mayúscula."),
+ C(["def doble(n):", "return n * 2", "print(doble(4))"], 1, "    return n * 2", "Lo de dentro de la función va con cuatro espacios.", "Falla la línea 2: tiene que ir hacia dentro."),
+ C(["lista = []", "print(lista[0])"], 1, "print(len(lista))", "En una lista vacía no hay posición 0.", "Falla la línea 2: la lista está vacía."),
+ C(['print("Hola)', 'print("Adiós")'], 0, 'print("Hola")', "Faltaba cerrar el texto.", "Falla la línea 1: faltan las comillas antes del paréntesis."),
+ C(['a = "3"', "b = 4", "print(a + b)"], 2, "print(int(a) + b)", 'El "3" es un texto hasta que pasa por int.', "Falla la línea 3: a es un texto y b, un número."),
+ C(["def area(b, h):", "    return b * h", "print(area(3, 4, 5))"], 2, "print(area(3, 4))", "La función pide dos datos.", "Falla la línea 3: le das tres datos y pide dos."),
+ C(["def f(n):", "    return n + f(n - 1)", "print(f(3))"], 1, "    return 0 if n == 0 else n + f(n - 1)", "Una función que se llama a sí misma necesita saber cuándo parar.", "La culpable es la línea 2: nunca deja de llamarse.", q="Se llama sin parar. Toca la línea culpable"),
+ C(["n = [1, 2, 3", "print(n)"], 0, "n = [1, 2, 3]", "El corchete también se cierra.", "Falla la línea 1: falta el corchete del final."),
+ C(["dos cosas = 2", "print(2)"], 0, "dos_cosas = 2", "Un nombre no puede llevar espacios.", "Falla la línea 1: el nombre de una variable no puede llevar espacios."),
+ C(['d = {"a": 1, "b": 2}', 'del d["a"]', 'print(d["a"])'], 2, 'print(d["b"])', "a ya no está.", "Falla la línea 3: la clave a se ha borrado en la línea anterior."),
+ C(["suma = 0", "for n in 5:", "    suma = suma + n", "print(suma)"], 1, "for n in range(5):", "Para repetir cinco veces hace falta range.", "Falla la línea 2: un número suelto no se puede recorrer."),
+ C(["frutas = [\"uva\", \"kiwi\"]", 'print(frutas.index("pera"))'], 1, 'print(frutas.index("kiwi"))', "La pera no está en la lista.", "Falla la línea 2: pera no está en la lista."),
+ C(["import math", "print(math.raiz(9))"], 1, "print(math.sqrt(9))", "En math, la raíz se llama sqrt.", "Falla la línea 2: math no tiene raiz. Se llama sqrt."),
+ C(["i = 0", "while i < 3:", "    print(i)", "i = i + 1"], 3, "    i = i + 1", "Fuera del while, i no cambia nunca.", "La culpable es la línea 4: está fuera del while, así que i no cambia.", q="No para nunca. Toca la línea culpable"),
+]
+
+
+def B(id, nombre, que, arregla, mal, bien, forma, color, marca):
+    return {"id": id, "nombre": nombre, "que": que, "arregla": arregla, "mal": mal, "bien": bien, "forma": forma, "color": color, "marca": marca}
+
+
+BICHOS = [
+ B("dospuntos", "Dospuntín", "Se come los dos puntos del final.", "if, for, while, def y class acaban siempre en dos puntos.", 'if 3 > 2\n    print("Sí")', 'if 3 > 2:\n    print("Sí")', "bola", "#FF7A4D", ":"),
+ B("comillas", "Comillón", "Abre un texto y se olvida de cerrarlo.", "Cuenta las comillas: cada texto lleva dos.", 'print("Hola)', 'print("Hola")', "oruga", "#E0529C", '"'),
+ B("parentesis", "Abrazón", "Deja un paréntesis, un corchete o una llave sin pareja.", "Cada uno que se abre se cierra, y con el mismo tipo.", "print((1 + 2)", "print((1 + 2))", "bola", "#8A5CF0", "( )"),
+ B("sangria", "Torcidillo", "Mueve las líneas de sitio.", "Lo que va dentro de un if, un for o un def lleva cuatro espacios delante.", "for i in range(2):\nprint(i)", "for i in range(2):\n    print(i)", "oruga", "#2FA560", "→"),
+ B("igual", "Igualito", "Confunde guardar con comparar.", "Un = guarda. Dos == comparan.", "n = 3\nif n = 3:\n    print(n)", "n = 3\nif n == 3:\n    print(n)", "largo", "#FFB020", "="),
+ B("enredo", "Enredón", "Escribe algo que Python no sabe leer.", "Mira la línea despacio: suele sobrar o faltar algo pequeño.", "mi edad = 15", "mi_edad = 15", "arana", "#5A6580", "?!"),
+ B("nombre", "Quiensoy", "Usa un nombre que nadie ha creado.", "Comprueba cómo lo escribiste: las mayúsculas y cada letra cuentan.", "nota = 5\nprint(Nota)", "nota = 5\nprint(nota)", "bola", "#1FA3B8", "x"),
+ B("tipos", "Mezclón", "Mezcla cosas que no van juntas, como un texto y un número.", "Convierte antes con int o con str.", 'print("Tengo " + 3)', 'print("Tengo " + str(3))', "largo", "#D4483B", "+"),
+ B("argumentos", "Cuentamal", "Le da a una función datos de más o de menos.", "Mira cuántos pide el def y da los mismos.", "def f(a, b):\n    print(a + b)\nf(1)", "def f(a, b):\n    print(a + b)\nf(1, 2)", "arana", "#C27A00", "1 2"),
+ B("indice", "Pasalargo", "Pide una posición que no existe.", "Se cuenta desde 0. La última es len menos 1, o simplemente -1.", "n = [5, 6]\nprint(n[2])", "n = [5, 6]\nprint(n[1])", "oruga", "#3F7FF0", "[ ]"),
+ B("clave", "Sinllave", "Busca en un diccionario una clave que no está.", "Compruébala antes con in, o usa get.", 'd = {"a": 1}\nprint(d["b"])', 'd = {"a": 1}\nprint(d.get("b", 0))', "largo", "#7A5230", "{ }"),
+ B("atributo", "Pidelotodo", "Le pide a un dato algo que no sabe hacer.", "Mira de qué tipo es: un número no tiene append, y un texto tampoco.", "n = 5\nn.append(1)", "n = [5]\nn.append(1)", "bola", "#B03A8C", "."),
+ B("cero", "Don Cero", "Intenta dividir entre cero.", "Comprueba antes que el número no sea 0.", "print(5 / 0)", "print(5 / 1)", "bola", "#20335F", "0"),
+ B("valor", "Raruno", "El tipo es bueno, pero lo que hay dentro no sirve.", "Mira el dato: int no puede leer letras.", 'print(int("hola"))', 'print(int("12"))', "arana", "#4C9A2A", "abc"),
+ B("bucle", "Mareado", "Da vueltas sin parar.", "Asegúrate de que algo cambia en cada vuelta y de que la condición llega a ser falsa.", "n = 1\nwhile n > 0:\n    n = n + 1", "n = 3\nwhile n > 0:\n    n = n - 1", "caracol", "#9A5BD0", ""),
+ B("espejo", "Reflejo", "Una función que se llama a sí misma y no para.", "Pon un caso en el que devuelva algo sin volver a llamarse.", "def f(n):\n    return f(n)\nf(1)", "def f(n):\n    if n == 0:\n        return 0\n    return f(n - 1)\nf(1)", "caracol", "#2C8CA3", ""),
+ B("piedra", "Choquín", "Vive en el jardín: choca contra los setos y come donde no hay hoja.", "Pregunta antes con libre() y con hay_hoja().", "avanza()", "if libre():\n    avanza()", "largo", "#6B7A3A", "#"),
+]
