@@ -1,0 +1,16 @@
+{
+  "name": "Bugi: aprende Python",
+  "short_name": "Bugi",
+  "description": "Aprende a programar en Python desde cero, paso a paso.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFCB1F",
+  "theme_color": "#14203B",
+  "icons": [
+    { "src": "iconos/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

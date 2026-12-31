@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14203B">
+<title>Bugi: aprende Python paso a paso</title>
+<meta name="description" content="Aprende a programar en Python desde cero, con lecciones cortas y ejercicios que te explican cada fallo. Sin cuenta.">
+<link rel="canonical" href="https://orivexy.github.io/bugi/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/bugi.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://orivexy.github.io/bugi/">
+<meta property="og:title" content="Bugi: aprende Python paso a paso">
+<meta property="og:description" content="Lecciones cortas y ejercicios que te explican cada fallo. Sin cuenta.">
+<meta property="og:image" content="https://orivexy.github.io/bugi/iconos/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*FUENTES*/
+:root{
+  --sol:#FFCB1F; --tinta:#14203B; --azul:#1F5BFF; --azul-hondo:#1443C9; --gris:#5A6580; --linea:#D9DFEC;
+  --menta:#D3F5E3; --verde:#0B6B45; --durazno:#FFE6D6; --teja:#9A3B0C;
+  --texto:"Gabarito",system-ui,sans-serif; --codigo:"JetBrains Mono",Consolas,monospace;
+}
+.dia{--cielo:#FFCB1F;--sobre:#14203B;--loseta:#FFE79C;--sendero:#D98E00;--prado:#FFB81F}
+.charco{--cielo:#92D8FF;--sobre:#14203B;--loseta:#D2EFFF;--sendero:#2F8FD2;--prado:#62BEF5}
+.noche{--cielo:#26306B;--sobre:#fff;--loseta:#3D498F;--sendero:#5A68B8;--prado:#1B2456}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font:500 18px/1.4 var(--texto);color:var(--tinta);background:#fff;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.columna{max-width:500px;margin:0 auto;padding:0 20px}
+.accion{display:block;width:100%;min-height:56px;padding:12px 20px;border-radius:16px;background:var(--azul);color:#fff;font-weight:700;font-size:19px;box-shadow:0 4px 0 var(--azul-hondo);transition:transform .08s,box-shadow .08s}
+.accion:active{transform:translateY(4px);box-shadow:none}
+.accion:disabled{background:#E3E7F0;color:#66708A;box-shadow:none;transform:none;cursor:default}
+.enlace{display:block;width:100%;min-height:48px;padding:10px;font-weight:700;color:var(--azul-hondo)}
+
+/* ---------- Mapa ---------- */
+.mapa{background:#0F1740}
+.techo{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding-top:env(safe-area-inset-top)}
+.techo .columna{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.marca{font-weight:900;font-size:28px;letter-spacing:-.03em;color:var(--sol)}
+.cuentas{display:flex;gap:18px;font-weight:700}
+.cuentas span{display:flex;align-items:center;gap:6px}
+.escena{position:relative;background:var(--cielo);color:var(--sobre);overflow:hidden;padding:30px 0 190px}
+.escena .columna{position:relative;z-index:2}
+.escena h2{font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-.025em;max-width:calc(100% - 112px);text-wrap:balance}
+.bienvenida{padding-bottom:30px}
+.bienvenida b{display:block;font-size:42px;font-weight:900;line-height:1;letter-spacing:-.035em;max-width:calc(100% - 100px);text-wrap:balance}
+.bienvenida span{display:block;font-size:19px;padding-top:10px;max-width:calc(100% - 100px);text-wrap:balance}
+.escena.nueva h2{font-size:26px}
+.escena .cuantas{font-weight:600;padding:6px 0 92px}
+.prado{position:absolute;left:0;right:0;top:176px;bottom:0;background:var(--prado)}
+.prado svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:54px;fill:var(--prado)}
+.mata{position:absolute;width:64px;height:84px;top:22px;pointer-events:none;overflow:visible}
+.mata.izq{left:0}.mata.der{right:-14px;top:70px}
+.astro{position:absolute;top:22px;left:calc(50% + min(50vw,250px) - 118px);width:96px;z-index:1}
+.suelo{position:absolute;left:0;bottom:0;width:100%;height:170px;z-index:0}
+.suelo svg{position:absolute;bottom:0}
+.suelo .loma{left:0;width:100%;height:100%}
+.suelo .plantas{left:50%;width:520px;height:170px;transform:translateX(-50%)}
+.camino{list-style:none;padding:0;position:relative}
+.camino>svg{position:absolute;top:0;left:0;width:240px;overflow:visible;pointer-events:none}
+.camino li{position:relative;height:136px;padding-left:var(--x)}
+.paso{position:relative;display:flex;align-items:center;gap:16px;text-align:left;width:100%;border-radius:26px}
+.paso:disabled{cursor:default}
+.bola{position:relative;flex:none;width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:var(--loseta);font:700 24px var(--codigo)}
+.bola.larga{font-size:19px}
+.hecho .bola{background:var(--tinta);color:var(--sol)}
+.noche .hecho .bola{background:var(--sol);color:var(--tinta)}
+.ahora .bola{background:var(--azul);color:#fff;box-shadow:0 6px 0 var(--azul-hondo),0 0 0 6px #fff}
+.listo{position:absolute;right:-7px;top:-7px;width:30px;height:30px}
+.paso b{display:block;font-size:21px;font-weight:800;line-height:1.12}
+.paso small{display:block;font-size:16px;font-weight:500;padding-top:2px;line-height:1.25}
+.posado{position:absolute;z-index:2;width:70px;left:calc(var(--x) + 7px);top:-53px;pointer-events:none;animation:respira 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes respira{50%{transform:scale(1.03,.96)}}
+.nota{position:relative;z-index:2;text-align:center;font-size:16px;padding:0 20px}
+.borrar{position:relative;z-index:2;display:block;margin:0 auto;padding:12px;min-height:44px;font-size:16px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.panel{position:sticky;bottom:0;z-index:5;background:#fff;border-radius:24px 24px 0 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
+.panel .fila{display:flex;align-items:center;gap:16px}
+.panel .fila>div{flex:1;min-width:0}
+.panel small{display:block;color:var(--gris);font-size:16px}
+.panel b{display:block;font-size:20px;font-weight:800;line-height:1.15}
+.panel .accion{width:auto;flex:none;padding:12px 24px}
+.panel .enlace{margin-bottom:-8px}
+
+/* ---------- Lección ---------- */
+.leccion .columna{display:flex;flex-direction:column;min-height:100dvh}
+.leccion.explica{background:var(--cielo)}
+.barra{display:flex;align-items:center;gap:12px;padding:14px 0}
+.cerrar{width:44px;height:44px;margin-left:-10px;border-radius:12px;display:grid;place-items:center;color:var(--tinta)}
+.explica .cerrar{color:var(--sobre)}
+.progreso{flex:1;height:14px;border-radius:7px;background:#E9EDF5;overflow:hidden}
+.explica .progreso{background:var(--loseta)}
+.progreso i{display:block;height:100%;width:0;border-radius:7px;background:var(--azul);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.noche.explica .progreso i{background:var(--sol)}
+.zona{flex:1;padding:8px 0 24px}
+
+/* Explicación: el código se ejecuta línea a línea */
+.habla{display:flex;gap:10px;align-items:flex-end;min-height:134px;padding-bottom:18px}
+.habla svg{width:78px;flex:none}
+.globo{position:relative;flex:1;background:#fff;color:var(--tinta);border-radius:20px;padding:14px 16px;font-size:18px;line-height:1.35}
+.globo::before{content:"";position:absolute;left:-9px;bottom:26px;border:9px solid transparent;border-left:0;border-right-color:#fff}
+.traza{background:var(--tinta);color:#F3F6FF;border-radius:20px;padding:10px 0;font:500 16px/1.5 var(--codigo)}
+.noche .traza,.noche.leccion .traza{background:#0F1740}
+.traza div{padding:6px 16px 6px 30px;white-space:pre-wrap;overflow-wrap:anywhere;opacity:.5;position:relative}
+.traza .activa{opacity:1;background:#33447A}
+.traza .activa::before{content:"";position:absolute;left:11px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:0;border-left:10px solid var(--sol)}
+.cajas{display:flex;flex-wrap:wrap;gap:12px;min-height:88px;padding:16px 0}
+.caja{min-width:76px;max-width:100%;border-radius:14px;background:#fff;color:var(--tinta);overflow:hidden;text-align:center}
+.caja span{display:block;background:var(--azul);color:#fff;font:600 15px/1 var(--codigo);padding:8px 12px}
+.caja b{display:block;font:700 18px/1.3 var(--codigo);padding:7px 12px;overflow-wrap:anywhere}
+.caja.nueva{animation:cae .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cae{from{transform:translateY(-16px) scale(.94);opacity:0}}
+.pantalla{background:#fff;color:var(--tinta);border-radius:20px;padding:12px 18px 14px;min-height:92px}
+.pantalla span,.salida span{font-size:15px;color:var(--gris)}
+.pantalla pre,.salida pre{font:500 16px/1.5 var(--codigo);white-space:pre-wrap;overflow-wrap:anywhere}
+.abajo{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(20px + env(safe-area-inset-bottom))}
+.explica .abajo{background:var(--cielo);display:flex;gap:12px}
+.atras{flex:none;width:56px;min-height:56px;border-radius:16px;background:#fff;color:var(--tinta);display:grid;place-items:center}
+.atras:disabled{opacity:.45;cursor:default}
+
+/* Ejercicios */
+.otra{color:var(--teja);font-weight:700;font-size:16px;padding-bottom:4px}
+.zona h2{font-size:25px;line-height:1.18;font-weight:800;letter-spacing:-.01em;padding-bottom:18px;text-wrap:balance}
+.codigo{background:var(--tinta);color:#F3F6FF;border-radius:18px;padding:18px;margin-bottom:20px;font:500 16px/1.7 var(--codigo);white-space:pre-wrap;overflow-wrap:anywhere}
+.codigo .hueco{display:inline-block;min-width:64px;padding:0 8px;border-radius:7px;text-align:center;background:#33447A;color:var(--sol)}
+.t{color:#FFD968}.k{color:#8FB4FF}
+.salida{border:2px solid var(--linea);border-radius:18px;padding:12px 18px;margin-bottom:20px}
+.opciones{display:grid;gap:12px}
+.op{min-height:56px;padding:12px 18px;border-radius:16px;border:2px solid var(--linea);background:#fff;text-align:left;font:500 16px/1.5 var(--codigo);white-space:pre-wrap;overflow-wrap:anywhere;transition:transform .08s}
+.op:active{transform:scale(.985)}
+.op.palabras{font:600 18px/1.35 var(--texto)}
+.op.marcada{border-color:var(--azul);background:#EAF0FF}
+.op.bien{border-color:var(--verde);background:var(--menta)}
+.op.mal{border-color:var(--teja);background:var(--durazno)}
+.lineas{background:var(--tinta);border-radius:18px;padding:8px;display:grid;gap:4px;margin-bottom:20px}
+.lineas .op{background:transparent;border-color:transparent;color:#F3F6FF;min-height:48px;padding:9px 12px}
+.lineas .op.marcada{background:#33447A;border-color:var(--sol)}
+.lineas .op.bien{background:#0B6B45;border-color:#7DE2B4}
+.lineas .op.mal{background:#6B2B0C;border-color:#FFB48A}
+.lineas .vacia{border:2px dashed #46557F;border-radius:14px;min-height:48px}
+.campo{width:100%;min-height:58px;padding:12px 18px;border-radius:16px;border:2px solid #8C97B0;background:#fff;font:500 18px var(--codigo)}
+.respuesta{margin:0 -20px;padding:18px 20px calc(20px + env(safe-area-inset-bottom));position:sticky;bottom:0;border-radius:24px 24px 0 0;animation:sube .26s cubic-bezier(.2,.8,.2,1)}
+.respuesta.si{background:var(--menta)}.respuesta.no{background:var(--durazno)}
+.respuesta .fila{display:flex;gap:14px;align-items:flex-start;padding-bottom:16px}
+.respuesta svg{width:68px;flex:none}
+.respuesta h2{font-size:23px;font-weight:800;line-height:1.2}
+.si h2{color:var(--verde)}.no h2{color:var(--teja)}
+.respuesta p{font-size:17px;padding-top:3px}
+.si svg{animation:salta .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@keyframes salta{40%{transform:translateY(-16px)}}
+
+/* ---------- Final de lección ---------- */
+.final{background:var(--cielo)}
+.final .escena{min-height:100dvh;padding:0;display:flex}
+.final .columna{width:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:24px;padding-bottom:28px}
+.final .bicho{width:150px;margin:0 auto 4px;animation:salta .6s cubic-bezier(.3,1.4,.5,1)}
+.final h1{font-size:36px;font-weight:900;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.final .resumen{font-size:19px;padding:8px 0 22px}
+.tarjeta{background:#fff;color:var(--tinta);border-radius:24px;padding:20px;text-align:left}
+.tarjeta h2{font-size:18px;font-weight:800;letter-spacing:0;max-width:none}
+.tarjeta p{padding:2px 0 18px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;padding:8px 0 20px;text-align:center}
+.semana i{display:grid;place-items:center;height:38px;border-radius:12px;background:#E9EDF5;color:var(--gris);font-style:normal;font-weight:700;font-size:16px}
+.semana .si{background:var(--sol);color:var(--tinta)}
+.semana .hoy{box-shadow:0 0 0 3px var(--tinta)}
+/* ---------- Ordenador ---------- */
+.lado{display:none}
+@media (min-width:900px){
+  .mapa .columna{max-width:560px}
+  .bola{transition:transform .15s}
+  .paso:not(:disabled):hover .bola{transform:translateY(-4px)}
+  .mata.izq{left:-150px;top:0}.mata.der{right:-120px;top:26px}
+  .mata{width:112px;height:147px}
+  .astro{width:150px;left:calc(50% + 250px)}
+  .suelo{height:230px}.escena{padding-bottom:250px}
+  .suelo .lado{display:block;left:0;transform:none}.suelo .lado.dcha{left:auto;right:0;transform:scaleX(-1)}
+  .panel{max-width:600px;margin:-104px auto 0;bottom:20px;border-radius:24px;box-shadow:0 10px 0 rgba(20,32,59,.28)}
+  .leccion .columna{max-width:680px}
+  .explica .columna{max-width:980px}
+  .explica .zona{display:grid;grid-template:"habla habla" auto "traza cajas" auto "traza pantalla" 1fr/1.15fr 1fr;column-gap:28px;align-content:start;padding-top:28px}
+  .explica .habla{grid-area:habla;min-height:150px;font-size:20px;padding-bottom:26px}
+  .explica .habla svg{width:112px}
+  .globo{font-size:21px;padding:20px 24px;max-width:640px}.globo::before{bottom:38px}
+  .traza{grid-area:traza;font-size:19px;align-self:start;padding:14px 0}
+  .cajas{grid-area:cajas;padding:0 0 18px;align-content:start}
+  .cajas:empty{min-height:0!important;padding:0}
+  .pantalla{grid-area:pantalla;align-self:start;min-height:150px}.pantalla pre{font-size:19px}
+  .explica .abajo{justify-content:center;padding-bottom:36px}.explica .abajo .accion{max-width:420px}
+  .codigo,.op,.lineas .op{font-size:18px}
+  .op:not(:disabled):hover{border-color:#8C97B0}.lineas .op:not(:disabled):hover{border-color:#6B7DB3}
+  .abajo{padding-bottom:36px}
+  .respuesta{margin:0 0 28px;padding:22px 24px 26px;border-radius:24px;bottom:28px}
+  .accion:not(:disabled):hover{background:#1A50E6}
+}
+@media (max-height:700px){.escena h2{font-size:30px}.final .bicho{width:112px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Generado con fuente/construir.py: no editar index.html a mano */
+const UNIDADES=/*CURSO*/[];
+const LECCIONES=UNIDADES.flatMap(u=>u.lecciones.map(l=>({...l,escena:u.escena})));
+
+/* ---------- Progreso guardado en el dispositivo ---------- */
+const CLAVE="bugi-prototipo", VACIO=()=>({hechas:[],puntos:0,racha:0,ultimo:"",fallos:[],dias:[]});
+let P=VACIO();
+try{P={...P,...JSON.parse(localStorage.getItem(CLAVE)||"{}")}}catch{}
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}};
+const dia=(d=0)=>{const f=new Date();f.setDate(f.getDate()+d);return f.toLocaleDateString("sv")};
+const rachaHoy=()=>P.ultimo===dia()||P.ultimo===dia(-1)?P.racha:0;
+
+/* ---------- Dibujos ---------- */
+function bugi(gesto="bien",clase=""){
+  const T="#14203B", dx=gesto==="duda"?-5:gesto==="lee"?5:3, dy=gesto==="duda"?-6:gesto==="lee"?5:1;
+  const ojos=gesto==="fiesta"
+    ? `<path d="M41 62q9-12 18 0M81 62q9-12 18 0" fill="none" stroke="${T}" stroke-width="6" stroke-linecap="round"/>`
+    : `<circle cx="50" cy="58" r="16" fill="#fff"/><circle cx="90" cy="58" r="16" fill="#fff"/><circle cx="${50+dx}" cy="${58+dy}" r="7.5" fill="${T}"/><circle cx="${90+(gesto==="bien"?-3:dx)}" cy="${58+dy}" r="7.5" fill="${T}"/>`;
+  const boca=gesto==="duda"?'<path d="M62 84h16"/>':gesto==="fiesta"?'<path d="M56 78q14 20 28 0z" fill="#fff"/>':'<path d="M59 80q11 11 22 0"/>';
+  return `<svg class="${clase}" viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="${T}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M52 30Q46 12 30 13M88 30q6-18 22-17"/><path d="M24 82 9 76M24 100 8 104M36 118l-10 13M116 82l15-6M116 100l16 4M104 118l10 13"/></g>
+  <circle cx="29" cy="13" r="6" fill="${T}"/><circle cx="111" cy="13" r="6" fill="${T}"/>
+  <path d="M70 24c32 0 50 24 50 54s-20 50-50 50-50-20-50-50 18-54 50-54z" fill="#1F5BFF" stroke="#fff" stroke-width="${clase==="posado"?3:0}"/>
+  <path d="M22 92c7 23 25 36 48 36s41-13 48-36c-15 8-32 11-48 11s-33-3-48-11z" fill="#1443C9"/>
+  <path d="M34 48q8-14 22-17" fill="none" stroke="#7FA2FF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M70 103v25" stroke="${T}" stroke-width="4"/><circle cx="47" cy="112" r="5" fill="#FFCB1F"/><circle cx="93" cy="112" r="5" fill="#FFCB1F"/>
+  ${ojos}<g fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${boca}</g></svg>`;
+}
+/* El jardín a la altura de un bicho: de día, en el charco y de noche */
+const hierba=(x,y,c,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0Q-4-34-20-48-8-24-8 0ZM-4 0Q0-46 6-66 10-34 8 0ZM4 0Q12-30 28-38 16-18 14 0Z" fill="${c}"/>`;
+const flor=(x,y,alto,c)=>`<path d="M${x} ${y}q-6-${alto/2} 0-${alto}" stroke="#1F6B3A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${x-2} ${y-alto*.35}q-22-2-28-20 24-2 28 20z" fill="#1F6B3A"/><g transform="translate(${x} ${y-alto})" fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse rx="10" ry="16" cy="-15" transform="rotate(${a})"/>`).join("")}<circle r="9" fill="#FFCB1F"/></g>`;
+const seta=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0q4-26 0-48h24q-4 22 0 48z" fill="#F6E9D8"/><path d="M-46-44q4-46 46-46t46 46q-46 14-92 0z" fill="${c}"/><circle cx="-18" cy="-62" r="7" fill="#fff"/><circle cx="12" cy="-72" r="6" fill="#fff"/><circle cx="25" cy="-52" r="5" fill="#fff"/></g>`;
+const nenufar=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 38-9A44 15 0 1 1 26-13Z" fill="#2FA560"/>`;
+const ESCENAS={
+ dia:{astro:'<circle cx="50" cy="50" r="34" fill="#FFF3C4"/>',
+  loma:'<path d="M0 60Q25 10 55 48T100 34V100H0Z" fill="#7CC655"/><path d="M0 84Q30 44 62 78T100 66V100H0Z" fill="#3F9E4D"/>',
+  plantas:flor(62,150,74,"#fff")+flor(424,146,92,"#FF6B5E")+flor(470,156,54,"#fff")+hierba(110,166,"#2B7D3C",.9)+hierba(250,168,"#2B7D3C",.7)+hierba(384,168,"#2B7D3C")+hierba(20,168,"#2B7D3C",1.1)+hierba(505,168,"#2B7D3C",1.1)},
+ charco:{astro:'<path d="M24 66a17 17 0 0 1 2-34 24 24 0 0 1 45-2 18 18 0 0 1 5 36z" fill="#fff"/>',
+  loma:'<path d="M0 46Q12 36 25 46T50 46 75 46 100 46V100H0Z" fill="#3FA0E8"/><path d="M0 72Q12 62 25 72T50 72 75 72 100 72V100H0Z" fill="#1F78CC"/>',
+  plantas:nenufar(120,112,1.1)+nenufar(366,146,1.4)+nenufar(238,160,.8)+`<g stroke="#1F6B3A" stroke-width="7" stroke-linecap="round" fill="none"><path d="M452 170q-4-70 2-120M482 170q4-50 0-88M40 170q4-60-2-104"/></g><g fill="#8A4B22"><rect x="444" y="22" width="19" height="48" rx="9.5"/><rect x="473" y="56" width="18" height="42" rx="9"/><rect x="29" y="38" width="18" height="44" rx="9"/></g><g transform="translate(116 90)" fill="#FF8FA8"><path d="M0 8Q-26 4-24-14-8-12 0 8Q-12-14 0-28 12-14 0 8Q8-12 24-14 26 4 0 8Z"/></g>`},
+ noche:{astro:'<circle cx="50" cy="50" r="34" fill="#FFF1B8"/><circle cx="38" cy="42" r="7" fill="#EAD88F"/><circle cx="60" cy="60" r="5" fill="#EAD88F"/><circle cx="58" cy="34" r="3.5" fill="#EAD88F"/>',
+  loma:'<path d="M0 56Q28 14 58 50T100 30V100H0Z" fill="#1B2456"/><path d="M0 84Q30 50 62 80T100 68V100H0Z" fill="#0F1740"/>',
+  plantas:seta(78,152,1.05,"#FF6B5E")+seta(134,160,.6,"#FFB020")+seta(436,152,.85,"#FF8FA8")+hierba(30,168,"#0A1030",1)+hierba(486,168,"#0A1030",1.1)+hierba(300,168,"#0A1030",.8)+[[200,60],[250,24],[330,70],[384,34],[176,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#FFCB1F" opacity=".25"/><circle cx="${x}" cy="${y}" r="4" fill="#FFE48A"/>`).join("")}
+};
+const prado='<div class="prado" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 70Q22-10 50 45T100 20V100H0Z"/></svg></div>';
+/* Una mata junto a cada paso, en el lado que queda libre */
+const MATAS={dia:[flor(32,82,46,"#fff")+hierba(48,84,"#2B7D3C",.5),flor(30,82,56,"#FF6B5E")+hierba(12,84,"#2B7D3C",.55),hierba(22,84,"#2B7D3C",.9)+hierba(44,84,"#3F9E4D",.6)],
+ charco:[nenufar(32,70,.8),nenufar(30,60,.75)+nenufar(38,84,.5),hierba(30,84,"#1F6B3A",.95)+nenufar(34,86,.7)],
+ noche:[seta(34,84,.55,"#FF6B5E"),seta(24,84,.62,"#FFB020")+seta(52,84,.34,"#FF8FA8"),hierba(26,84,"#0F1740",.9)+'<circle cx="46" cy="22" r="9" fill="#FFCB1F" opacity=".25"/><circle cx="46" cy="22" r="4" fill="#FFE48A"/>']};
+const mata=(e,i)=>`<svg class="mata ${i%4===1||i%4===2?"izq":"der"}" viewBox="0 0 64 84" aria-hidden="true">${MATAS[e][i%3]}</svg>`;
+const suelo=e=>`<div class="suelo" aria-hidden="true"><svg class="loma" viewBox="0 0 100 100" preserveAspectRatio="none">${ESCENAS[e].loma}</svg><svg class="plantas" viewBox="0 0 520 170">${ESCENAS[e].plantas}</svg>${["","dcha"].map(c=>`<svg class="plantas lado ${c}" viewBox="0 0 520 170">${ESCENAS[e].plantas}</svg>`).join("")}</div>`;
+const astro=e=>`<svg class="astro" viewBox="0 0 100 100" aria-hidden="true">${ESCENAS[e].astro}</svg>`;
+
+/* ---------- Utilidades ---------- */
+const app=document.getElementById("app");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pinta=s=>s.split(/("[^"]*"?|\b(?:print|input|if|elif|else|and|or|for|while|in|int|str|range|len|def|return|True|False)\b|___)/).map((x,i)=>i%2?(x==="___"?'<span class="hueco" id="hueco">&nbsp;</span>':`<span class="${x[0]==='"'?"t":"k"}">${esc(x)}</span>`):esc(x)).join("");
+const baraja=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const limpia=s=>s.trim().replace(/^["']|["']$/g,"").replace(/\s+/g," ").toLowerCase();
+const sinEspacios=s=>limpia(s).replace(/ /g,"");
+const busca=id=>{const [l,n]=id.split("-");return LECCIONES.find(x=>x.id===l)?.ej[n]};
+const plural=(n,u,v)=>`${n} ${n===1?u:v}`;
+const abrir=l=>{const c=[];l.ej.forEach((_,n)=>{l.demos.filter(d=>d.antes===n).forEach(d=>c.push(d));c.push(l.id+"-"+n)});sesion(c,l)};
+
+/* ---------- Mapa ---------- */
+history.scrollRestoration="manual";
+const XS=[8,72,104,48], ALTO=136;
+const colocaPrados=()=>document.querySelectorAll(".mapa .escena").forEach(e=>{e.querySelector(".prado").style.top=e.querySelector(".camino").offsetTop+e.querySelector(".columna").offsetTop-36+"px"});
+addEventListener("resize",colocaPrados);
+document.fonts?.ready.then(colocaPrados);
+function mapa(){
+  P.fallos=P.fallos.filter(busca);
+  document.body.className="mapa";
+  const sig=LECCIONES.findIndex(l=>!P.hechas.includes(l.id)), r=rachaHoy(), prox=LECCIONES[sig]; let k=-1;
+  app.innerHTML=`<header class="techo"><div class="columna"><h1 class="marca" tabindex="-1">bugi</h1><div class="cuentas">
+    <span role="img" aria-label="${plural(r,"día seguido","días seguidos")}"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0c1 5 8 7 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-10z" fill="#FF7A4D"/><path d="M10 11c1 2 4 3 4 6a4 4 0 0 1-8 0c0-3 3-4 4-6z" fill="#FFCB1F"/></svg>${r}</span>
+    <span role="img" aria-label="${plural(P.puntos,"punto","puntos")}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L10 15l-5.6 3 1.2-6.2L1 7.5l6.3-.8z" fill="#FFCB1F" stroke="#FFCB1F" stroke-width="1.5" stroke-linejoin="round"/></svg>${P.puntos}</span></div></div></header>
+   ${UNIDADES.map((u,ui)=>{
+     const n=u.lecciones.length, x=i=>XS[i%4]+42, hechas=u.lecciones.filter(l=>P.hechas.includes(l.id)).length;
+     const tramo=i=>`M${x(i)} ${i*ALTO+42}C${x(i)} ${i*ALTO+112} ${x(i+1)} ${i*ALTO+66} ${x(i+1)} ${(i+1)*ALTO+42}`;
+     const nueva=!ui&&!P.hechas.length;
+     return `<section class="escena ${u.escena} ${nueva?"nueva":""}">${prado}${astro(u.escena)}<div class="columna">${nueva?'<p class="bienvenida"><b>Aprende Python paso a paso</b><span>Lecciones cortas, sin cuenta y sin vidas que perder.</span></p>':""}<h2>${u.nombre}</h2><p class="cuantas">${hechas===n?"Terminada":`${hechas} de ${n} lecciones`}</p>
+      <ol class="camino"><svg height="${n*ALTO}" aria-hidden="true">${u.lecciones.slice(1).map((l,i)=>`<path d="${tramo(i)}" fill="none" stroke="${P.hechas.includes(u.lecciones[i].id)?"var(--sobre)":"var(--sendero)"}" stroke-width="12" stroke-linecap="round" ${P.hechas.includes(u.lecciones[i].id)?"":'stroke-dasharray="1 22"'}/>`).join("")}</svg>
+      ${u.lecciones.map((l,i)=>{k++;const h=P.hechas.includes(l.id), a=k===sig;
+        return `<li style="--x:${XS[i%4]}px">${mata(u.escena,i)}${a?bugi("bien","posado"):""}<button class="paso ${h?"hecho":a?"ahora":""}" data-i="${k}" ${h||a?"":"disabled"}><span class="bola ${l.icono.length>4?"larga":""}" aria-hidden="true">${esc(l.icono)}${h?'<svg class="listo" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#0B6B45" stroke="#fff" stroke-width="3"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span><span><b>${l.nombre}</b><small>${l.tema}</small></span></button></li>`}).join("")}</ol></div>
+      ${ui===UNIDADES.length-1?'<p class="nota">Tu progreso se guarda solo en este dispositivo.</p>':""}${ui===UNIDADES.length-1&&(P.puntos||P.fallos.length)?'<button class="borrar" id="borrar">Empezar de cero</button>':""}${suelo(u.escena)}</section>`}).join("")}
+   <div class="panel"><div class="columna"><div class="fila"><div><small>${prox?`Lección ${sig+1} de ${LECCIONES.length}`:"Curso terminado"}</small><b>${prox?prox.nombre:"Ya sabes lo básico de Python"}</b></div>${prox?'<button class="accion" id="empezar">Empezar</button>':""}</div>
+   ${P.fallos.length?`<button class="enlace" id="repasar">Repasar ${plural(P.fallos.length,"fallo","fallos")}</button>`:""}</div></div>`;
+  app.querySelectorAll(".paso").forEach(b=>b.onclick=()=>abrir(LECCIONES[b.dataset.i]));
+  const en=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=()=>f(b)};
+  en("empezar",()=>abrir(prox));
+  en("repasar",()=>sesion([...P.fallos],null));
+  en("borrar",b=>{if(b.dataset.s){P=VACIO();guardar();mapa()}else{b.dataset.s=1;b.textContent="¿Seguro? Toca otra vez para borrar tu progreso"}});
+  colocaPrados();
+  const aqui=app.querySelector(".ahora");
+  if(sig>0&&aqui) scrollTo(0,aqui.getBoundingClientRect().top+scrollY-innerHeight*.36); else scrollTo(0,0);
+}
+
+/* ---------- Lección: explicaciones y ejercicios ---------- */
+function sesion(tareas,leccion){
+  const total=tareas.length, cola=[...tareas], fallados=new Set(), ejercicios=tareas.filter(t=>typeof t==="string").length; let resueltos=0;
+  const escena=leccion?leccion.escena:"dia";
+  app.innerHTML=`<div class="columna"><div class="barra"><button class="cerrar" aria-label="Salir de la lección"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button><div class="progreso" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="${total}"><i></i></div></div><div class="zona"></div><div id="base"></div></div>`;
+  app.querySelector(".cerrar").onclick=mapa;
+  const zona=app.querySelector(".zona"), base=document.getElementById("base"), barra=app.querySelector(".progreso");
+  const avance=()=>{barra.firstChild.style.width=resueltos/total*100+"%";barra.setAttribute("aria-valuenow",resueltos)};
+  avance(); siguiente();
+
+  function siguiente(){
+    if(!cola.length) return fin();
+    const t=cola.shift();
+    typeof t==="string"?ejercicio(t):explica(t);
+    scrollTo(0,0);
+  }
+
+  function explica(d){
+    let i=0;
+    document.body.className="leccion explica "+escena;
+    zona.innerHTML=`<div class="habla">${bugi("lee")}<div class="globo" role="status"></div></div><div class="traza">${d.cod.map(l=>`<div>${pinta(l)}</div>`).join("")}</div><div class="cajas" aria-label="Variables"></div><div class="pantalla"><span>Pantalla</span><pre></pre></div>`;
+    base.className="abajo";
+    base.innerHTML='<button class="atras" aria-label="Paso anterior"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="accion"></button>';
+    const [atras,sigue]=base.children, hayCajas=d.traza.some(t=>Object.keys(t[1]).length);
+    zona.querySelector(".cajas").style.minHeight=hayCajas?"":"16px";
+    const dibuja=()=>{
+      const [linea,vars,sale]=d.traza[i], antes=i?d.traza[i-1][1]:{};
+      zona.querySelector(".globo").textContent=d.pasos[i];
+      zona.querySelectorAll(".traza div").forEach((x,n)=>x.classList.toggle("activa",n===linea));
+      zona.querySelector(".cajas").innerHTML=Object.entries(vars).map(([n,v])=>`<div class="caja ${antes[n]!==v?"nueva":""}"><span>${esc(n)}</span><b>${esc(v)}</b></div>`).join("");
+      zona.querySelector("pre").textContent=sale.trimEnd();
+      atras.disabled=i===0;
+      sigue.textContent=i<d.pasos.length-1?"Siguiente paso":"A practicar";
+    };
+    atras.onclick=()=>{i--;dibuja()};
+    sigue.onclick=()=>{if(i<d.pasos.length-1){i++;dibuja()}else{resueltos++;avance();siguiente()}};
+    dibuja(); sigue.focus({preventScroll:true});
+  }
+
+  function ejercicio(id){
+    const e=busca(id); let elegido=null;
+    document.body.className="leccion "+escena;
+    const salida=e.sale?`<div class="salida"><span>Tiene que salir</span><pre>${esc(e.sale)}</pre></div>`:"";
+    const codigo=e.cod?`<div class="codigo">${pinta(e.cod)}</div>`:"";
+    zona.innerHTML=`${fallados.has(id)?'<p class="otra">Vamos a por esta otra vez</p>':""}<h2 tabindex="-1">${esc(e.q)}</h2>${salida}${codigo}<div id="juego"></div>`;
+    base.className="abajo"; base.innerHTML='<button class="accion" disabled>Comprobar</button>';
+    const boton=base.firstChild, juego=document.getElementById("juego");
+    const elegir=v=>{elegido=v;boton.disabled=v===null};
+    const marcar=(b,v)=>{juego.querySelectorAll(".op").forEach(o=>{o.classList.toggle("marcada",o===b);o.setAttribute("aria-pressed",o===b)});elegir(v)};
+
+    if(e.t==="elige"||e.t==="hueco"){
+      juego.className="opciones";
+      baraja(e.ops.map((_,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="op"+(e.palabras||/^(Un error|Nada)$/.test(e.ops[i][0])?" palabras":"");b.textContent=e.ops[i][0];b.dataset.v=i;b.onclick=()=>{marcar(b,i);const h=document.getElementById("hueco");if(h)h.textContent=e.ops[i][0]};juego.append(b)});
+    }else if(e.t==="caza"){
+      juego.className="lineas";
+      e.lin.forEach((l,i)=>{const b=document.createElement("button");b.className="op";b.innerHTML=pinta(l);b.dataset.v=i;b.onclick=()=>marcar(b,i);juego.append(b)});
+    }else if(e.t==="escribe"){
+      juego.innerHTML='<input class="campo" aria-label="Tu respuesta" placeholder="Tu respuesta" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
+      const c=juego.firstChild; c.oninput=()=>elegir(c.value.trim()?c.value:null); c.onkeydown=k=>{if(k.key==="Enter"&&!boton.disabled){k.preventDefault();boton.click()}};
+    }else{
+      let bolsa; do bolsa=baraja(e.lineas.map((_,i)=>i)); while(bolsa.every((v,i)=>v===i));
+      const puestas=[];
+      const dibuja=()=>{
+        juego.innerHTML=`<div class="lineas">${e.lineas.map((_,i)=>i<puestas.length?`<button class="op" data-q="${i}" aria-label="Quitar ${esc(e.lineas[puestas[i]].trim())}">${pinta(e.lineas[puestas[i]])}</button>`:'<div class="vacia"></div>').join("")}</div><div class="opciones">${bolsa.filter(v=>!puestas.includes(v)).map(v=>`<button class="op" data-v="${v}">${esc(e.lineas[v])}</button>`).join("")}</div>`;
+        juego.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{puestas.splice(+b.dataset.q,1);dibuja()});
+        juego.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{puestas.push(+b.dataset.v);dibuja()});
+        elegir(puestas.length===e.lineas.length?[...puestas]:null);
+      }; dibuja();
+    }
+
+    boton.onclick=()=>{
+      let ok,por;
+      if(e.t==="elige"||e.t==="hueco"){ok=elegido===0;por=e.ops[elegido][1]}
+      else if(e.t==="caza"){ok=elegido===e.bien;por=e.no}
+      else if(e.t==="escribe"){ok=sinEspacios(elegido)===sinEspacios(e.bien);por=e.fallos[limpia(elegido)]||e.no}
+      else{ok=elegido.every((v,i)=>v===i);por=e.no}
+      juego.querySelectorAll("button,input").forEach(x=>x.disabled=true);
+      if(e.t!=="ordena"&&e.t!=="escribe") juego.querySelectorAll(".op").forEach(o=>{const v=+o.dataset.v,b=v===(e.t==="caza"?e.bien:0);o.classList.toggle("bien",b);o.classList.toggle("mal",v===elegido&&!b);if(b&&e.t==="caza")o.innerHTML=pinta(e.arreglo)});
+      const h=document.getElementById("hueco"); if(h) h.textContent=e.ops[0][0];
+      if(ok){
+        resueltos++;
+        if(!fallados.has(id)){P.puntos+=10;P.fallos=P.fallos.filter(f=>f!==id)}
+      }else{fallados.add(id);cola.push(id);if(!P.fallos.includes(id))P.fallos.push(id)}
+      guardar();avance();
+      base.className="respuesta "+(ok?"si":"no");
+      base.innerHTML=`<div class="fila">${bugi(ok?"fiesta":"duda")}<div role="status"><h2>${ok?"¡Eso es!":"Casi"}</h2><p>${esc(ok?e.si:por)}</p></div></div><button class="accion">Seguir</button>`;
+      const s=base.querySelector("button"); s.onclick=siguiente; s.focus({preventScroll:true});
+    };
+    zona.querySelector("h2").focus({preventScroll:true});
+  }
+
+  function fin(){
+    const primera=ejercicios-fallados.size, hoy=dia();
+    if(P.ultimo!==hoy){P.racha=P.ultimo===dia(-1)?P.racha+1:1;P.ultimo=hoy}
+    if(!P.dias.includes(hoy))P.dias=[...P.dias,hoy].slice(-30);
+    const nueva=leccion&&!P.hechas.includes(leccion.id);
+    if(nueva)P.hechas.push(leccion.id);
+    guardar();
+    const unidad=leccion&&UNIDADES.find(u=>u.lecciones.some(l=>l.id===leccion.id));
+    const acabada=nueva&&unidad.lecciones.every(l=>P.hechas.includes(l.id));
+    const prox=nueva&&LECCIONES.find(l=>!P.hechas.includes(l.id));
+    const titulo=!leccion?"Repaso terminado":nueva&&!prox?"¡Has terminado el curso!":acabada?`¡«${unidad.nombre}», terminada!`:"¡Lección terminada!";
+    const texto=fallados.size?`${primera} de ${ejercicios} a la primera. ${fallados.size===1?"El fallo te espera":"Los fallos te esperan"} en el repaso.`:ejercicios===1?"A la primera.":`Todo a la primera: ${ejercicios} de ${ejercicios}.`;
+    const lunes=-((new Date().getDay()+6)%7);
+    document.body.className="final "+escena;
+    app.innerHTML=`<section class="escena ${escena}">${astro(escena)}<div class="columna">${bugi("fiesta","bicho")}<h1 tabindex="-1">${titulo}</h1><p class="resumen">${texto}</p>
+     <div class="tarjeta">${leccion?`<h2>Ahora sabes</h2><p>${esc(leccion.idea)}</p>`:""}<h2>${plural(P.racha,"día seguido","días seguidos")}</h2>
+     <ul class="semana">${["L","M","X","J","V","S","D"].map((d,i)=>{const f=dia(lunes+i),h=P.dias.includes(f);return `<li><i class="${h?"si":""} ${f===hoy?"hoy":""}">${d}</i></li>`}).join("")}</ul>
+     ${prox?`<button class="accion" id="otra">Siguiente: ${prox.nombre}</button><button class="enlace" id="volver">Volver al mapa</button>`:'<button class="accion" id="volver">Volver al mapa</button>'}</div></div>${suelo(escena)}</section>`;
+    document.getElementById("volver").onclick=mapa;
+    if(prox) document.getElementById("otra").onclick=()=>abrir(prox);
+    app.querySelector("h1").focus({preventScroll:true}); scrollTo(0,0);
+  }
+}
+mapa();
+</script>
+</body>
+</html>
